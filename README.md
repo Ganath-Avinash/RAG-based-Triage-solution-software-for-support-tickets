@@ -15,12 +15,12 @@ You need Python 3.12 or newer. On Windows, in PowerShell:
 ```powershell
 git clone -c core.longpaths=true https://github.com/Ganath-Avinash/RAG-based-Triage-solution-software-for-support-tickets.git C:\rag-triage
 cd C:\rag-triage
-py -m venv .venv
+python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 .venv\Scripts\python code\server.py
 ```
 
-Then open http://localhost:8000. Keep the short folder name: some article file names are so long that Windows can refuse them in a deeper folder.
+Then open http://localhost:8000. Keep the short folder name: some article file names are so long that Windows can refuse them in a deeper folder. If Windows does not find `python`, use `py` in the first command instead.
 
 On macOS or Linux use `python3 -m venv .venv` and `.venv/bin/python` instead.
 

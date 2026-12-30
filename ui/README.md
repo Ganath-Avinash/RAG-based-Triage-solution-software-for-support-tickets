@@ -11,12 +11,12 @@ Recorded from the real backend in offline mode, at the fast speed.
 You need Python 3.12 or newer. In PowerShell, from the project folder:
 
 ```powershell
-py -m venv .venv
+python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 .venv\Scripts\python code\server.py
 ```
 
-Open http://localhost:8000. Press Ctrl+C in PowerShell to stop.
+Open http://localhost:8000. Press Ctrl+C in PowerShell to stop. If Windows does not find `python`, use `py` in the first command instead.
 
 On macOS or Linux, use `python3 -m venv .venv`, then `.venv/bin/python` in place of `.venv\Scripts\python`.
 
