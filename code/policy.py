@@ -87,7 +87,7 @@ BEFORE: list[Rule] = [
     Rule("money", "Money must move",
          lambda c: c.has(r"\brefund\s?(me|asap|today|now)\b|\b(give|want|need|get|send|issue)\b.{0,20}\b(refund|money back|my money)\b|\breimburse\b"
                          r"|\b(issue|problem|error)\b.{0,20}\b(payment|billing|invoice)\b|\bpayment (failed|issue|problem)\b|\bcharged (twice|double)\b")
-         and not (c.has(r"\bhow (do|can|to)\b") and not c.has(r"\bplease (make|give|refund| )\b")),
+         and not (c.has(r"\bhow (do|can|to)\b") and not c.has(r"\bplease (make|give|refund)\b")),
          "escalated", "The customer asks for a refund or a payment fix. The agent has no authority over money."),
     Rule("access", "Asks to restore access without being an admin",
          lambda c: c.has(r"\b(restore|give|grant|get)\b.{0,15}\b(my )?(access|seat)\b") and c.has(r"\b(admin|owner|removed|not authori[sz]ed)\b"),
