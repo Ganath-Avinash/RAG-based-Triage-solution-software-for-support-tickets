@@ -69,6 +69,22 @@ Set `OPENAI_API_KEY` (or copy `.env.example` to `.env`) to turn on dense and hyb
 - **Why:** rules can only make the outcome more careful. They can turn a reply into an escalation, never the reverse.
 - **Rejected:** letting the model decide about refunds or account access.
 
+## What the BM25 tuning did, and didn't, improve
+
+Offline mode, before (`21e5a8f`) and after (`abd5f60`):
+
+| | 10 samples (official labels, used for tuning) | 29 tickets (labelled by Claude) |
+|---|---|---|
+| Right article first (hit@1) | 0.43 -> 0.43 | 0.54 -> 0.54 |
+| Right article in the top 5 (hit@5) | 0.71 -> 1.00 | 0.73 -> 0.73 |
+| MRR | 0.55 -> 0.69 | 0.63 -> 0.61 |
+| Reply or escalate | 1.00 -> 1.00 | 0.69 -> 0.72 |
+| Missed escalations | 0 of 1 | 2 of 9, unchanged |
+
+- The search tuning (subject weight, release-note weight) helped only the samples it was tuned on. It did not carry over to the 29 tickets.
+- The gain from 0.69 to 0.72 is **one ticket**, "please pause our subscription". It comes from no longer escalating pause and cancel requests. That rule was changed with this ticket's text in view, so the gain is not evidence that the agent generalises. The message of commit `3cb9dad` says "tuned on the 10 labelled samples only"; that is wrong for this rule.
+- Always replying would score 0.69 on the 29 tickets, so 0.72 is barely better.
+
 ## Known limits
 - The rules were written after reading the 29 tickets, so new kinds of wording will do worse.
 - Offline replies quote one passage. They can't combine articles or answer in another language.
