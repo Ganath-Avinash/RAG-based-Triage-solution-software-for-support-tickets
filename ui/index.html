@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walkthrough | Support triage, step by step</title>
+<meta name="description" content="Watch a support ticket get read, checked, routed, searched, answered and decided, one step at a time.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/overpass-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <p class="brand">Support triage, step by step</p>
+  <nav aria-label="Pages">
+    <a href="#walkthrough" data-view="walkthrough">Walkthrough</a>
+    <a href="#compare" data-view="compare">Compare searches</a>
+    <a href="#scores" data-view="scores">Scores</a>
+  </nav>
+  <p class="mode" id="mode">Connecting to the agent</p>
+</header>
+<noscript><p class="notice">This page needs JavaScript to run the walkthrough.</p></noscript>
+
+<main id="main" tabindex="-1">
+  <section id="view-walkthrough" class="view" aria-labelledby="h-walk">
+    <div class="intro">
+      <h1 id="h-walk" tabindex="-1">Watch a support ticket get answered</h1>
+      <p>Pick a ticket or write one. You will see each thing the agent does with it, from the first word it reads to the answer it sends.</p>
+    </div>
+    <div class="desk">
+      <form class="ticket" id="ticket-form" novalidate>
+        <h2>The ticket</h2>
+        <fieldset class="seg">
+          <legend class="vh">Where the ticket comes from</legend>
+          <label><input type="radio" name="source" value="sample" checked><span>Sample ticket</span></label>
+          <label><input type="radio" name="source" value="own"><span>My own ticket</span></label>
+        </fieldset>
+
+        <div id="sample-fields">
+          <label class="lab" for="sample">Choose a sample</label>
+          <select id="sample"><option value="">Loading samples</option></select>
+          <div class="paper" id="sample-paper" hidden>
+            <p class="paper-sub" id="paper-subject"></p>
+            <p class="paper-body" id="paper-issue" tabindex="0" role="region" aria-label="Sample ticket text"></p>
+            <p class="paper-co" id="paper-company"></p>
+          </div>
+          <button type="button" class="link" id="edit-sample" hidden>Edit this as my own ticket</button>
+        </div>
+
+        <div id="own-fields" hidden>
+          <label class="lab" for="issue">What is the problem? <span class="hint">(required)</span></label>
+          <textarea id="issue" rows="7" maxlength="4000" required aria-describedby="issue-err" placeholder="For example: I was charged twice for my subscription"></textarea>
+          <p class="err" id="issue-err" hidden></p>
+          <label class="lab" for="subject">Subject <span class="hint">(optional)</span></label>
+          <input id="subject" type="text" maxlength="200">
+          <label class="lab" for="company">Company</label>
+          <select id="company">
+            <option value="">Let the agent work it out</option>
+            <option>HackerRank</option><option>Claude</option><option>Visa</option>
+          </select>
+        </div>
+
+        <fieldset class="methods">
+          <legend class="lab">How should it search the help articles?</legend>
+          <div id="methods"></div>
+        </fieldset>
+        <button class="primary" id="run" type="submit">Run this ticket</button>
+      </form>
+
+      <section class="machine" aria-labelledby="stage-title">
+        <ol class="rail" id="rail" aria-label="Steps"></ol>
+        <div class="controls" id="controls" hidden>
+          <button type="button" id="back">Back</button>
+          <button type="button" id="play" class="strong">Pause</button>
+          <button type="button" id="next">Next step</button>
+          <label class="speed" for="speed">Speed
+            <select id="speed"><option value="0.5">Slow</option><option value="1" selected>Normal</option><option value="2">Fast</option></select>
+          </label>
+          <button type="button" id="finish" class="link">Skip to the answer</button>
+        </div>
+        <div class="stage" id="stage">
+          <h2 id="stage-title" tabindex="-1">Six steps, one after another</h2>
+          <div id="stage-body"></div>
+        </div>
+        <div id="answer" hidden></div>
+      </section>
+    </div>
+  </section>
+
+  <section id="view-compare" class="view" aria-labelledby="h-comp" hidden>
+    <div class="intro">
+      <h1 id="h-comp" tabindex="-1">Compare the three searches</h1>
+      <p>The same ticket, searched three ways. A line joins an article that shows up in more than one list, so you can see who found it and how high it ranked.</p>
+    </div>
+    <form class="bar" id="compare-form">
+      <div class="grow"><label class="lab" for="compare-sample">Ticket</label>
+      <select id="compare-sample"></select></div>
+      <button class="primary" type="submit" id="compare-run">Compare searches</button>
+    </form>
+    <div id="compare-out"></div>
+  </section>
+
+  <section id="view-scores" class="view" aria-labelledby="h-score" hidden>
+    <div class="intro">
+      <h1 id="h-score" tabindex="-1">How well does it do?</h1>
+      <p>The agent is tested on tickets that have been labelled with the right answer. These are the results of the latest test run for each search method.</p>
+    </div>
+    <div id="scores-out"></div>
+  </section>
+</main>
+<p class="vh" id="live" role="status"></p>
+</body>
+</html>
