@@ -1,3 +1,0 @@
-# Pinned for reproducibility.
-PyYAML==6.0.2
-pytest==8.3.4

@@ -1,10 +1,7 @@
 """Checks for step 1. Run: python -m pytest code/tests -q"""
-import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-
-from corpus import build_chunks, chunk_article, clean_markdown, product_area_for, Article  # noqa: E402
+from corpus import Article, _merge_small, build_chunks, chunk_article, clean_markdown, clean_title, product_area_for
 
 
 def test_product_area_matches_sample_labels():
@@ -34,3 +31,17 @@ def test_full_corpus_chunks_are_unique_and_bounded():
     assert len(chunks) > 4000
     assert len({c.chunk_id for c in chunks}) == len(chunks)
     assert {c.company for c in chunks} == {"hackerrank", "claude", "visa"}
+
+
+def test_glued_headings_are_cut_from_titles():
+    assert clean_title("Manage Account FAQs Account sign-in Delete an account", "19-manage-account-faqs") == "Manage Account FAQs"
+    body = "# Steps\n# Common errors"
+    assert clean_title("Extend Test Duration Steps Common errors", "48-adding-extra-time", body) == "Extend Test Duration"
+    assert clean_title("Delete an Account", "56-delete-an-account") == "Delete an Account"
+
+
+def test_merging_small_sections_keeps_every_heading():
+    """A FAQ question used to vanish when its category had no text of its own."""
+    merged = _merge_small([("Merchants", ""), ("Is this a scam?", "Short."), ("Limits", "word " * 40)])
+    assert len(merged) == 1
+    assert "Is this a scam?" in merged[0][1] and "Limits" in merged[0][1]

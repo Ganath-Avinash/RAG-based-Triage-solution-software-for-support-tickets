@@ -126,6 +126,26 @@ def product_area_for(rel_path: Path) -> str:
     return area.replace("-", "_")
 
 
+def clean_title(title: str, article_slug: str, body: str = "") -> str:
+    """Cut the section headings that the export glued onto many titles.
+
+    "Manage Account FAQs Account sign-in Update or reset password ..." has the
+    slug "1917106962-manage-account-faqs", which shows where the title ends.
+    When the slug doesn't help, cut before the first of the article's own
+    headings, if at least two of them appear in the title.
+    Left in, those extra words make long articles match almost any query.
+    """
+    wanted = re.sub(r"^\d+-", "", article_slug)
+    words = title.split()
+    for n in range(1, len(words)):
+        slug = re.sub(r"[^a-z0-9]+", "-", " ".join(words[:n]).lower()).strip("-")
+        if slug == wanted:
+            return " ".join(words[:n])
+    headings = [m.group(2).strip("*_ ") for m in map(HEADING_RE.match, body.splitlines()) if m]
+    glued = sorted({title.find(f" {h}") for h in headings if h and h != title} - {-1})
+    return title[: glued[0]].strip() if len(glued) >= 2 else title
+
+
 def parse_article(path: Path) -> Article | None:
     raw = path.read_text(encoding="utf-8")
     meta: dict = {}
@@ -144,7 +164,7 @@ def parse_article(path: Path) -> Article | None:
         path=rel.as_posix(),
         company=rel.parts[0],
         product_area=product_area_for(rel),
-        title=str(meta.get("title", path.stem)).strip(),
+        title=clean_title(str(meta.get("title", path.stem)).strip(), str(meta.get("article_slug", "")), body),
         breadcrumbs=[str(b) for b in (meta.get("breadcrumbs") or [])],
         source_url=str(meta.get("source_url", "")),
         body=body,
@@ -171,12 +191,13 @@ def _split_sections(body: str) -> list[tuple[str, str]]:
     Text before the first sub-heading gets heading "".
     """
     sections: list[tuple[str, list[str]]] = [("", [])]
-    in_code = False
+    in_code = title_seen = False
     for line in body.splitlines():
         if line.lstrip().startswith("```"):
             in_code = not in_code  # never treat "# comment" in code as a heading
         m = None if in_code else HEADING_RE.match(line)
-        if m and len(m.group(1)) == 1 and not sections[-1][1] and len(sections) == 1:
+        if m and len(m.group(1)) == 1 and not title_seen:
+            title_seen = True
             continue  # the H1 title line at the top
         if m:
             sections.append((m.group(2).strip("*_ "), []))
@@ -186,25 +207,32 @@ def _split_sections(body: str) -> list[tuple[str, str]]:
 
 
 def _merge_small(sections: list[tuple[str, str]]) -> list[tuple[str, str]]:
-    """Fold tiny sections (e.g. a heading with one line) into the next one."""
+    """Fold tiny sections (e.g. a heading with one line) into the next one.
+
+    The merged section is named after the first heading. The headings of the
+    sections folded into it stay in the text, because a FAQ heading is often
+    the exact question a customer asks.
+    """
     merged: list[tuple[str, str]] = []
-    carry_heading, carry_text = None, ""
+    name, held = "", ""  # the small sections waiting for a bigger one
     for heading, text in sections:
-        if carry_heading is not None:
-            label = f"{carry_heading}\n" if carry_heading else ""
-            text = f"{label}{carry_text}\n\n{text}".strip() if carry_text or label else text
-            heading = carry_heading or heading
-            carry_heading, carry_text = None, ""
+        if held:
+            text = f"{held}\n\n{heading}\n{text}" if heading else f"{held}\n\n{text}"
+            heading, held = name, ""
+        elif name:  # a heading with no text of its own, such as a category title
+            text = f"{heading}\n{text}" if heading else text
+            heading = name
+        name = ""
         if len(text.split()) < MIN_WORDS:
-            carry_heading, carry_text = heading, text
-            continue
-        merged.append((heading, text))
-    if carry_heading is not None and (carry_text or carry_heading):
+            name, held = heading, text.strip()
+        else:
+            merged.append((heading, text.strip()))
+    if held:
         if merged:  # attach the leftover tail to the previous section
             h, t = merged[-1]
-            merged[-1] = (h, f"{t}\n\n{carry_heading}\n{carry_text}".strip())
-        elif carry_text:
-            merged.append((carry_heading, carry_text))
+            merged[-1] = (h, f"{t}\n\n{name}\n{held}".strip())
+        else:
+            merged.append((name, held))
     return merged
 
 

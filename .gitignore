@@ -31,3 +31,6 @@ data/index/
 data/embeddings/
 *.sqlite
 *.db
+
+# OpenAI answers and embeddings saved between runs
+.cache/
