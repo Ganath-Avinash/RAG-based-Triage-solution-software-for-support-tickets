@@ -116,12 +116,13 @@ def test_dense_without_its_model_is_an_error_not_a_silent_bm25_run():
 
 # --- with a fake model ----------------------------------------------------
 
-def fake_model(monkeypatch, **over):
+def fake_model(monkeypatch, unsupported=(), can_do_it=True, **over):
     draft = {"status": "replied", "request_type": "product_issue", "response": "Contact your bank.",
              "justification": "S1 says so.", "cited_sources": ["S1"], **over}
     monkeypatch.setenv("GROQ_API_KEY", "not-a-real-key")
     monkeypatch.setattr(llm, "available", lambda: True)
     monkeypatch.setattr(llm, "draft_answer", lambda system, user: llm.Draft(**draft))
+    monkeypatch.setattr(llm, "review", lambda ticket, sources, reply: (list(unsupported), can_do_it))
 
 
 def test_model_answer_is_used_when_it_cites_a_source(monkeypatch):
@@ -146,6 +147,18 @@ def test_bad_model_answers_are_escalated(monkeypatch, over, rule):
 def test_source_labels_are_removed_from_the_reply(monkeypatch):
     fake_model(monkeypatch, response="Call your bank (voir S4). Then wait [S1, S2]. It is free (from the USA).")
     assert run("How do I dispute a charge", "Visa")["result"]["response"] == "Call your bank. Then wait. It is free (from the USA)."
+
+
+def test_unsupported_steps_are_removed_and_the_rest_renumbered(monkeypatch):
+    fake_model(monkeypatch, unsupported=[3], response="Do this:\n1. Call your bank.\n2. Freeze your credit.\n3. Give the details.")
+    t = run("How do I dispute a charge", "Visa")
+    assert t["result"]["response"] == "Do this:\n1. Call your bank.\n2. Give the details."
+    assert t["stages"][4]["data"]["raw"]["removed_lines"] == ["2. Freeze your credit."]
+
+
+def test_a_mostly_unsupported_answer_is_escalated(monkeypatch):
+    fake_model(monkeypatch, unsupported=[1])
+    assert run("How do I dispute a charge", "Visa")["result"]["status"] == "escalated"
 
 
 def test_the_model_is_never_asked_when_a_rule_decides(monkeypatch):
@@ -211,3 +224,25 @@ def test_api():
         assert api.post("/api/triage", json={"issue": "  "}).status_code == 422
         only = api.post("/api/triage", json={"issue": "dispute", "company": "Visa", "stop_after": "retrieve"}).json()
         assert only["result"] is None and only["stages"][4]["skipped"] == "search only"
+
+
+def test_steps_for_another_role_are_escalated(monkeypatch):
+    fake_model(monkeypatch, can_do_it=False)
+    assert run("How do I dispute a charge", "Visa")["result"]["status"] == "escalated"
+
+
+def test_labels_and_newlines_are_cleaned(monkeypatch):
+    fake_model(monkeypatch, response="Do this:\\n1. Give the details (see S1).", justification="S1 answers it.")
+    result = run("How do I dispute a charge", "Visa")["result"]
+    assert result["response"] == "Do this:\n1. Give the details."
+    assert "S1" not in result["justification"]
+
+
+def test_a_placeholder_link_is_not_an_invented_one(monkeypatch):
+    fake_model(monkeypatch, response="Open `https://yourdomain.com/robots.txt`.")
+    assert run("How do I dispute a charge", "Visa")["result"]["status"] == "replied"
+
+
+def test_the_prompt_names_the_reply_language():
+    assert "Reply language: French" in generator.build_prompt("x", "Visa", [], "French")
+    assert "Reply language: English" in generator.build_prompt("x", "Visa", [])

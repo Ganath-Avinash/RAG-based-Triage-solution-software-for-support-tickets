@@ -103,11 +103,11 @@ def run_pipeline(
     if rule:
         stages.add("generate", {}, skipped=f'the rule "{rule.label}" already decided')
     else:
-        prompt = generator.build_prompt(report.clean_text, name or "unknown", context)
+        prompt = generator.build_prompt(report.clean_text, name or "unknown", context, report.language)
         data = {"model": None, "prompt": f"{generator.SYSTEM}\n\n{prompt}", "context_ids": [h["id"] for h in context], "raw": {}}
         if llm_on:
             try:
-                draft = generator.write_with_llm(prompt, context)
+                draft = generator.write_with_llm(prompt, context, report.clean_text)
                 data.update(model=config.provider().model, raw=draft)
             except llm.LLMUnavailable as e:
                 data["error"] = str(e)

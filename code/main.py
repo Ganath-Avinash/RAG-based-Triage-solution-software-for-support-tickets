@@ -18,6 +18,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import config
+import embeddings
 import llm
 from pipeline import RetrieverUnavailable, run_pipeline
 from retriever import RETRIEVERS
@@ -71,13 +72,18 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--input", type=Path, default=TICKETS_DIR / "support_tickets.csv")
     ap.add_argument("--output", type=Path, default=TICKETS_DIR / "output.csv")
-    ap.add_argument("--retriever", choices=RETRIEVERS, default="bm25")
+    ap.add_argument("--retriever", choices=RETRIEVERS,
+                    help="default: hybrid, or bm25 if the embedding model can't be loaded")
     ap.add_argument("--ticket", help="triage this one text instead of a CSV")
     ap.add_argument("--subject", default="")
     ap.add_argument("--company", default=None)
     a = ap.parse_args()
     for stream in (sys.stdout, sys.stderr):  # old Windows terminals can't print every character
         stream.reconfigure(errors="replace")
+    if a.retriever is None:
+        a.retriever = "hybrid" if embeddings.available() else "bm25"
+        if a.retriever == "bm25":
+            print("The embedding model can't be loaded, so this run uses keyword search (bm25).", file=sys.stderr)
     try:
         if a.ticket is not None:
             show(run_pipeline(a.ticket, a.subject, a.company, a.retriever))

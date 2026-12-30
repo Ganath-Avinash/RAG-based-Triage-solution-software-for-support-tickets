@@ -33,7 +33,7 @@ async function start() {
     $("#mode").textContent = he.value.llm_available ? "AI model connected" : "Offline: no AI model connected";
     $("#mode").classList.toggle("off", !he.value.llm_available);
   } else { $("#mode").textContent = "Not connected to the agent"; $("#mode").classList.add("off"); }
-  drawMethods();
+  drawMethods(usable.includes("hybrid") ? "hybrid" : "bm25");
   if (sa.status === "fulfilled" && sa.value.length) { SAMPLES = sa.value; fillSamples(); }
   else {
     $("#sample").replaceChildren(h("option", { value: "" }, "Samples are not available")); $("#sample").disabled = true;
@@ -41,8 +41,7 @@ async function start() {
   }
 }
 
-function drawMethods() {
-  const old = $("input[name=method]:checked")?.value || "bm25";
+function drawMethods(old = "bm25") {
   $("#methods").replaceChildren(...["bm25", "dense", "hybrid"].map((k) => {
     const ok = usable.includes(k);
     return h("label", { class: ok ? "" : "no" }, h("input", { type: "radio", name: "method", value: k, disabled: !ok, checked: ok && k === old }),

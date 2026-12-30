@@ -147,6 +147,11 @@ const scenes = {
         h("div", { cue: 2 + ids.length },
           h("h3", {}, off ? "Text it quotes" : "What it writes"),
           h("p", { class: "paper typed", tabindex: "0", role: "region", "aria-label": "Draft text" }, draft ? draft.split(/(\s+)/).map((w, i) => (/\S/.test(w) ? h("span", { style: { "--d": `${Math.min(i * 16, 4500)}ms` } }, w) : w)) : "Nothing was written."))),
+      d.raw?.checked_lines > 0 && h("div", { cue: 3 + ids.length },
+        h("p", {}, d.raw.removed_lines.length
+          ? `A second model compared the answer with the passages and took out ${plural(d.raw.removed_lines.length, "line")} it could not find there:`
+          : "A second model compared the answer with the passages and found support for every line."),
+        d.raw.removed_lines.length > 0 && h("ul", { class: "plain" }, d.raw.removed_lines.map((t) => h("li", {}, plainText(t))))),
       d.prompt && h("details", { cue: 2 + ids.length }, h("summary", {}, off ? "See the prompt an AI model would get" : "See the full prompt"), h("pre", { tabindex: "0", "aria-label": "Full prompt" }, d.prompt)),
     ];
   },

@@ -116,6 +116,12 @@ AFTER: list[Rule] = [
     Rule("no_citation", "The answer cites no article",
          lambda c: c.draft is not None and c.draft["status"] == "replied" and c.draft["request_type"] != "invalid" and not c.draft["cited_ids"],
          "escalated", "The model's answer names no source, so it can't be trusted to come from the help center."),
+    Rule("not_supported", "Most of the answer is not in the articles",
+         lambda c: c.draft is not None and len(c.draft["removed_lines"]) * 2 > c.draft["checked_lines"], "escalated",
+         "A second model compared the answer with the articles and found too little support for it."),
+    Rule("wrong_reader", "The steps are for another kind of user",
+         lambda c: c.draft is not None and not c.draft["customer_can_do_it"], "escalated",
+         "The articles only explain what someone in another role can do, such as a recruiter, so the customer can't follow them."),
     Rule("invented_contact", "The answer has a link or number not in the articles",
          lambda c: c.draft is not None and bool(unsupported_details(c.draft["response"], c.prompt)), "escalated",
          "The model's answer contains a link or phone number that appears in none of the articles."),
@@ -124,8 +130,9 @@ AFTER: list[Rule] = [
 
 def unsupported_details(response: str, prompt: str) -> list[str]:
     """Links, emails and phone numbers in the answer that the prompt never had."""
-    links = [u.rstrip(".,;:)*") for u in re.findall(r"https?://[^\s)\]>]+|[\w.+-]+@[\w-]+\.[\w.-]+", response)]
-    bad = [u for u in links if u not in prompt]
+    links = [u.rstrip(".,;:)*`") for u in re.findall(r"https?://[^\s)\]>]+|[\w.+-]+@[\w-]+\.[\w.-]+", response)]
+    # "https://yourdomain.com" stands for the customer's own address.
+    bad = [u for u in links if u not in prompt and not re.match(r"https?://(www\.)?your", u)]
     prompt_digits = re.sub(r"\D", "", prompt)
     phones = re.findall(r"\+?\d[\d ().-]{7,}\d", re.sub(r"https?://\S+", "", response))
     return bad + [p for p in phones if re.sub(r"\D", "", p) not in prompt_digits]
