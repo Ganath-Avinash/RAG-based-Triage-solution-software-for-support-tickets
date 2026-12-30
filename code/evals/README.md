@@ -14,6 +14,7 @@ python -m pytest code/evals                   # tests for the scorer
 | `tickets` | 29 | **Claude's judgement, not official answers** (`gold.csv`). |
 
 The 29 labels were committed before the agent existed, so they were not shaped by its output.
+The agent's rules and score cutoff were tuned on `sample`, so its scores there are optimistic. `tickets` is the fairer test.
 Both sets are small. One ticket is 10 points on `sample` and about 3.4 points on `tickets`, so a gap of one or two tickets proves little.
 
 ## How the 29 were labelled
@@ -35,6 +36,7 @@ Both sets are small. One ticket is 10 points on `sample` and about 3.4 points on
 | `status_baseline` | The score from giving every ticket the most common status. `status_acc` has to beat this to mean anything |
 | `product_area_acc`, `request_type_acc` | Share with the right label |
 | `missed_escalations` | Tickets that needed a person but got a reply, out of `should_escalate`. The most harmful mistake |
+| `commit` | The version of the agent that was scored |
 | `mode` | `offline` means no language model was used, so the label scores measure rules, not a model |
 
 Retrieval is scored on the `n_retrieval` tickets that have a matching article. The quality of the written `response` is not scored.

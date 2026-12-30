@@ -10,6 +10,7 @@ Two sets, never merged:
 import argparse
 import csv
 import json
+import subprocess
 import sys
 from collections import Counter
 from datetime import datetime, timezone
@@ -125,6 +126,13 @@ def summarise(rows):
     }
 
 
+def current_commit():
+    """The commit being scored, with "+changes" if tracked files were edited."""
+    def git(*args):
+        return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True).stdout.strip()
+    return git("rev-parse", "--short", "HEAD") + ("+changes" if git("status", "--porcelain", "-uno") else "")
+
+
 def _majority(rows):
     return Counter(r["gold"]["status"] for r in rows).most_common(1)[0][0]
 
@@ -164,7 +172,7 @@ def main():
         rows = evaluate(load_set(name), run_pipeline, args.retriever)
         entry = {"date": datetime.now(timezone.utc).isoformat(timespec="seconds"), "set": name,
                  "labels": "official" if name == "sample" else "claude",
-                 "retriever": args.retriever, **summarise(rows)}
+                 "commit": current_commit(), "retriever": args.retriever, **summarise(rows)}
         print(f"\n{name} ({entry['labels']} labels)")
         for key, value in entry.items():
             print(f"  {key:26} {value}")
