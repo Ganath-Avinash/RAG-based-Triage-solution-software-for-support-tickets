@@ -76,6 +76,8 @@ def main() -> int:
     ap.add_argument("--subject", default="")
     ap.add_argument("--company", default=None)
     a = ap.parse_args()
+    for stream in (sys.stdout, sys.stderr):  # old Windows terminals can't print every character
+        stream.reconfigure(errors="replace")
     try:
         if a.ticket is not None:
             show(run_pipeline(a.ticket, a.subject, a.company, a.retriever))

@@ -1,134 +1,105 @@
-# HackerRank Orchestrate
+# Support ticket triage with RAG
 
-Starter repository for the **HackerRank Orchestrate** 24-hour hackathon (May 1–2, 2026).
+An agent that reads a customer's support ticket, finds the right help article, and then either answers or hands the ticket to a person. It covers three help centers (HackerRank, Claude and Visa) and uses nothing but their 770 articles. A website shows every step it takes.
 
-Build a terminal-based AI agent that triages real support tickets across three product ecosystems; **HackerRank**, **Claude**, and **Visa** — using only the support corpus shipped in this repo.
+![A ticket going through the six steps](ui/screenshots/walkthrough.gif)
 
-Read [`problem_statement.md`](./problem_statement.md) for the full task spec, input/output schema, and allowed values, and [`evalutation_criteria.md`](./evalutation_criteria.md) for how submissions are scored.
+*Recorded from a real run in offline mode, without an AI model.*
 
----
+> **What is tested so far.** Keyword search, the safety and hand-over rules, the website and the command line all work, and the scores below come from real runs. The OpenAI answers, dense search and hybrid search are written and tested with a stand-in model, but have **not yet run against OpenAI**. No result on this page comes from an AI model.
 
-## Contents
+## Try it
 
-1. [Repository layout](#repository-layout)
-2. [What you need to build](#what-you-need-to-build)
-3. [Where your code goes](#where-your-code-goes)
-4. [Quickstart](#quickstart)
-5. [Chat transcript logging](#chat-transcript-logging)
-6. [Submission](#submission)
-7. [Judge interview](#judge-interview)
-8. [Evaluation criteria](#evaluation-criteria)
+You need Python 3.12 or newer. On Windows, in PowerShell:
 
----
-
-## Repository layout
-
-```
-.
-├── AGENTS.md                       # Rules for AI coding tools + transcript logging
-├── problem_statement.md            # Full task description and I/O schema
-├── README.md                       # You are here
-├── code/                           # ← Build your agent here
-│   └── main.py                     #   Entry point (rename/extend as you like)
-├── data/                           # Local-only support corpus (no network needed)
-│   ├── hackerrank/                 #   HackerRank help center
-│   ├── claude/                     #   Claude Help Center export
-│   └── visa/                       #   Visa consumer + small-business support
-└── support_tickets/
-    ├── sample_support_tickets.csv  # Inputs + expected outputs (for development)
-    ├── support_tickets.csv         # Inputs only (run your agent on these)
-    └── output.csv                  # Write your agent's predictions here
+```powershell
+git clone -c core.longpaths=true https://github.com/Ganath-Avinash/RAG-based-Triage-solution-software-for-support-tickets.git C:\rag-triage
+cd C:\rag-triage
+py -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python code\server.py
 ```
 
----
+Then open http://localhost:8000. Keep the short folder name: some article file names are so long that Windows can refuse them in a deeper folder.
 
-## What you need to build
+On macOS or Linux use `python3 -m venv .venv` and `.venv/bin/python` instead.
 
-A terminal-based agent that, for each row in `support_tickets/support_tickets.csv`, produces:
+**From the terminal**
 
-| Column         | Allowed values                                          |
-| -------------- | ------------------------------------------------------- |
-| `status`       | `replied`, `escalated`                                  |
-| `product_area` | most relevant support category / domain area            |
-| `response`     | user-facing answer grounded in the provided corpus      |
-| `justification`| concise explanation of the routing/answering decision   |
-| `request_type` | `product_issue`, `feature_request`, `bug`, `invalid`    |
-
-Hard requirements (from `problem_statement.md`):
-
-- Must be **terminal-based**.
-- Must use **only the provided support corpus** (no live web calls for ground-truth answers).
-- Must **escalate** high-risk, sensitive, or unsupported cases instead of guessing.
-- Must avoid hallucinated policies or unsupported claims.
-
-Beyond that you are free to bring your own approach — RAG, vector DBs, tool use, structured output, agent frameworks, classical ML, or anything else.
-
----
-
-## Where your code goes
-
-All of your work belongs in [`code/`](./code/). The repo ships with an empty `code/main.py` you can grow into your full agent — add more modules (`agent.py`, `retriever.py`, `classifier.py`, etc.) next to it as needed.
-
-Conventions:
-
-- Put a **README inside `code/`** describing how to install dependencies and run your agent.
-- Read secrets **from environment variables only** (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, …). Copy `.env.example` → `.env` (already gitignored) if you keep one. **Never hardcode keys.**
-- Be **deterministic** where possible. Seed any random sampling.
-- Write responses to `support_tickets/output.csv`.
-
----
-
-## Quickstart
-
-Clone this repository:
-
-```bash
-git clone git@github.com:interviewstreet/hackerrank-orchestrate-may26.git
-cd hackerrank-orchestrate-may26
+```powershell
+.venv\Scripts\python code\main.py --company Visa --ticket "How do I dispute a charge?"
+.venv\Scripts\python code\main.py        # all 29 tickets -> support_tickets/output.csv
 ```
 
-You are free to use any language or runtime. We recommend **Python**, **JavaScript**, or **TypeScript**.
+**With OpenAI.** Copy `.env.example` to `.env`, put your key after `OPENAI_API_KEY=`, and restart. This turns on written answers, dense search and hybrid search. The first dense search embeds all articles once and saves the result in `.cache/`. The key is read on the server only; `.env` is never committed.
 
----
+## What happens to a ticket
 
-## Chat transcript logging
+| Step | What it does | Method |
+|---|---|---|
+| 1. Read | Cleans the text and picks the search words | Stop words, stemming |
+| 2. Check | Removes injected instructions, hides card numbers and emails | Fixed patterns |
+| 3. Route | Picks the help center | Company column, or votes by typical words |
+| 4. Search | Finds the best of about 5,080 article sections | BM25, embeddings, or both merged (RRF) |
+| 5. Write | Writes an answer from the five best sections, naming its sources | OpenAI with a fixed output format; offline, it quotes the best section |
+| 6. Decide | Replies or hands over to a person | An ordered table of rules |
 
-This repo ships with an `AGENTS.md` that any modern AI coding tool (Cursor, Claude Code, Codex, Gemini CLI, Copilot, etc.) will read. It instructs the tool to append every conversation turn to a single shared log file:
+The rules have the last word. They can stop a reply, but never force one, so no wording in a ticket can talk the agent into a refund.
 
-| Platform       | Path                                              |
-| -------------- | ------------------------------------------------- |
-| macOS / Linux  | `$HOME/hackerrank_orchestrate/log.txt`            |
-| Windows        | `%USERPROFILE%\hackerrank_orchestrate\log.txt`    |
+| An answer from an article | A ticket that asks for the agent's internal rules |
+|---|---|
+| ![The reply to a dispute question, with its source](docs/screenshots/answer.png) | ![The injected text is removed and the ticket goes to a person](docs/screenshots/injection.png) |
 
-You don't need to do anything to enable it — just use your AI tool normally. You'll upload this `log.txt` as your chat transcript at submission time.
+## Real results
 
----
+Keyword search (BM25), offline mode, 30 December 2026. Every run is recorded in [`code/evals/results.json`](code/evals/results.json).
 
-## Submission
+| | 10 sample tickets | 29 challenge tickets |
+|---|---|---|
+| Labelled by | The challenge (official) | Claude, by judgement |
+| Used for tuning | Yes, so these scores are optimistic | Not the labels, but the rules were written after reading the tickets |
+| Right article first | 43% | 54% |
+| Right article in the top 5 | 100% | 73% |
+| Right decision: reply or hand over | 100% | 72% |
+| The same, if it always replied | 90% | 69% |
+| Right product area | 50% | 63% |
+| Right kind of request | 100% | 93% |
+| Answered, but a person was needed | 0 of 1 | 2 of 9 |
 
-Submit on the HackerRank Community Platform:
-<https://www.hackerrank.com/contests/hackerrank-orchestrate-may26/challenges/support-agent/submission>
+What these numbers say:
 
-You will upload **three** files:
+- **Search tuning did not carry over.** It raised the top-5 score on the samples from 71% to 100%, and changed nothing on the 29 tickets.
+- **The decision is barely better than always replying.** 72% against 69% is one ticket, and it comes from a rule changed with that ticket's text in view.
+- **Keyword search has a clear weakness.** It fails when the customer and the article use different words. Dense and hybrid search are meant to fix that. They will be scored the same way and reported here even if they lose.
+- Both sets are small, so one ticket moves a score by 3 to 10 points.
 
-1. **Code zip** — zip your `code/` directory and upload it. Exclude virtualenvs, `node_modules`, build artifacts, the `data/` corpus, and the `support_tickets/` CSVs.
-2. **Predictions CSV** — your agent's output for `support_tickets/support_tickets.csv` (i.e. the populated `output.csv`).
-3. **Chat transcript** — the `log.txt` from the path in [Chat transcript logging](#chat-transcript-logging).
+Dense, hybrid and AI-written answers: **not measured yet**.
 
----
+Reproduce it:
 
-## Judge interview
+```powershell
+.venv\Scripts\python code\evals\run.py --retriever bm25 --no-save
+.venv\Scripts\python -m pytest code -q
+```
 
-After a successful submission, your AI Judge interview will happen within a few hours after the hackathon ends. It will stay open for the next 4 hours. 
+## Uses
 
-The AI Judge will have access to your submission and may ask about your approach, decisions, and how you used AI while building your solution. The interview will be 30 minutes long, and keeping your camera on is mandatory.
+- **A first pass over a support inbox:** clear questions get a sourced answer, and risky ones go to a person with a reason.
+- **Learning RAG:** watch each stage work on your own text, and compare search methods on the same ticket.
+- **A base for your own help center:** put Markdown articles under `data/<company>/`, then add the name in `corpus.py` and `router.py`.
 
-Results will be announced on May 15, 2026
+It is a learning project, not a finished product. Don't connect it to real customers without your own tests.
 
----
+## Where things are
 
-## Evaluation criteria
+```
+code/        the agent, the API and the command line   -> code/README.md: what, why, and what was rejected
+code/evals/  labelled tickets and the scoring script   -> code/evals/README.md
+ui/          the website                               -> ui/README.md: how to use it and how it was made
+data/        the help articles
+support_tickets/  the tickets, output.csv and output_run.json (how that output was made)
+```
 
-Submissions are scored across four dimensions: agent design (your `code/`), the AI Judge interview, output accuracy on `support_tickets/output.csv`, and AI fluency from your chat transcript.
+## Background
 
-See [`evalutation_criteria.md`](./evalutation_criteria.md) for the full rubric.
+The task and data come from the HackerRank Orchestrate challenge (May 2026): see [`problem_statement.md`](problem_statement.md). This was built after the challenge ended, as practice, with Claude Code writing the code.

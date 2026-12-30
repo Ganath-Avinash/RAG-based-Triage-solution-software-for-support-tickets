@@ -8,7 +8,7 @@ Recorded from the real backend in offline mode, at the fast speed.
 
 ## Launch it on Windows
 
-You need Python 3.10 or newer. In PowerShell, from the project folder:
+You need Python 3.12 or newer. In PowerShell, from the project folder:
 
 ```powershell
 py -m venv .venv
