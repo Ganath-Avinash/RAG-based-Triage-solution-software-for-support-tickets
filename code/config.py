@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+from dataclasses import dataclass
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -21,9 +22,33 @@ def _load_dotenv(path: Path = REPO_ROOT / ".env") -> None:
 
 _load_dotenv()
 
-CHAT_MODEL = os.environ.get("OPENAI_CHAT_MODEL", "gpt-6-luna")
-EMBED_MODEL = os.environ.get("OPENAI_EMBED_MODEL", "text-embedding-3-small")
+EMBED_MODEL = os.environ.get("EMBED_MODEL", "BAAI/bge-small-en-v1.5")
 
 
-def has_key() -> bool:
-    return bool(os.environ.get("OPENAI_API_KEY"))
+@dataclass(frozen=True)
+class Provider:
+    """A service that writes answers. Both speak the same API."""
+
+    name: str
+    key_variable: str
+    base_url: str | None
+    model: str
+    options: dict
+
+
+PROVIDERS = (
+    Provider("Groq", "GROQ_API_KEY", "https://api.groq.com/openai/v1",
+             os.environ.get("GROQ_CHAT_MODEL", "openai/gpt-oss-120b"),
+             {"temperature": 0, "seed": 7, "reasoning_effort": "low"}),
+    Provider("OpenAI", "OPENAI_API_KEY", None,
+             os.environ.get("OPENAI_CHAT_MODEL", "gpt-6-luna"),
+             {"reasoning_effort": "low"}),
+)
+
+
+def provider() -> Provider | None:
+    """The first provider with a key, or None. TRIAGE_OFFLINE=1 turns models off,
+    so that search methods can be compared without a model in the way."""
+    if os.environ.get("TRIAGE_OFFLINE") == "1":
+        return None
+    return next((p for p in PROVIDERS if os.environ.get(p.key_variable)), None)

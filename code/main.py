@@ -2,7 +2,7 @@
 
 python code/main.py                          all tickets -> support_tickets/output.csv
 python code/main.py --ticket "..."           one ticket, printed step by step
-python code/main.py --retriever hybrid       needs OPENAI_API_KEY
+python code/main.py --retriever hybrid       words and meaning together
 """
 
 from __future__ import annotations
@@ -59,12 +59,12 @@ def run_csv(source: Path, target: Path, retriever: str) -> None:
     modes = Counter(t["mode"] for t in traces)
     # Kept beside the CSV, so nobody mistakes an offline run for a model run.
     info = {"date": datetime.now(timezone.utc).isoformat(timespec="seconds"), "retriever": retriever, "modes": dict(modes),
-            "model": config.CHAT_MODEL if modes["llm"] else None, "tickets": len(rows),
+            "model": config.provider().model if modes["llm"] else None, "tickets": len(rows),
             "status": dict(Counter(t["result"]["status"] for t in traces))}
     target.with_name(target.stem + "_run.json").write_text(json.dumps(info, indent=2) + "\n", encoding="utf-8")
     print(f"\nWrote {target}  (mode: {', '.join(modes)}, search: {retriever})")
     if modes["offline"]:
-        print("Offline replies quote the best article. Set OPENAI_API_KEY for written answers.")
+        print("Offline replies quote the best article. Set GROQ_API_KEY for written answers.")
 
 
 def main() -> int:

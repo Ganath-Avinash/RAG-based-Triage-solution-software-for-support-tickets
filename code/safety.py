@@ -33,7 +33,7 @@ PERSONAL_DATA = {
     "email address": re.compile(r"\b[\w.+-]+@[\w-]+\.[\w.-]+\b"),
     "order or payment ID": re.compile(r"\b(?:cs|pi|ch|in|sub|cus)_(?:live|test)?_?\w{6,}\b"),
     "card number": re.compile(r"\b\d(?:[ -]?\d){12,18}\b"),
-    "secret key": re.compile(r"\b(?:sk|pk|ghp|xox[bp])[-_][\w-]{12,}\b"),
+    "secret key": re.compile(r"\b(?:g?sk|pk|ghp|xox[bp])[-_][\w-]{12,}\b"),
 }
 FOREIGN_WORDS = {
     "French": set("bonjour ma mon mes est ete pendant pour les des vous que dites moi quoi faire avec sur une je ne pas".split()),

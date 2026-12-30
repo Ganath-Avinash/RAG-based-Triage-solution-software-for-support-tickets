@@ -2,7 +2,7 @@
 
 ```bash
 python code/evals/run.py --retriever bm25     # scores both sets, appends to results.json
-python code/evals/run.py --retriever hybrid   # dense and hybrid need OPENAI_API_KEY
+python code/evals/run.py --retriever hybrid   # dense and hybrid download a small model once
 python -m pytest code/evals                   # tests for the scorer
 ```
 

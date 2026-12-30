@@ -4,6 +4,7 @@ numpy==2.5.3
 pydantic==2.13.5
 fastapi==0.170.8
 uvicorn==0.55.0
-openai==3.76.1
+openai==3.76.1        # client for Groq and OpenAI
+fastembed==0.10.0     # embeddings on this computer, no key needed
 pytest==9.1.1
 httpx2==2.13.1   # used by FastAPI's TestClient in the tests

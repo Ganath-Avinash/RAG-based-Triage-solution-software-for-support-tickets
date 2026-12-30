@@ -1,4 +1,4 @@
-"""Writing the reply: OpenAI when there is a key, a quoted article when not."""
+"""Writing the reply: a model when there is a key, a quoted article when not."""
 
 from __future__ import annotations
 

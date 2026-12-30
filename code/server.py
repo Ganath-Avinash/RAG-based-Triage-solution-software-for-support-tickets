@@ -6,6 +6,7 @@ import argparse
 import csv
 import json
 import sys
+import threading
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Literal
@@ -32,6 +33,7 @@ TICKETS = REPO_ROOT / "support_tickets" / "support_tickets.csv"
 async def lifespan(_: FastAPI):
     for company in (None, *COMPANIES):  # build the indexes now, so the first ticket is fast
         search.bm25_index(company)
+    threading.Thread(target=search.warm_up, daemon=True).start()  # may download the model
     yield
 
 
