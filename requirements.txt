@@ -1,0 +1,9 @@
+# Pinned for reproducibility.
+PyYAML==6.0.3
+numpy==2.5.3
+pydantic==2.13.5
+fastapi==0.170.8
+uvicorn==0.55.0
+openai==3.76.1
+pytest==9.1.1
+httpx2==2.13.1   # used by FastAPI's TestClient in the tests

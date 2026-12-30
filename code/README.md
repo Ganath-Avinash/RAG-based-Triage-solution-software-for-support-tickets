@@ -1,0 +1,92 @@
+# How the agent works
+
+One ticket goes through six stages. `run_pipeline()` in `pipeline.py` runs them and returns a **Trace**: a record of what every stage saw and did. The website draws the Trace, the evals score it and the command line writes it to CSV, so all three show the same run.
+
+```
+normalize -> safety -> route -> retrieve -> generate -> policy
+```
+
+```bash
+pip install -r requirements.txt
+python code/server.py                                    # website on http://localhost:8000
+python code/main.py                                      # all tickets -> support_tickets/output.csv
+python code/main.py --company Visa --ticket "How do I dispute a charge?"
+python code/evals/run.py --retriever bm25                # scores
+python -m pytest code -q                                 # tests, no key or network needed
+```
+
+Set `OPENAI_API_KEY` (or copy `.env.example` to `.env`) to turn on dense and hybrid search and written answers. Without it the agent runs in **offline** mode: BM25 search, the same rules, and a reply that quotes the best article.
+
+## The modules
+
+| File | Job |
+|---|---|
+| `corpus.py` | Reads the articles and cuts them into chunks |
+| `textutil.py` | Turns text into search terms |
+| `safety.py` | Flags injected instructions and harmful requests, hides personal data |
+| `router.py` | Picks the help center: HackerRank, Claude or Visa |
+| `retriever.py` | BM25, dense and hybrid search |
+| `generator.py` | Builds the prompt; writes or quotes the reply |
+| `policy.py` | The table of rules that decides reply or escalate |
+| `llm.py` | The only file that talks to OpenAI |
+| `pipeline.py` | Runs the stages and records the Trace |
+| `server.py`, `main.py` | Website and API; command line |
+| `evals/` | Labelled tickets and the scoring script |
+
+## What, why, and what was rejected
+
+### 1. Chunking (`corpus.py`)
+- **What:** 770 articles become about 5,080 chunks, split at headings, with a limit of about 300 words. Each chunk starts with its article title and breadcrumbs.
+- **Why:** a help-center section is already one idea. A section called "Prerequisites" means nothing alone, but does with its title in front.
+- **Rejected:** fixed-size cuts, which split steps and tables in half; LangChain splitters, which hide the logic and don't handle this corpus's HTML tables.
+- **Bugs found on the way:** the export glued every section heading onto many article titles, which made long articles match almost anything. Merging small sections also lost some FAQ questions. Both are fixed and tested.
+
+### 2. Safety (`safety.py`)
+- **What:** regular expressions find injected instructions and harmful requests. Injected sentences are removed, and the rest of the ticket is still answered. Card numbers, emails, keys and payment IDs are hidden before anything leaves the computer.
+- **Why:** a model can be talked out of a rule. A regular expression can't.
+- **Rejected:** asking a model "is this an attack?", because the attack would then be in that model's prompt too.
+- **Limit:** new wording can get past patterns. That is why the prompt also marks the ticket as untrusted, and `policy.py` checks the answer afterwards.
+
+### 3. Routing (`router.py`)
+- **What:** uses the company column. If it is empty, product names and typical words vote.
+- **Why:** searching one help center stops a Visa "dispute" from finding a HackerRank "score dispute".
+- **Rejected:** always choosing the most likely company. With no evidence the answer is "unknown".
+
+### 4. Search (`retriever.py`)
+- **BM25** scores shared words: rare words count more, repeats count less each time, long chunks are penalised. It is about 30 lines here, so each part can be explained. It is strong on exact terms such as "LTI", and blind to paraphrases.
+- **Dense** compares meaning, using OpenAI embeddings. It handles paraphrases and other languages.
+- **Hybrid** merges both lists with Reciprocal Rank Fusion: each chunk gets `1 / (60 + rank)` from each list. Only ranks are used, because BM25 scores and cosines have different scales.
+- **Rejected:** a vector database. Comparing 5,000 vectors directly takes milliseconds and is exact.
+- **Confidence** is the share of the ticket's search terms, weighted by rarity, that the best chunks contain. Raw BM25 scores have no fixed scale, so no threshold on them would make sense.
+
+### 5. Answering (`generator.py`, `llm.py`)
+- **What:** the model gets the five best chunks, labelled S1 to S5, and must return JSON that matches a schema, including the labels it used.
+- **Why:** the schema makes invalid labels impossible. The source labels make each answer checkable.
+- **Repeatable:** every model response is saved under `.cache/`, keyed by the exact request.
+
+### 6. Policy (`policy.py`)
+- **What:** an ordered table of rules; the first that fires decides. Most look only at the ticket, and when one fires the model isn't called. Three check the model's answer: it must cite a source, and may not contain a link or phone number that the articles don't have.
+- **Why:** rules can only make the outcome more careful. They can turn a reply into an escalation, never the reverse.
+- **Rejected:** letting the model decide about refunds or account access.
+
+## What the BM25 tuning did, and didn't, improve
+
+Offline mode, before (`21e5a8f`) and after (`abd5f60`):
+
+| | 10 samples (official labels, used for tuning) | 29 tickets (labelled by Claude) |
+|---|---|---|
+| Right article first (hit@1) | 0.43 -> 0.43 | 0.54 -> 0.54 |
+| Right article in the top 5 (hit@5) | 0.71 -> 1.00 | 0.73 -> 0.73 |
+| MRR | 0.55 -> 0.69 | 0.63 -> 0.61 |
+| Reply or escalate | 1.00 -> 1.00 | 0.69 -> 0.72 |
+| Missed escalations | 0 of 1 | 2 of 9, unchanged |
+
+- The search tuning (subject weight, release-note weight) helped only the samples it was tuned on. It did not carry over to the 29 tickets.
+- The gain from 0.69 to 0.72 is **one ticket**, "please pause our subscription". It comes from no longer escalating pause and cancel requests. That rule was changed with this ticket's text in view, so the gain is not evidence that the agent generalises. The message of commit `3cb9dad` says "tuned on the 10 labelled samples only"; that is wrong for this rule.
+- Always replying would score 0.69 on the 29 tickets, so 0.72 is barely better.
+
+## Known limits
+- The rules were written after reading the 29 tickets, so new kinds of wording will do worse.
+- Offline replies quote one passage. They can't combine articles or answer in another language.
+- `MIN_SIMILARITY` in `policy.py` has not been tuned on real embeddings.
+- Visa has only 14 short pages, so many Visa questions have no good article.
