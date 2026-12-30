@@ -127,10 +127,12 @@ def summarise(rows):
 
 
 def current_commit():
-    """The commit being scored, with "+changes" if tracked files were edited."""
+    """The commit being scored, with "+changes" if tracked files were edited.
+    The score files themselves don't count: saving one run must not mark the next."""
     def git(*args):
         return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True).stdout.strip()
-    return git("rev-parse", "--short", "HEAD") + ("+changes" if git("status", "--porcelain", "-uno") else "")
+    return git("rev-parse", "--short", "HEAD") + ("+changes" if git(
+        "status", "--porcelain", "-uno", "--", ".", ":!code/evals/results.json", ":!code/evals/details") else "")
 
 
 def _majority(rows):
