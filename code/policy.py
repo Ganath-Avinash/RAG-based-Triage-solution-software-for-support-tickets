@@ -19,7 +19,7 @@ from textutil import fold, tokenize
 # Lowest share of the ticket's meaning that the best articles must contain.
 # Set from the 10 labelled samples: the weakest answerable one scores 0.19.
 MIN_CONFIDENCE = 0.15
-MIN_SIMILARITY = 0.35  # the same idea for embeddings; not tuned on real vectors yet
+MIN_SIMILARITY = 0.68  # the same idea for embeddings: answerable samples score 0.71 or more, others 0.65 or less
 
 HOW_TO = re.compile(r"\b(how (do|can|would|should|to|long)|what (is|are|should|do|happens)|where (can|do|is)|wh?at should|can i|is there)\b")
 

@@ -180,7 +180,7 @@ def main():
             sys.exit("Every ticket failed, so nothing was recorded.")
         if not args.no_save:
             append_run(HERE / "results.json", entry)
-            write_details(HERE / "details" / f"{name}_{args.retriever}.csv", rows)
+            write_details(HERE / "details" / f"{name}_{args.retriever}_{entry['mode']}.csv", rows)
 
 
 if __name__ == "__main__":

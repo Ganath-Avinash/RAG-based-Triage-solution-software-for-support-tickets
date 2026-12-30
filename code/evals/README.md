@@ -40,4 +40,4 @@ Both sets are small. One ticket is 10 points on `sample` and about 3.4 points on
 | `mode` | `offline` means no language model was used, so the label scores measure rules, not a model |
 
 Retrieval is scored on the `n_retrieval` tickets that have a matching article. The quality of the written `response` is not scored.
-`details/` has one line per ticket for the latest saved run of each retriever and set.
+`details/` has one line per ticket for the latest saved run of each set, retriever and mode.

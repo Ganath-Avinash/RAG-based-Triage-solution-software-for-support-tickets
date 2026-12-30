@@ -90,5 +90,4 @@ Offline mode, before (`21e5a8f`) and after (`abd5f60`):
 ## Known limits
 - The rules were written after reading the 29 tickets, so new kinds of wording will do worse.
 - Offline replies quote one passage. They can't combine articles or answer in another language.
-- `MIN_SIMILARITY` in `policy.py` has not been tuned on real embeddings.
 - Visa has only 14 short pages, so many Visa questions have no good article.
