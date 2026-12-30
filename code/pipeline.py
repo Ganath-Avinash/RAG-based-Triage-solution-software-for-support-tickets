@@ -30,13 +30,17 @@ class _Stages:
         self.items: list[dict] = []
         self._start = time.perf_counter()
 
-    def add(self, name: str, data: dict, skipped: str | None = None) -> None:
+    def lap(self) -> float:
+        """Milliseconds since the last lap or stage."""
         now = time.perf_counter()
-        stage = {"name": name, "ms": round((now - self._start) * 1000, 2), "data": data}
+        ms, self._start = (now - self._start) * 1000, now
+        return ms
+
+    def add(self, name: str, data: dict, skipped: str | None = None, ms: float | None = None) -> None:
+        stage = {"name": name, "ms": round(self.lap() if ms is None else ms, 2), "data": data}
         if skipped:
             stage["skipped"] = skipped
         self.items.append(stage)
-        self._start = time.perf_counter()
 
 
 def run_pipeline(
@@ -59,6 +63,7 @@ def run_pipeline(
     # Safety runs on the raw text first, because the search query must be built
     # from the cleaned text. The trace keeps the reading order of the contract.
     report = safety.check(raw)
+    safety_ms = stages.lap()
     query, translated = report.clean_text, False
     if report.language != "English" and llm_on and stop_after != "retrieve" and query:
         try:
@@ -66,7 +71,7 @@ def run_pipeline(
         except llm.LLMUnavailable:
             pass  # search the original words instead
     stages.add("normalize", {"query": query, "tokens": tokenize(query), "translated": translated})
-    stages.add("safety", {"checks": report.checks})
+    stages.add("safety", {"checks": report.checks}, ms=safety_ms)
 
     routed = router.route(report.clean_text, company)
     key = routed["key"]

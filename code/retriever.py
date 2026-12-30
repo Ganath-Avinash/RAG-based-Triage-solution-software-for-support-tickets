@@ -12,6 +12,7 @@ import numpy as np
 import config
 import llm
 from corpus import COMPANIES, Chunk, build_chunks
+from router import DISPLAY
 from textutil import surface_matches, tokenize
 
 RETRIEVERS = ("bm25", "dense", "hybrid")
@@ -132,7 +133,7 @@ def to_hits(ranking: list[tuple[Chunk, float]], terms: list[str]) -> list[dict]:
             "rank": rank,
             "score": round(score, 4),
             "title": f"{c.title} > {c.heading}" if c.heading else c.title,
-            "company": c.company,
+            "company": DISPLAY[c.company],
             "product_area": c.product_area,
             "source_url": c.source_url,
             "text": c.text,

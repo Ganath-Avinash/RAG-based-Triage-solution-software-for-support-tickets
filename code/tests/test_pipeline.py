@@ -32,7 +32,7 @@ def test_word_forms_share_a_stem():
 def test_bm25_finds_the_dispute_faq_and_stays_in_one_company():
     hits = retrieve("How do I dispute a charge", "visa")["lists"]["bm25"]
     assert "dispute" in hits[0]["title"].lower()
-    assert {h["company"] for h in hits} == {"visa"}
+    assert {h["company"] for h in hits} == {"Visa"}
     assert "dispute" in hits[0]["matched_terms"]
 
 
