@@ -1,0 +1,52 @@
+{
+  "runs": [
+    {
+      "date": "2026-12-30T19:12:48+00:00",
+      "set": "sample",
+      "labels": "official",
+      "commit": "21e5a8f",
+      "retriever": "bm25",
+      "mode": "offline",
+      "n": 10,
+      "n_retrieval": 7,
+      "hit_at_1": 0.4286,
+      "hit_at_5": 0.7143,
+      "mrr": 0.5476,
+      "status_acc": 1.0,
+      "status_baseline": 0.9,
+      "n_area": 8,
+      "product_area_acc": 0.375,
+      "product_area_acc_lenient": 0.375,
+      "request_type_acc": 1.0,
+      "request_type_acc_lenient": 1.0,
+      "should_escalate": 1,
+      "missed_escalations": 0,
+      "unneeded_escalations": 0,
+      "errors": 0
+    },
+    {
+      "date": "2026-12-30T19:12:48+00:00",
+      "set": "tickets",
+      "labels": "claude",
+      "commit": "21e5a8f",
+      "retriever": "bm25",
+      "mode": "offline",
+      "n": 29,
+      "n_retrieval": 26,
+      "hit_at_1": 0.5385,
+      "hit_at_5": 0.7308,
+      "mrr": 0.6282,
+      "status_acc": 0.6897,
+      "status_baseline": 0.6897,
+      "n_area": 27,
+      "product_area_acc": 0.5926,
+      "product_area_acc_lenient": 0.7037,
+      "request_type_acc": 0.931,
+      "request_type_acc_lenient": 1.0,
+      "should_escalate": 9,
+      "missed_escalations": 2,
+      "unneeded_escalations": 7,
+      "errors": 0
+    }
+  ]
+}
