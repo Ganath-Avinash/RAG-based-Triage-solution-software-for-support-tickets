@@ -30,11 +30,16 @@ def build_prompt(ticket_text: str, company: str, hits: list[dict]) -> str:
     return f"Company: {company}\n\n<sources>\n{sources}\n</sources>\n\n<ticket>\n{safe}\n</ticket>"
 
 
+LABEL_RE = re.compile(r"\s*[(\[][^()\[\]\n]{0,20}\bS\d+\b[^()\[\]\n]{0,20}[)\]]")
+
+
 def write_with_llm(prompt: str, hits: list[dict]) -> dict:
     draft = llm.draft_answer(SYSTEM, prompt).model_dump()
     labels = {f"S{i}": h["id"] for i, h in enumerate(hits, 1)}
     # Labels the model made up are dropped here, and policy.py escalates if none are left.
     cited = [labels[s.strip("[] ")] for s in draft["cited_sources"] if s.strip("[] ") in labels]
+    # The customer can't know what "(see S4)" means. The prompt forbids it, but the model slips.
+    draft["response"] = LABEL_RE.sub("", draft["response"])
     return {**draft, "cited_ids": list(dict.fromkeys(cited))}
 
 

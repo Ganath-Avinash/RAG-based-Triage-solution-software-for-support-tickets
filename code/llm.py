@@ -62,8 +62,9 @@ def available() -> bool:
     if checked and time.monotonic() - checked < RECHECK_SECONDS:
         return ok
     try:
-        _client(provider).with_options(timeout=8, max_retries=0).models.retrieve(provider.model)
-        ok = True
+        # The whole list, because Groq can't look up one model with a slash in its name.
+        models = _client(provider).with_options(timeout=8, max_retries=0).models.list()
+        ok = any(m.id == provider.model for m in models)
     except Exception:  # any failure means "not usable now"
         ok = False
     _reachable = (time.monotonic(), ok)

@@ -143,6 +143,11 @@ def test_bad_model_answers_are_escalated(monkeypatch, over, rule):
     assert rule in [r["id"] for r in t["stages"][5]["data"]["rules"] if r["fired"]]
 
 
+def test_source_labels_are_removed_from_the_reply(monkeypatch):
+    fake_model(monkeypatch, response="Call your bank (voir S4). Then wait [S1, S2]. It is free (from the USA).")
+    assert run("How do I dispute a charge", "Visa")["result"]["response"] == "Call your bank. Then wait. It is free (from the USA)."
+
+
 def test_the_model_is_never_asked_when_a_rule_decides(monkeypatch):
     monkeypatch.setattr(llm, "available", lambda: True)
     monkeypatch.setattr(llm, "draft_answer", lambda *a: pytest.fail("model was called"))
@@ -182,6 +187,16 @@ def test_groq_request_is_strict_and_cached(monkeypatch, tmp_path):
     schema = sent[0]["response_format"]["json_schema"]
     assert sent[0]["model"].startswith("openai/gpt-oss") and schema["strict"] and schema["schema"]["additionalProperties"] is False
     assert "not-a-real-key" not in "".join(f.read_text() for f in tmp_path.rglob("*.json"))
+
+
+def test_a_client_can_be_made_for_every_provider(monkeypatch):
+    """A bug here once looked like "no model connected", because available()
+    treats every error as not usable."""
+    import config
+
+    for p in config.PROVIDERS:
+        monkeypatch.setenv(p.key_variable, "not-a-real-key")
+        assert llm._client(p) is llm._client(p)
 
 
 # --- API ------------------------------------------------------------------

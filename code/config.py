@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -33,7 +33,7 @@ class Provider:
     key_variable: str
     base_url: str | None
     model: str
-    options: dict
+    options: dict = field(hash=False)  # a dict can't be hashed, and _client() caches by provider
 
 
 PROVIDERS = (
