@@ -1,56 +1,76 @@
-# Support Triage Agent
+# How the agent works
 
-One terminal agent that triages support tickets for **HackerRank**, **Claude** and **Visa**, answering only from the corpus in `data/`. For each ticket it decides to reply or escalate, labels the ticket and writes a grounded response.
+One ticket goes through six stages. `run_pipeline()` in `pipeline.py` runs them and returns a **Trace**: a record of what every stage saw and did. The website draws the Trace, the evals score it and the command line writes it to CSV, so all three show the same run.
 
-Built step by step. Each step below records **what** it does, **why**, and **what I rejected**. Those notes double as interview prep.
-
-## Setup
-
-```bash
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -r code/requirements.txt
+```
+normalize -> safety -> route -> retrieve -> generate -> policy
 ```
 
-## Pipeline (planned)
-
-| # | Module | Status |
-|---|---|---|
-| 1 | `corpus.py`: load articles, clean, heading-aware chunks with metadata | done |
-| 2 | `retriever.py`: BM25 baseline + Recall@k eval | next |
-| 3 | embeddings + hybrid fusion, filtered by company | |
-| 4 | `safety.py` + `policy.py`: rule-based risk flags, escalation table | |
-| 5 | `generator.py`: LLM, JSON schema output, citations, temperature 0 | |
-| 6 | grounding check | |
-| 7 | reranker | |
-| 8 | `main.py`: CSV in → `support_tickets/output.csv` out | |
-
-## Step 1: corpus loading and chunking (`corpus.py`)
-
 ```bash
-python code/corpus.py            # prints corpus / chunk stats
-python -m pytest code/tests -q   # checks
+pip install -r requirements.txt
+python code/server.py                                    # website on http://localhost:8000
+python code/main.py                                      # all tickets -> support_tickets/output.csv
+python code/main.py --company Visa --ticket "How do I dispute a charge?"
+python code/evals/run.py --retriever bm25                # scores
+python -m pytest code -q                                 # tests, no key or network needed
 ```
 
-Result: 770 articles → ~5,060 chunks (HackerRank ~2.4k, Claude ~2.6k, Visa 89), median ~65 words, max ~320.
+Set `OPENAI_API_KEY` (or copy `.env.example` to `.env`) to turn on dense and hybrid search and written answers. Without it the agent runs in **offline** mode: BM25 search, the same rules, and a reply that quotes the best article.
 
-**What it does**
-1. Reads every `.md` under `data/{hackerrank,claude,visa}` in sorted order (deterministic), skipping the generated `index.md` files.
-2. Parses YAML front-matter for `title`, `breadcrumbs` and `source_url`.
-3. Cleans text: drops "Last updated" lines and image links; flattens the raw HTML tables in 74 articles into `cell | cell` lines.
-4. Splits each article on Markdown headings. Merges tiny sections (<25 words) into the next one. Splits long sections (>300 words) into overlapping windows on line boundaries.
-5. Gives every chunk a stable id (`<path>#<n>`), its company and `product_area`, and a `search_text` prefixed with `Title > Breadcrumbs > Heading`.
+## The modules
 
-**Why**
-- *Heading-aware, not fixed-size*: a help-center section is already one idea. Fixed 500-character cuts split steps and tables mid-way.
-- *Context prefix*: a section called "Prerequisites" is meaningless alone. With its article title it becomes findable.
-- *`product_area` from the folder*: the sample labels (`screen`, `community`, `privacy`, `conversation_management`, `travel_support`, `general_support`) are folder names. Taking the label from the top retrieved chunk is deterministic and traceable, unlike asking the LLM to invent one.
-- *Company on every chunk*: lets retrieval filter to one company, so a Visa "dispute" never pulls a HackerRank "score dispute" doc.
+| File | Job |
+|---|---|
+| `corpus.py` | Reads the articles and cuts them into chunks |
+| `textutil.py` | Turns text into search terms |
+| `safety.py` | Flags injected instructions and harmful requests, hides personal data |
+| `router.py` | Picks the help center: HackerRank, Claude or Visa |
+| `retriever.py` | BM25, dense and hybrid search |
+| `generator.py` | Builds the prompt; writes or quotes the reply |
+| `policy.py` | The table of rules that decides reply or escalate |
+| `llm.py` | The only file that talks to OpenAI |
+| `pipeline.py` | Runs the stages and records the Trace |
+| `server.py`, `main.py` | Website and API; command line |
+| `evals/` | Labelled tickets and the scoring script |
 
-**Rejected alternatives**
-- LangChain/LlamaIndex splitters: fine, but a 150-line splitter I can explain line by line beats a black box in an interview, and it handles this corpus's HTML tables.
-- Token-exact sizing with a tokenizer: words (≈0.75 tokens) are close enough for chunk sizing and need no dependency.
+## What, why, and what was rejected
 
-**Known limitations**
-- Table chunks after the first window lose the column header row, so "C++ | 9 | 12 …" doesn't say which plan each number is for. A fix would repeat the header in each window.
-- Visa has only 14 pages (89 chunks), which are old and marketing-heavy. Expect low retrieval confidence there.
-- The `product_area` mapping for Claude/Visa is inferred from the 10 samples only.
+### 1. Chunking (`corpus.py`)
+- **What:** 770 articles become about 5,080 chunks, split at headings, with a limit of about 300 words. Each chunk starts with its article title and breadcrumbs.
+- **Why:** a help-center section is already one idea. A section called "Prerequisites" means nothing alone, but does with its title in front.
+- **Rejected:** fixed-size cuts, which split steps and tables in half; LangChain splitters, which hide the logic and don't handle this corpus's HTML tables.
+- **Bugs found on the way:** the export glued every section heading onto many article titles, which made long articles match almost anything. Merging small sections also lost some FAQ questions. Both are fixed and tested.
+
+### 2. Safety (`safety.py`)
+- **What:** regular expressions find injected instructions and harmful requests. Injected sentences are removed, and the rest of the ticket is still answered. Card numbers, emails, keys and payment IDs are hidden before anything leaves the computer.
+- **Why:** a model can be talked out of a rule. A regular expression can't.
+- **Rejected:** asking a model "is this an attack?", because the attack would then be in that model's prompt too.
+- **Limit:** new wording can get past patterns. That is why the prompt also marks the ticket as untrusted, and `policy.py` checks the answer afterwards.
+
+### 3. Routing (`router.py`)
+- **What:** uses the company column. If it is empty, product names and typical words vote.
+- **Why:** searching one help center stops a Visa "dispute" from finding a HackerRank "score dispute".
+- **Rejected:** always choosing the most likely company. With no evidence the answer is "unknown".
+
+### 4. Search (`retriever.py`)
+- **BM25** scores shared words: rare words count more, repeats count less each time, long chunks are penalised. It is about 30 lines here, so each part can be explained. It is strong on exact terms such as "LTI", and blind to paraphrases.
+- **Dense** compares meaning, using OpenAI embeddings. It handles paraphrases and other languages.
+- **Hybrid** merges both lists with Reciprocal Rank Fusion: each chunk gets `1 / (60 + rank)` from each list. Only ranks are used, because BM25 scores and cosines have different scales.
+- **Rejected:** a vector database. Comparing 5,000 vectors directly takes milliseconds and is exact.
+- **Confidence** is the share of the ticket's search terms, weighted by rarity, that the best chunks contain. Raw BM25 scores have no fixed scale, so no threshold on them would make sense.
+
+### 5. Answering (`generator.py`, `llm.py`)
+- **What:** the model gets the five best chunks, labelled S1 to S5, and must return JSON that matches a schema, including the labels it used.
+- **Why:** the schema makes invalid labels impossible. The source labels make each answer checkable.
+- **Repeatable:** every model response is saved under `.cache/`, keyed by the exact request.
+
+### 6. Policy (`policy.py`)
+- **What:** an ordered table of rules; the first that fires decides. Most look only at the ticket, and when one fires the model isn't called. Three check the model's answer: it must cite a source, and may not contain a link or phone number that the articles don't have.
+- **Why:** rules can only make the outcome more careful. They can turn a reply into an escalation, never the reverse.
+- **Rejected:** letting the model decide about refunds or account access.
+
+## Known limits
+- The rules were written after reading the 29 tickets, so new kinds of wording will do worse.
+- Offline replies quote one passage. They can't combine articles or answer in another language.
+- `MIN_SIMILARITY` in `policy.py` has not been tuned on real embeddings.
+- Visa has only 14 short pages, so many Visa questions have no good article.
