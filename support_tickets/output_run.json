@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-30T20:04:38+00:00",
+  "date": "2026-12-30T20:19:11+00:00",
   "retriever": "hybrid",
   "modes": {
     "llm": 29
@@ -7,7 +7,7 @@
   "model": "openai/gpt-oss-120b",
   "tickets": 29,
   "status": {
-    "escalated": 14,
-    "replied": 15
+    "escalated": 16,
+    "replied": 13
   }
 }
