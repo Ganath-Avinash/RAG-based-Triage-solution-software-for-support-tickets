@@ -246,3 +246,10 @@ def test_a_placeholder_link_is_not_an_invented_one(monkeypatch):
 def test_the_prompt_names_the_reply_language():
     assert "Reply language: French" in generator.build_prompt("x", "Visa", [], "French")
     assert "Reply language: English" in generator.build_prompt("x", "Visa", [])
+
+
+def test_a_link_may_add_the_site_to_a_path_from_the_article():
+    prompt = "URL: https://www.visa.co.in/support.html\nVisit [this page](/support/lost.html)."
+    assert not policy.unsupported_details("See https://www.visa.co.in/support/lost.html.", prompt)
+    assert policy.unsupported_details("See https://www.visa.co.in/support/other.html.", prompt)
+    assert policy.unsupported_details("See https://evil.example/support/lost.html.", prompt)

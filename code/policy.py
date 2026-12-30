@@ -131,8 +131,15 @@ AFTER: list[Rule] = [
 def unsupported_details(response: str, prompt: str) -> list[str]:
     """Links, emails and phone numbers in the answer that the prompt never had."""
     links = [u.rstrip(".,;:)*`") for u in re.findall(r"https?://[^\s)\]>]+|[\w.+-]+@[\w-]+\.[\w.-]+", response)]
-    # "https://yourdomain.com" stands for the customer's own address.
-    bad = [u for u in links if u not in prompt and not re.match(r"https?://(www\.)?your", u)]
+
+    def known(link: str) -> bool:
+        if link in prompt or re.match(r"https?://(www\.)?your", link):  # "yourdomain.com" = the customer's own
+            return True
+        # Articles write links as "/support/page.html"; the model may add the article's site in front.
+        site = re.match(r"(https?://[^/]+)(/.+)", link)
+        return bool(site) and f"{site[1]}/" in prompt and f"({site[2]})" in prompt
+
+    bad = [u for u in links if not known(u)]
     prompt_digits = re.sub(r"\D", "", prompt)
     phones = re.findall(r"\+?\d[\d ().-]{7,}\d", re.sub(r"https?://\S+", "", response))
     return bad + [p for p in phones if re.sub(r"\D", "", p) not in prompt_digits]

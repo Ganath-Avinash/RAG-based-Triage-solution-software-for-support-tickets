@@ -1,9 +1,9 @@
 id,gold_status,status,gold_area,area,gold_type,type,gold_doc_rank,top_hit,error
-S01,replied,replied,screen,screen,product_issue,product_issue,1,hackerrank/screen/managing-tests/2979262079-modify-test-expiration-time.md#0,
+S01,replied,escalated,screen,screen,product_issue,product_issue,1,hackerrank/screen/managing-tests/2979262079-modify-test-expiration-time.md#0,
 S02,escalated,escalated,,,bug,bug,n/a,claude/claude-in-chrome/12902405-claude-in-chrome-troubleshooting.md#1,
 S03,replied,replied,screen,screen,product_issue,product_issue,1,hackerrank/screen/managing-tests/7530103378-test-variants.md#0,
 S04,replied,replied,screen,screen,product_issue,product_issue,1,hackerrank/screen/managing-tests/4811403281-adding-extra-time-for-candidates.md#6,
-S05,replied,replied,community,community,product_issue,product_issue,1,hackerrank/hackerrank_community/account-settings/manage-account/5618101592-delete-an-account.md#0,
+S05,replied,escalated,community,community,product_issue,product_issue,1,hackerrank/hackerrank_community/account-settings/manage-account/5618101592-delete-an-account.md#0,
 S06,replied,replied,privacy,conversation_management,product_issue,product_issue,7,claude/connectors/pre-built-connectors/12461605-using-claude-in-slack.md#23,
 S07,replied,replied,conversation_management,,invalid,invalid,n/a,claude/claude-in-chrome/12902446-claude-in-chrome-permissions-guide.md#3,
 S08,replied,replied,travel_support,travel_support,product_issue,product_issue,1,visa/support/consumer/travelers-cheques.md#1,

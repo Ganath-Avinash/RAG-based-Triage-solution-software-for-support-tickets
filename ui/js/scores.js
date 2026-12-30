@@ -42,6 +42,7 @@ function group(key, byMethod) {
     h("h2", {}, title),
     h("p", {}, `${about} ${[...new Set(runs.map((r) => r.n))].join(" or ")} tickets, last tested ${runs.map((r) => String(r.date).slice(0, 10)).sort().at(-1)}.`),
     h("p", { class: "notice" }, mode === "llm" ? "Measured with the AI model connected." : "Measured offline, with no AI model. The article scores are real search results. The three “right” scores below them come from fixed rules, not from an AI."),
+    new Set(runs.map((r) => r.commit)).size > 1 && h("p", {}, "The three searches were not all tested on the same version of the agent, so small gaps here may come from the version and not the search."),
     h("ul", { class: "legend" }, runs.map((r) => h("li", { class: `k-${r.retriever}` }, h("i", { "aria-hidden": "true" }), name(r.retriever))),
       missing.length > 0 && h("li", { class: "none" }, `Not measured yet: ${missing.map((m) => name(m).toLowerCase()).join(", ")}`)),
     h("div", { class: "metrics" }, METRICS.map(([m, label, note]) => h("div", { class: "metric" },
@@ -58,7 +59,7 @@ function group(key, byMethod) {
     h("ul", { class: "missed" }, runs.map((r) => h("li", {}, h("b", {}, r.missed_escalations ?? "Not measured"),
       `${r.missed_escalations != null && r.should_escalate != null ? ` of ${r.should_escalate}` : ""} with ${name(r.retriever).toLowerCase()}`))),
     h("details", {}, h("summary", {}, "See the numbers as a table"),
-      h("div", { class: "scroll", tabindex: "0", role: "region", "aria-label": `Scores table, ${title.toLowerCase()}` }, h("table", {},
+      h("div", { class: "scroll", tabindex: "0", role: "region", "aria-label": `Scores table, ${title.toLowerCase()}, ${mode === "llm" ? "with AI" : "offline"}` }, h("table", {},
         h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "Measure"), ORDER.map((k) => h("th", { scope: "col" }, name(k))))),
         h("tbody", {}, METRICS.map(([m, l]) => h("tr", {}, h("th", { scope: "row" }, l), ORDER.map((k) => h("td", {}, pct(byMethod.get(k)?.[m]))))),
           h("tr", {}, h("th", { scope: "row" }, "Missed hand-overs"), ORDER.map((k) => h("td", {}, String(byMethod.get(k)?.missed_escalations ?? "Not measured")))))))));
