@@ -18,6 +18,10 @@ from textutil import surface_matches, tokenize
 RETRIEVERS = ("bm25", "dense", "hybrid")
 RRF_K = 60  # the constant from the original RRF paper
 
+# Two adjustments, chosen on the 10 labelled sample tickets.
+SUBJECT_WEIGHT = 2.0  # the subject is the customer's own summary of a long ticket
+RELEASE_NOTE_WEIGHT = 0.7  # they mention every feature, but rarely explain one
+
 
 class BM25:
     """Okapi BM25 over an inverted index.
@@ -43,17 +47,20 @@ class BM25:
                 postings[term].append((i, tf))
         self.postings = {t: (np.array([p[0] for p in ps]), np.array([p[1] for p in ps])) for t, ps in postings.items()}
         self.norm = self.K1 * (1 - self.B + self.B * lengths / max(lengths.mean(), 1))
+        self.weight = np.array([RELEASE_NOTE_WEIGHT if "release-notes" in c.chunk_id else 1.0 for c in chunks])
 
     def idf(self, term: str) -> float:
         df = len(self.postings[term][0]) if term in self.postings else 0
         return math.log(1 + (len(self.chunks) - df + 0.5) / (df + 0.5))
 
-    def search(self, terms: list[str], k: int) -> list[tuple[Chunk, float]]:
+    def search(self, terms: list[str], k: int, emphasis: frozenset[str] = frozenset()) -> list[tuple[Chunk, float]]:
         scores = np.zeros(len(self.chunks))
         for t in set(terms):
             if t in self.postings:
                 ids, tf = self.postings[t]
-                scores[ids] += self.idf(t) * tf * (self.K1 + 1) / (tf + self.norm[ids])
+                weight = self.idf(t) * (SUBJECT_WEIGHT if t in emphasis else 1)
+                scores[ids] += weight * tf * (self.K1 + 1) / (tf + self.norm[ids])
+        scores *= self.weight
         # Stable sort: equal scores keep corpus order, so runs are repeatable.
         order = np.argsort(-scores, kind="stable")[:k]
         return [(self.chunks[i], float(scores[i])) for i in order if scores[i] > 0]
@@ -147,10 +154,11 @@ def usable() -> list[str]:
     return list(RETRIEVERS) if llm.available() else ["bm25"]
 
 
-def retrieve(query: str, company: str | None, retriever: str = "bm25", k: int = 10) -> dict:
+def retrieve(query: str, company: str | None, retriever: str = "bm25", k: int = 10, subject: str = "") -> dict:
     """Run one retriever. Returns {searched, lists, confidence, similarity}.
 
     `company` is a lower-case corpus folder name, or None to search all.
+    `query` already contains the subject; `subject` says which words were in it.
     """
     if retriever not in RETRIEVERS:
         raise ValueError(f"unknown retriever {retriever!r}")
@@ -161,7 +169,7 @@ def retrieve(query: str, company: str | None, retriever: str = "bm25", k: int = 
     wide = 50 if retriever == "hybrid" else k  # fuse deep lists, show short ones
     found: dict[str, list[tuple[Chunk, float]]] = {}
     if retriever in ("bm25", "hybrid"):
-        found["bm25"] = index.search(terms, wide)
+        found["bm25"] = index.search(terms, wide, frozenset(tokenize(subject)))
     if retriever in ("dense", "hybrid"):
         found["dense"] = dense_search(query, company, wide)
     if retriever == "hybrid":

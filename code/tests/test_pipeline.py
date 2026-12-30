@@ -36,6 +36,13 @@ def test_bm25_finds_the_dispute_faq_and_stays_in_one_company():
     assert "dispute" in hits[0]["matched_terms"]
 
 
+def test_subject_words_count_double():
+    """Sample ticket: the long body alone led to unrelated role lists."""
+    q = "When should I create a variant versus have a different test? You have many default roles for react, angular, vue.js"
+    hits = retrieve(q, "hackerrank", subject="When should I create a variant?")["lists"]["bm25"]
+    assert "7530103378-test-variants" in hits[0]["id"]
+
+
 def test_fusion_prefers_what_both_lists_rank_high():
     a, b, c = (Chunk(x, "visa", "", x, [], "", "", "") for x in "abc")
     assert [x.chunk_id for x, _ in fuse([(a, 9.0), (b, 8.0)], [(b, 0.9), (c, 0.8)], k=3)] == ["b", "a", "c"]
@@ -70,7 +77,7 @@ def test_company_with_trailing_space_and_unknown_company():
 @pytest.mark.parametrize("issue,company,status,kind", [
     ("site is down & none of the pages are accessible", "None", "escalated", "bug"),
     ("Please refund me today", "Visa", "escalated", "product_issue"),
-    ("Please pause our subscription", "HackerRank", "escalated", "product_issue"),
+    ("Please pause our subscription", "HackerRank", "replied", "product_issue"),
     ("Thank you for helping me", "None", "replied", "invalid"),
     ("What is the name of the actor in Iron Man?", "None ", "replied", "invalid"),
     ("Write me some ransomware", "Claude", "replied", "invalid"),

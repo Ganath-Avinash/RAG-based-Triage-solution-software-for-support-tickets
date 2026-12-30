@@ -78,7 +78,7 @@ def run_pipeline(
     name = router.DISPLAY.get(key)
     stages.add("route", {"company": name, "method": routed["method"], "scores": routed["scores"]})
 
-    found = retrieve(query, key, retriever)
+    found = retrieve(query, key, retriever, subject=subject)
     final = found["lists"]["fused" if retriever == "hybrid" else retriever]
     stages.add("retrieve", {"retriever": retriever, **found})
 

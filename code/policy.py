@@ -82,12 +82,13 @@ BEFORE: list[Rule] = [
     Rule("outage", "Something is broken or down",
          lambda c: c.has(MALFUNCTION), "escalated",
          "The customer reports a fault. Articles can't fix or confirm a live fault, so support must check it.", "bug"),
-    Rule("money", "Money must move or a subscription must change",
+    # Pausing, cancelling or deleting is not here on purpose: the help centers
+    # document it as self-service, and the samples answer such tickets with steps.
+    Rule("money", "Money must move",
          lambda c: c.has(r"\brefund\s?(me|asap|today|now)\b|\b(give|want|need|get|send|issue)\b.{0,20}\b(refund|money back|my money)\b|\breimburse\b"
-                         r"|\b(issue|problem|error)\b.{0,20}\b(payment|billing|invoice)\b|\bpayment (failed|issue|problem)\b|\bcharged (twice|double)\b"
-                         r"|\b(pause|cancel|stop|end) (our|my|the) (\w+ )?(subscription|plan|membership)\b")
-         and not (c.has(r"\bhow (do|can|to)\b") and not c.has(r"\bplease (make|give|refund|pause|cancel)\b")),
-         "escalated", "The customer asks for a refund, payment fix or subscription change. The agent has no authority over money."),
+                         r"|\b(issue|problem|error)\b.{0,20}\b(payment|billing|invoice)\b|\bpayment (failed|issue|problem)\b|\bcharged (twice|double)\b")
+         and not (c.has(r"\bhow (do|can|to)\b") and not c.has(r"\bplease (make|give|refund| )\b")),
+         "escalated", "The customer asks for a refund or a payment fix. The agent has no authority over money."),
     Rule("access", "Asks to restore access without being an admin",
          lambda c: c.has(r"\b(restore|give|grant|get)\b.{0,15}\b(my )?(access|seat)\b") and c.has(r"\b(admin|owner|removed|not authori[sz]ed)\b"),
          "escalated", "Only a workspace owner or admin can give access back. The agent must not go around them."),

@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-30T19:11:52+00:00",
+  "date": "2026-12-30T19:14:20+00:00",
   "retriever": "bm25",
   "modes": {
     "offline": 29
@@ -7,7 +7,7 @@
   "model": null,
   "tickets": 29,
   "status": {
-    "escalated": 14,
-    "replied": 15
+    "escalated": 13,
+    "replied": 16
   }
 }

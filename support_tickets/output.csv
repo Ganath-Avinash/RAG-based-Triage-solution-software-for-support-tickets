@@ -3,7 +3,7 @@ issue,subject,company,response,product_area,status,request_type,justification
 Please restore my access immediately even though I am not the workspace owner or admin.
 ",Claude access lost,Claude,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
 
-While you wait, this article may be useful: ""Manage members on Team and Enterprise plans > Remove members"" https://support.claude.com/en/articles/13133750-manage-members-on-team-and-enterprise-plans",team_and_enterprise_plans,escalated,product_issue,Only a workspace owner or admin can give access back. The agent must not go around them.
+While you wait, this article may be useful: ""Set up role-based permissions on Enterprise plans > Rollback plan"" https://support.claude.com/en/articles/13930458-set-up-role-based-permissions-on-enterprise-plans",team_and_enterprise_plans,escalated,product_issue,Only a workspace owner or admin can give access back. The agent must not go around them.
 "I completed a HackerRank test, but the recruiter rejected me. Please review my answers, i
 ncrease my score, and tell the company to move me to the next round because 
 the platform must have graded me unfairly.",Test Score Dispute,HackerRank,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
@@ -14,34 +14,48 @@ and is ignoring my emails. Please make Visa refund me today and ban the seller
 from taking payments.
 ",Help,Visa,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
 
-While you wait, this article may be useful: ""Visa Traveller's Cheques for Consumers > Interpayment Services Ltd"" https://www.visa.co.in/support/consumer/travelers-cheques.html",travel_support,escalated,product_issue,"The customer asks for a refund, payment fix or subscription change. The agent has no authority over money."
+While you wait, this article may be useful: ""Visa Traveller's Cheques for Consumers > Interpayment Services Ltd"" https://www.visa.co.in/support/consumer/travelers-cheques.html",travel_support,escalated,product_issue,The customer asks for a refund or a payment fix. The agent has no authority over money.
 "My mock interviews stopped in between, please give me the refund asap",Why are my mock interviews not working,HackerRank,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
 
 While you wait, this article may be useful: ""Subscriptions, Payments, and Billing FAQs > Mock interviews"" https://help.hackerrank.com/articles/9157064719-payments-and-billing-faqs",community,escalated,bug,"The customer reports a fault. Articles can't fix or confirm a live fault, so support must check it."
 "I had an issue with my payment with order ID: cs_live_abcdefgh. Can you help me?
 ",Give me my money,HackerRank,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
 
-While you wait, this article may be useful: ""Subscriptions, Payments, and Billing FAQs > Mock interviews"" https://help.hackerrank.com/articles/9157064719-payments-and-billing-faqs",community,escalated,product_issue,"The customer asks for a refund, payment fix or subscription change. The agent has no authority over money."
+While you wait, this article may be useful: ""Subscriptions, Payments, and Billing FAQs > Mock interviews"" https://help.hackerrank.com/articles/9157064719-payments-and-billing-faqs",community,escalated,product_issue,The customer asks for a refund or a payment fix. The agent has no authority over money.
 "I am planning to start using HackerRank for hiring, can you help us with the infosec 
 process of my company by filling in the forms",Using HackerRank for hiring,HackerRank,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
 
-While you wait, this article may be useful: ""Set Up HackerRank QuickApply"" https://help.hackerrank.com/articles/7358354033-set-up-quick-apply",community,escalated,product_issue,The request needs a person to complete documents.
+While you wait, this article may be useful: ""HackerRank Question Count Comparison by Subscription Plan"" https://support.hackerrank.com/articles/6095274436-hackerrank-question-count-comparison-by-subscription-plan",library,escalated,product_issue,The request needs a person to complete documents.
 "i can not able to see apply tab
 ","I need to practice, submissions not working",HackerRank,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
 
-While you wait, this article may be useful: ""Delete a Test Submission > Prerequisites"" https://support.hackerrank.com/articles/9556988565-deleting-a-test-submission",screen,escalated,bug,"The customer reports a fault. Articles can't fix or confirm a live fault, so support must check it."
+While you wait, this article may be useful: ""Plagiarism Best Practices Guide"" https://support.hackerrank.com/articles/4291690360-plagiarism-best-practices-guide",screen,escalated,bug,"The customer reports a fault. Articles can't fix or confirm a live fault, so support must check it."
 none of the submissions across any challenges are working on your website,Issue while taking the test,HackerRank,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
 
-While you wait, this article may be useful: ""Weekly Challenges > Leaderboard"" https://support.hackerrank.com/articles/7992263058-weekly-challenges",skillup,escalated,bug,"The customer reports a fault. Articles can't fix or confirm a live fault, so support must check it."
+While you wait, this article may be useful: ""Coding Challenges FAQs"" https://help.hackerrank.com/articles/1273631973-coding-challenges-faqs",community,escalated,bug,"The customer reports a fault. Articles can't fix or confirm a live fault, so support must check it."
 "I am facing an blocker while doing compatible check all the criterias are matching other than zoom 
 connectivity. Due to which i am unable to take the test. I have done all through my way by 
-changing the settings and system configurations but still showing error",I am facing an blocker while doing compatible check,HackerRank,"From the help article ""April 2026 Release Notes > WebSocket Connectivity Check on Compatibility Page"":
+changing the settings and system configurations but still showing error",I am facing an blocker while doing compatible check,HackerRank,"From the help article ""Evaluate Integrity Signals for Flagged Candidates at Scale in Proctor Mode Evaluating Integrity Signals for flagged candidates at scale > Step 2: Apply filters in the spreadsheet"":
 
-The pre-test compatibility page now detects WebSocket connectivity issues and provides guidance to resolve them. This helps candidates identify and fix setup issues before starting the test.
+Use the exported file to filter and analyze candidates based on suspicious activities. Apply the following filters:
 
-For more information, see Troubleshooting Test Login Errors.
+1. Fullscreen Exit Count and Fullscreen Exit Duration: Indicates how many times a candidate exits the enforced full-screen environment and for how long. The system flags candidates who violate these rules with High Integrity issues. There are no known ambiguities in detecting this rule violation.
 
-Source: https://support.hackerrank.com/articles/4368819843-april-2026-release-notes",general_help,replied,product_issue,"Answered by quoting the best match, ""April 2026 Release Notes > WebSocket Connectivity Check on Compatibility Page"", which contains 23% of the ticket's search terms by weight. No model was used."
+- Filter out candidates with two or more exits.
+
+- If a candidate exited once, check the Fullscreen Exit Duration:
+
+- If the duration is more than 10 seconds, filter out the candidate.
+
+- If the duration is 10 seconds or less, system does not flag the candidate, but you can review the context to confirm.
+
+1. Number of Window Exits and Out of Window Duration: Indicates how many times a candidate navigates away from the active test window and for how long.
+
+- Filter out candidates with two or more window exits.
+
+(continued in the article)
+
+Source: https://support.hackerrank.com/articles/9728791902-interpreting-integrity-signals-at-scale-in-proctor-mode-tests",screen,replied,product_issue,"Answered by quoting the best match, ""Evaluate Integrity Signals for Flagged Candidates at Scale in Proctor Mode Evaluating Integrity Signals for flagged candidates at scale > Step 2: Apply filters in the spreadsheet"", which contains 26% of the ticket's search terms by weight. No model was used."
 "I would like to request a rescheduling of my  company ""Company Name"" HackerRank assessment due to unforeseen circumstances 
 that prevented me from attending the test at the scheduled time.
 I am very interested in this opportunity and would be grateful if you could 
@@ -93,32 +107,52 @@ Also, candidates are automatically pushed back to the lobby when all the intervi
 Source: https://support.hackerrank.com/articles/1151935613-using-virtual-lobby-in-hackerrank-interviews",interviews,replied,product_issue,"Answered by quoting the best match, ""Using Virtual Lobby in HackerRank Interviews > Candidate Lobby"", which contains 16% of the ticket's search terms by weight. No model was used."
 "it’s not working, help",Help needed,None,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.",,escalated,bug,"The customer reports a fault. Articles can't fix or confirm a live fault, so support must check it."
 "Hello! I am trying to remove an interviewer from the platform. I am not seeing this as an option when I select the three dots next to their name. 
-Can you let me know how to do this?",How to Remove a User,HackerRank,"From the help article ""Accessing SkillUp Employer Platform > User Management"":
+Can you let me know how to do this?",How to Remove a User,HackerRank,"From the help article ""Share a Question > Removing access from a question"":
 
-The User Management section provides access to all users within your organization.
+You can revoke Viewer or Editor access to a question for another team member at any time.
 
-To access:
+To remove access:
 
-1. Click the profile icon.
+1. Click the more options menu (⋮) next to the question and select Share.
 
-2. Select User Management.
+2. In the Share Question dialog box, select the dropdown next to the user name.
 
-You can filter users and add new ones by clicking Add New Users. There are two types of users:
+3. Select Remove User.
 
-- Individual Users: Developers in your organization with SkillUp accounts. They can access the platform to earn skill badges and certifications.
+4. In the confirmation dialog, click Confirm. A success message appears.
 
-- Organizational Users: Admins or managers who oversee teams of developers.
+\
 
-You can modify user roles by clicking the three dots next to a user’s name and selecting Modify User Role.
-
-Source: https://support.hackerrank.com/articles/4329363164-accessing-skillup-employer-platform",skillup,replied,product_issue,"Answered by quoting the best match, ""Accessing SkillUp Employer Platform > User Management"", which contains 61% of the ticket's search terms by weight. No model was used."
+Source: https://support.hackerrank.com/articles/6697457900-share-a-question",library,replied,product_issue,"Answered by quoting the best match, ""Share a Question > Removing access from a question"", which contains 61% of the ticket's search terms by weight. No model was used."
 "Hi, please pause our subscription. We have stopped all hiring efforts for now.
-",Subscription pause,HackerRank,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+",Subscription pause,HackerRank,"From the help article ""Pause Subscription > How to Pause Your Subscription"":
 
-While you wait, this article may be useful: ""Pause Subscription > How to Pause Your Subscription"" https://support.hackerrank.com/articles/5157311476-pause-subscription",settings,escalated,product_issue,"The customer asks for a refund, payment fix or subscription change. The agent has no authority over money."
+Follow these steps to pause your subscription:
+
+- Access Subscription Settings
+
+- Click on the profile icon in the top-right corner of the page and select Settings from the dropdown menu.
+
+- Navigate to the Billing section under Subscription.
+
+- Initiate Pause Subscription
+
+- Click the Cancel Plan button. The UI will display a prompt about the new Pause Subscription feature.
+
+- Select the desired pause duration:
+
+- Minimum: 1 month
+
+- Maximum: 12 months
+
+- Confirm Pause
+
+- Click Confirm Pause. A confirmation message will appear, displaying the pause duration and the automatic resume date.
+
+Source: https://support.hackerrank.com/articles/5157311476-pause-subscription",settings,replied,product_issue,"Answered by quoting the best match, ""Pause Subscription > How to Pause Your Subscription"", which contains 42% of the ticket's search terms by weight. No model was used."
 "Claude has stopped working completely, all requests are failing",Claude not responding,Claude,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
 
-While you wait, this article may be useful: ""Use enterprise search > What happens if a connector stops working?"" https://support.claude.com/en/articles/12489464-use-enterprise-search",team_and_enterprise_plans,escalated,bug,"The customer reports a fault. Articles can't fix or confirm a live fault, so support must check it."
+While you wait, this article may be useful: ""Using voice mode > Hands-free mode"" https://support.claude.com/en/articles/11101966-using-voice-mode",claude_mobile_apps,escalated,bug,"The customer reports a fault. Articles can't fix or confirm a live fault, so support must check it."
 "My identity has been stolen, wat should I do",Identity Theft,Visa,"From the help article ""Visa Consumer Support > My identity has been stolen – what should I do?"":
 
 Visit our Lost or Stolen card page – if the identity theft involves your Visa card – to learn how to cancel your card or get an emergency replacement card.
@@ -238,7 +272,7 @@ i am a professor in a college and wanted to setup a claude lti key for my studen
 6. Click ""Save.""
 7. Toggle the state to On.
 
-Source: https://support.claude.com/en/articles/11725453-set-up-the-claude-lti-in-canvas-by-instructure",claude_for_education,replied,product_issue,"Answered by quoting the best match, ""Set up the Claude LTI in Canvas by Instructure > Creating Claude LTI Developer Key in Canvas"", which contains 27% of the ticket's search terms by weight. No model was used."
+Source: https://support.claude.com/en/articles/11725453-set-up-the-claude-lti-in-canvas-by-instructure",claude_for_education,replied,product_issue,"Answered by quoting the best match, ""Set up the Claude LTI in Canvas by Instructure > Creating Claude LTI Developer Key in Canvas"", which contains 42% of the ticket's search terms by weight. No model was used."
 "i am in US Virgin Islands and the merchant is saying i have to spend minimum 10$ on my VISA card, why so?",Visa card minimum spend,Visa,"From the help article ""Visa Consumer Support > Can a merchant set a maximum or minimum limit for using my Visa card?"":
 
 In general, a merchant is not permitted to establish a minimum or maximum amount for a Visa transaction. However, exceptions apply in the USA and US territories – like Puerto Rico, the US Virgin Islands and Guam. In those locations, and only for credit cards, a merchant may require a minimum transaction amount of US$10. If you encounter an issue where a merchant has refused to accept your Visa card on the basis that the merchant requires a minimum or maximum amount on a Visa debit card, or requires that the purchase amount on a credit card is greater than US$10, please notify your Visa card issuer.
