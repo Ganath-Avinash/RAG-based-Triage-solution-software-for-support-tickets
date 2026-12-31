@@ -54,47 +54,107 @@ The rules have the last word. They can stop a reply, but never force one, so no 
 
 ## Real results
 
-Measured on 30 December 2026, all on the same version of the agent. Every run is recorded in [`code/evals/results.json`](code/evals/results.json).
+Measured on 31 December 2026 with 69 labelled tickets, all on the same version of the agent. **In short: when the agent should answer, it usually answers well. It is not yet safe at handing over: on new tickets it answered 7 of the 13 that needed a person.**
 
-There are two sets of tickets. The **10 samples** have the challenge's official labels, but the agent was tuned on them, so their scores are optimistic. The **29 challenge tickets** came without answers, so Claude labelled them by judgement before the agent existed. They are the fairer test, though the rules and the answer check were written after reading those tickets and some of the agent's answers to them.
+### The three test sets
 
-### Which search is best?
+| Set | Who wrote the right answers | How fair a test it is |
+|---|---|---|
+| **30 new tickets** | Claude wrote the tickets and the labels, and committed them before the agent saw them | The fairest: nothing was tuned on them |
+| **29 challenge tickets** | Claude, by judgement, before the agent existed | Fair, but some rules were written after reading these tickets |
+| **10 samples** | HackerRank (official) | Optimistic: the agent was tuned on them |
 
-| | Keyword (BM25) | Meaning (embeddings) | Both (hybrid) |
+The sets are small. One ticket moves a score by 3 to 10 points, so small gaps prove nothing.
+
+### Replying and handing over
+
+![Share of tickets answered and handed over correctly, per test set](docs/test-results/reply-and-handover.png)
+
+With the AI model and the default search (hybrid):
+
+| | 30 new tickets | 29 challenge tickets | 10 samples |
 |---|---|---|---|
-| **29 tickets:** right article first | 54% | 50% | **58%** |
-| **29 tickets:** right article in the top 5 | 73% | 69% | **81%** |
-| **10 samples:** right article first | 43% | 71% | **86%** |
-| **10 samples:** right article in the top 5 | **100%** | 86% | 86% |
+| Right decision overall | **70%** (21 of 30) | 66% (19 of 29) | 90% (9 of 10) |
+| The same, if it always replied | 57% | 69% | 90% |
+| **Replying:** should get a reply, and did (recall) | 88% (15 of 17) | 60% (12 of 20) | 89% (8 of 9) |
+| **Replying:** it replied, and that was right (precision) | 68% (15 of 22) | 86% (12 of 14) | 100% (8 of 8) |
+| **Handing over:** needed a person, and got one (recall) | **46%** (6 of 13) | 78% (7 of 9) | 100% (1 of 1) |
+| **Handing over:** it handed over, and that was right (precision) | 75% (6 of 8) | 47% (7 of 15) | 50% (1 of 2) |
+| Right product area | 67% | 67% | 75% |
+| Right kind of request | 77% | 93% | 100% |
 
-Hybrid is now the default, because it does best on the 29 tickets. The lead over keyword search in the top 5 is two tickets, so it is a hint and not proof. Meaning search alone is worse than keyword search there. These rows count only tickets that have a matching article (26 and 7). They were measured offline; with the AI connected, one French ticket is translated first and "right article first" rises to 62%.
+- **Handing over is the weak spot.** The new tickets it wrongly answered include a 500 error in front of 300 students, a customer who found strangers' chats in their history, and a whole company that could not log in.
+- **The fixed rules know only the wording they were written for.** Without the AI model they caught 7 of 9 on the challenge tickets, but **1 of 13** on the new ones. The model raises that to 6 of 13.
+- **On the challenge tickets it is too careful.** It handed over 8 of 20 tickets that the articles could have answered.
 
-### Does the AI model make better decisions?
+### Are the written replies any good?
 
-Hybrid search, with and without the model:
+Claude read all 31 replies that the AI model wrote to tickets that should be answered, and compared each with the articles, or with the official answer for the samples.
 
-| | 10 samples, offline | 10 samples, with AI | 29 tickets, offline | 29 tickets, with AI |
-|---|---|---|---|---|
-| Right decision: reply or hand over | 100% | 100% | **76%** | 69% |
-| The same, if it always replied | 90% | 90% | 69% | 69% |
-| Answered, but a person was needed | 0 of 1 | 0 of 1 | 2 of 9 | **1 of 9** |
-| Handed over without need | 0 of 9 | 0 of 9 | **5 of 20** | 8 of 20 |
-| Right product area | 75% | 75% | 63% | **67%** |
-| Right kind of request | 100% | 100% | 93% | 93% |
+| Grade | Replies | Meaning |
+|---|---|---|
+| Correct | **22 of 31** (71%) | Answers the question, and the articles back it up |
+| Partly | 7 | The right direction, but an important step is missing or a detail is made up |
+| Wrong | 2 | Contradicts the official answer |
 
-- **The model does not decide better.** On the 29 tickets it scores the same as always replying. It is more careful: it misses one hand-over fewer, and hands over three more tickets that could have been answered.
-- **What the model adds is the answer itself.** It writes a direct reply, combines articles and answers in French, where offline mode can only quote one passage. These scores do not measure how good the written answers are. We only read them.
-- **Reading them found real mistakes.** The first version gave general advice that no article contains, answered two English tickets in Portuguese, and gave a job candidate steps meant for recruiters. That is why a second model now checks each answer against the articles. The check can be wrong too.
-- Both sets are small, so one ticket moves a score by 3 to 10 points.
+Each grade has its reason in [`reply_grades.csv`](code/evals/reply_grades.csv). This is one reader's judgement, and that reader also wrote the agent. The nine replies to tickets that needed a person are not in this table. They can do harm: one promised that "our team will adjust the concurrency settings".
 
-See the answers yourself in [`support_tickets/output.csv`](support_tickets/output.csv). [`output_run.json`](support_tickets/output_run.json) records which model and search made them.
+### Which search finds the right article?
 
-Reproduce the scores (the first command needs no key):
+| | Keyword (BM25) | Meaning (embeddings) | Both (hybrid, default) |
+|---|---|---|---|
+| **30 new:** first / in the top 5 | 47% / 76% | 71% / **100%** | 71% / 94% |
+| **29 challenge:** first / in the top 5 | 54% / 73% | 50% / 69% | **58% / 81%** |
+| **10 samples:** first / in the top 5 | 43% / **100%** | 71% / 86% | **86%** / 86% |
+
+Hybrid is the best, or one ticket behind the best, in every row. Measured offline, on the 17, 26 and 7 tickets that have a matching article. The right *article* is counted, not the right paragraph. That flatters Visa, where one long page answers most questions.
+
+### Does it give the same result twice?
+
+- **Offline: yes.** All three searches were run twice and every score was identical.
+- **With the AI model: nearly.** The 39 older tickets were also scored on 30 December with the same agent. 37 got the same decision again. T23 and S06 changed from right to wrong.
+
+### What each metric means
+
+| Metric | Question it answers | How it is worked out |
+|---|---|---|
+| Decision accuracy | How often is reply-or-hand-over right? | Right decisions ÷ all tickets |
+| Baseline | Is that better than no thinking at all? | The score from giving every ticket the most common decision |
+| Recall, for replying or handing over | Of the tickets that needed this, how many got it? | Right ones ÷ all that needed it |
+| Precision, for replying or handing over | When it chose this, how often was it right? | Right ones ÷ all it chose |
+| F1 | One number for both | 2 × precision × recall ÷ (precision + recall) |
+| Missed hand-over | The most harmful mistake: a reply where a person was needed | Counted |
+| Hit@1, Hit@5 | Was the right article first, or in the top 5? | Tickets where it was ÷ tickets that have one |
+| MRR | How high does the right article rank? | Average of 1 ÷ its position |
+| Product area, kind of request | Is the ticket filed correctly? | Right labels ÷ tickets that have one |
+| Reply grade | Is the written answer right? | Read by hand: correct, partly or wrong |
+
+### Proof
+
+| What | Where |
+|---|---|
+| Every run, with date, version and all scores | [`results.json`](code/evals/results.json) |
+| Every ticket: right decision, agent's decision, the rule behind it, and the full reply | [30 new](code/evals/details/fresh_hybrid_llm.csv), [29 challenge](code/evals/details/tickets_hybrid_llm.csv), [10 samples](code/evals/details/sample_hybrid_llm.csv) |
+| The 30 new tickets and their labels | [tickets](code/evals/fresh_tickets.csv), [labels](code/evals/fresh_gold.csv) |
+| Code tests: 63 of 63 passed | [`unit-tests.txt`](docs/test-results/unit-tests.txt) |
+| Website tests: 10 of 10 passed | [`website-tests.txt`](docs/test-results/website-tests.txt) |
+
+<details>
+<summary>The scores of the 30 new tickets as the website shows them</summary>
+
+![The scores page of the website](docs/test-results/scores-page.png)
+
+</details>
+
+Run it yourself (no key needed):
 
 ```powershell
-.venv\Scripts\python code\evals\run.py --retriever hybrid --no-save
 .venv\Scripts\python -m pytest code -q
+.venv\Scripts\python code\evals\run.py --retriever hybrid --no-save
 ```
+
+With a key in `.env`, the second command uses the AI model. Set `TRIAGE_OFFLINE=1` to turn it off. Take out `--no-save` to record the run.
+
 ## Uses
 
 - **A first pass over a support inbox:** clear questions get a sourced answer, and risky ones go to a person with a reason.

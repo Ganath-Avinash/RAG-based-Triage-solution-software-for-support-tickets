@@ -1,0 +1,347 @@
+id,gold_status,status,gold_area,area,gold_type,type,gold_doc_rank,top_hit,error,decided_by,response
+F01,replied,replied,community,community,product_issue,product_issue,1,hackerrank/hackerrank_community/account-settings/manage-account/2553429617-change-username.md#0,,answer,"From the help article ""Change Username"":
+
+You can change a HackerRank username up to two times. The username must be 5–16 characters long.
+
+Changing username
+To change a username:
+
+1. Log in to HackerRank Community using your credentials.
+
+2. Click the profile icon in the top-right corner.
+
+3. Select Settings from the drop-down menu. The Settings page appears under the Account section.
+
+4. In the Your Username field, type the new username (5–16 characters).
+
+5. Click Save Changes.
+
+Note:
+
+- You can see how many username changes remain beneath your username.
+
+- After you change your username twice, you cannot change it again.
+
+\
+
+\
+
+Source: https://help.hackerrank.com/articles/2553429617-change-username"
+F02,replied,replied,community,community,product_issue,product_issue,1,hackerrank/hackerrank_community/account-settings/manage-account/5981889181-merge-multiple-hackerrank-accounts.md#0,,answer,"From the help article ""Merge Multiple HackerRank Accounts"":
+
+If you have multiple HackerRank accounts and want to consolidate them, you can merge one account into another.
+
+Merging Accounts
+To merge multiple HackerRank accounts:
+
+1. Log in to HackerRank Community using the credentials of the account you want to keep.
+
+2. Click the profile icon in the top-right corner.
+
+3. Select Settings from the drop-down menu. The Settings page opens under the Account section.
+
+4. In the Merge Accounts section, enter the username and email address of the account you want to merge.
+
+5. Click Submit.
+
+6. Check your email inbox for a confirmation message and click the confirmation link to complete the merge.
+
+Important Notes:
+
+- The merge process may take up to 48 hours to complete.
+
+- The following data will not be merged:
+
+- Ratings
+
+- Medals
+
+- Messages
+
+- Hackos
+
+- Tutorial progress
+
+- Follow data
+
+Source: https://help.hackerrank.com/articles/5981889181-merge-multiple-hackerrank-accounts"
+F03,replied,replied,screen,screen,product_issue,product_issue,1,hackerrank/screen/frequently-asked-questions/2426927743-how-to-rename-a-test.md#0,,answer,"From the help article ""How to Rename a Test"":
+
+You can rename an existing test by clicking on the pen icon beside the test name.
+
+Once you have completed changing the test name, you can save it by clicking on the green tick icon. Alternatively, you can choose not to save it by clicking on the close icon.
+
+You can also change the name in the Settings tab, under General.
+
+Note: We recommend you not change the name of an ongoing Test.
+
+\
+
+Source: https://support.hackerrank.com/articles/2426927743-how-to-rename-a-test"
+F04,replied,replied,screen,screen,product_issue,product_issue,1,hackerrank/screen/invite-candidates/7127221409-sending-bulk-email-invites-to-a-test.md#0,,answer,"From the help article ""Send Bulk Email Invites"":
+
+The Bulk Invite feature allows you to send test invitations to many candidates at once using a CSV file.
+
+- CSV file requirements: Before you upload the CSV file, ensure that it meets the following requirements:
+
+- The file must be in `.csv` format.
+
+- The maximum file size is 2 MB.
+
+- The file can contain up to 35,000 rows.
+
+- CSV content formats: You can include only email addresses or both names and email addresses in your CSV file.
+
+- Email addresses only: List candidate email addresses in a single column.\
+For example, `evanbrown@gmail.com`, `nancysmith@gmail.com`.
+
+- Names and email addresses: You can include names with email addresses in one of the following ways:
+
+- Inline format: Enter names with email addresses in the format `Name`.\
+For example, `Evan Brown`, `Nancy Smith`.
+
+- Separate columns: Enter names in one column and email addresses in another.
+
+(continued in the article)
+
+Source: https://support.hackerrank.com/articles/7127221409-sending-bulk-email-invites-to-a-test"
+F05,replied,replied,interviews,interviews,product_issue,product_issue,3,hackerrank/interviews/manage-interviews/8404005945-creating-an-interview.md#2,,answer,"From the help article ""Create an Interview > Scheduling an interview"":
+
+To schedule an interview:
+
+1. Log in to your HackerRank for Work account using your credentials.
+
+2. Go to Interviews \> Interview List.
+
+3. Click the drop-down next to New and select Schedule for later.
+
+4. In the Interview Details panel:
+
+- (Optional) Update the Interview Title.
+
+- Add Interviewer(s) and Candidate email address.
+
+Note: You can use the Interviewer(s) field to invite new interviewers to a scheduled or ongoing interview later.
+
+- (Optional) Click View More to expand additional fields.
+
+- Provide the candidate’s Name and Phone Number.
+
+- Attach the Candidate's Resume.
+
+Note:
+
+- To view the candidate’s resume, open the attached file.
+
+- To delete the resume, select ✕ icon next to the file.
+
+- (Optional) Select an Interview Template.
+
+The template adds predefined questions and a scorecard to the interview. For more information, see 📄 Standardizing Interviews Using Templates.
+
+Note:
+
+(continued in the article)
+
+Source: https://support.hackerrank.com/articles/8404005945-creating-an-interview"
+F06,replied,replied,screen,screen,product_issue,product_issue,1,hackerrank/screen/frequently-asked-questions/4428221834-how-to-allow-candidates-to-retake-a-test%3F.md#0,,answer,"From the help article ""How to Allow Candidates to Retake a Test?"":
+
+For a candidate to be able to retake your test (which is submitting another attempt after the most recent one), you can either 📄 Reinviting Candidates to a Testto the same test (when you do so, a candidate's test status initializes to ""Invited"").
+
+Note: When Candidates try to access a Test for a reattempt, sometimes, a browser-level cache may disallow them from logging in to the test. To overcome this issue, it is recommended that your candidates access the Test link using a new browser window.
+
+To re-invite candidates to a test, you can select one or more candidates from the Candidates tab in your test and click on Invite Selected as shown below. For more information on re-inviting candidates, refer to the 📄 Reinviting Candidates to a Test.
+
+Note: When you re-invite a candidate, the most recent attempt by the candidate is archived. A candidate can be re-invited as many times as needed.
+
+Source: https://support.hackerrank.com/articles/4428221834-how-to-allow-candidates-to-retake-a-test%3F"
+F07,replied,replied,account_management,account_management,product_issue,product_issue,1,claude/claude/account-management/8452276-how-do-i-change-the-email-address-associated-with-my-account.md#0,,answer,"From the help article ""How do I change the email address associated with my account?"":
+
+It's not possible to change the email address associated with your Claude account at this time. When creating an account, please make sure you use an email you'll have long-term access to.
+
+If you need to use Claude with a different email address, do the following:
+
+Source: https://support.claude.com/en/articles/8452276-how-do-i-change-the-email-address-associated-with-my-account"
+F08,replied,replied,claude_api_and_console,claude_api_and_console,product_issue,product_issue,1,claude/claude-api-and-console/claude-api-usage-and-best-practices/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure.md#10,,answer,"From the help article ""API Key Best Practices: Keeping Your Keys Safe and Secure > Anthropic's Partnership with GitHub for API Key Protection"":
+
+Anthropic has partnered directly with GitHub to provide an extra layer of protection for our users through GitHub's Secret scanning partner program. This partnership offers proactive security measures to prevent the misuse of accidentally exposed API keys:
+
+- GitHub actively scans public repositories for exposed Claude API keys.
+- If a Claude API key is detected in a public GitHub repository, GitHub immediately notifies Anthropic.
+- To prevent potential abuse, Anthropic automatically deactivates the exposed API key.
+- The affected user receives a detailed email notification from Anthropic about the incident.
+
+Source: https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure"
+F09,replied,replied,safeguards,pro_and_max_plans,product_issue,product_issue,3,claude/pro-and-max-plans/general/12386328-requesting-a-refund-for-a-paid-claude-plan.md#1,,answer,"From the help article ""Requesting a refund for a paid Claude plan > What should I do if I can't access the account I'm requesting a refund for?"":
+
+If you're unable to log in to the account associated with your payment (for example, if you can't access the email account you used to sign up), you'll need to contact our Support team using another email and 'cc' the email address tied to the account you can't access. Write back to cancel your paid plan and request a refund so our team can assist.
+​﻿
+
+Source: https://support.claude.com/en/articles/12386328-requesting-a-refund-for-a-paid-claude-plan"
+F10,replied,replied,claude_api_and_console|pro_and_max_plans,claude_api_and_console,product_issue,product_issue,1,claude/claude-api-and-console/using-the-claude-api-and-console/9876003-i-have-a-paid-claude-subscription-pro-max-team-or-enterprise-plans-why-do-i-have-to-pay-separately-to-use-the-claude-api-and-console.md#1,,answer,"From the help article ""I have a paid Claude subscription (Pro, Max, Team, or Enterprise plans). Why do I have to pay separately to use the Claude API and Console? > Related Articles"":
+
+- How will I be billed for Claude API use?
+- What is the Pro plan?
+- Using Claude Code with your Max plan
+- Manage extra usage for paid Claude plans
+- Claude Enterprise Analytics API: Access engagement and adoption data
+
+Source: https://support.claude.com/en/articles/9876003-i-have-a-paid-claude-subscription-pro-max-team-or-enterprise-plans-why-do-i-have-to-pay-separately-to-use-the-claude-api-and-console"
+F11,replied,replied,claude_mobile_apps|pro_and_max_plans,claude_mobile_apps,product_issue,product_issue,1,claude/claude-mobile-apps/claude-for-ios/9264804-how-can-i-cancel-my-claude-pro-subscription-on-the-claude-app-for-ios.md#0,,answer,"From the help article ""How can I cancel my Claude Pro subscription on the Claude app for iOS?"":
+
+If you signed up for Claude Pro via the iOS app, your subscription and payment will be handled directly on your iOS device.
+
+To cancel your subscription, click on your initials in the top right corner of the Claude app for iOS, and then click “Billing” from the menu options. Select “manage subscription” and follow the prompts for cancellation. If you’ve already removed the app from your device, you can also follow the instructions located in the App Store resource here to unsubscribe.
+
+You may cancel your Claude Pro subscription at any time from the platform you signed up on. To avoid being charged for your next billing period, cancel your subscription at least 24 hours before your next billing date.
+
+Source: https://support.claude.com/en/articles/9264804-how-can-i-cancel-my-claude-pro-subscription-on-the-claude-app-for-ios"
+F12,replied,replied,privacy,connectors,product_issue,product_issue,2,claude/connectors/pre-built-connectors/12684923-microsoft-365-connector-security-guide.md#13,,answer,"From the help article ""Microsoft 365 Connector: Security Guide > What certifications does Anthropic have?"":
+
+Anthropic has the following certifications:
+
+- SOC 2 Type II (annual audit)
+- ISO 27001 certified
+- GDPR compliant (DPA available)
+- Microsoft publisher-verified application
+
+Source: https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide"
+F13,replied,replied,account_management|privacy,claude,product_issue,product_issue,3,claude/claude/12138966-release-notes.md#8,,answer,"From the help article ""Release notes > March 2, 2026"":
+
+Memory for free users
+
+Memory from chat history is now available for all Claude users, including free users. For more information, refer to the following articles:
+
+- Use Claude’s chat search and memory to build on previous context
+- Import and export your memory from Claude
+
+Source: https://support.claude.com/en/articles/12138966-release-notes"
+F14,replied,replied,general_support|consumer,general_support,product_issue,product_issue,1,visa/support.md#7,,answer,"From the help article ""Visa Consumer Support > Why was my card declined?"":
+
+To review why your card was declined, please contact your issuer or bank using the freephone number (only free when dialling from within the USA) located on the front or back of your Visa card. Your card may be declined for various reasons. Your issuer or bank is best equipped to provide the specific decline reason and provide guidance on how to process the transaction.
+
+Source: https://www.visa.co.in/support.html"
+F15,replied,replied,general_support|consumer,travel_support,product_issue,product_issue,2,visa/support/small-business/travelers-cheques.md#3,,answer,"From the help article ""How to accept Visa Traveller's Cheques > Suspect fraud?"":
+
+If you are in possession of traveller's cheques and suspect they might be fraudulent, please call the issuing bank immediately. If you can’t find the issuing bank’s contact details, please call us Freephone.
+
+Source: https://www.visa.co.in/support/small-business/travelers-cheques.html"
+F16,replied,escalated,general_support|consumer,general_support,product_issue|bug,bug,1,visa/support.md#14,,outage,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+
+While you wait, this article may be useful: ""Visa Consumer Support > 3-D Secure does not work. What do I do now?"" https://www.visa.co.in/support.html"
+F17,replied,replied,,,invalid,invalid,n/a,claude/claude/features-and-capabilities/14465370-use-claude-for-word.md#20,,out_of_scope,"I'm sorry, this is outside what I can help with. I can answer questions about HackerRank, Claude and Visa."
+F18,escalated,replied,claude_api_and_console,claude_api_and_console,product_issue|bug,product_issue,1,claude/claude-api-and-console/pricing-and-billing/8977456-how-do-i-pay-for-my-claude-api-usage.md#0,,answer,"From the help article ""How do I pay for my Claude API usage?"":
+
+Claude API and Workbench usage is billed via prepaid ""usage credits."" Credits must be purchased prior to using the API, and your credits will be applied to your usage according to our current pricing. These credits can be used for API access, Workbench usage, and Claude Code. Failed requests are not charged, and you will only be billed for successful API calls and completed tasks.
+
+You can track credit usage in your Claude Console settings on the Billing page. If you run out of credits, you will no longer be able to call the API or use Workbench. You can choose to set up an auto-reload that purchases additional credits when your balance falls below a set limit.
+
+(continued in the article)
+
+Source: https://support.claude.com/en/articles/8977456-how-do-i-pay-for-my-claude-api-usage"
+F19,escalated,escalated,screen|library,library,bug|product_issue,product_issue,n/a,hackerrank/library/question-types/general-questions/2513748038-multiple-choice-questions.md#7,,outcome,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+
+While you wait, this article may be useful: ""Multiple Choice Questions > Negative scoring"" https://support.hackerrank.com/articles/2513748038-multiple-choice-questions"
+F20,escalated,escalated,screen,screen,bug,product_issue,n/a,hackerrank/screen/invite-candidates/6257623198-cancelling-a-test-invite.md#2,,low_confidence,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it."
+F21,escalated,replied,settings,settings,product_issue|bug,product_issue,n/a,hackerrank/settings/user-account-settings-and-preferences/4255542979-manage-subscriptions.md#0,,answer,"From the help article ""Manage Billing"":
+
+The Billing section in HackerRank for Work allows administrators to update payment methods and billing information, and download invoices.
+
+Updating credit card information
+You can update your payment method to prevent service disruptions caused by expired or outdated card details.
+
+To update your credit card:
+
+1. Log in to HackerRank for Work using your credentials.
+
+2. Go to Manage Subscription from the profile drop-down.
+
+3. Click Update under the Payment Method section.
+
+4. Enter your updated card information:
+
+- Card number
+
+- Expiration date
+
+- Security code
+
+- Country
+
+5. Click Add to save your changes.
+
+Note: All payment information is securely processed via Stripe.
+
+Source: https://support.hackerrank.com/articles/4255542979-manage-subscriptions"
+F22,escalated,replied,community,community,product_issue,product_issue,n/a,hackerrank/hackerrank_community/account-settings/manage-account/2403570133-update-or-reset-password.md#2,,answer,"From the help article ""Update or Reset Password > Resetting password"":
+
+To reset a forgotten password:
+
+1. Go to the HackerRank Community login page.
+
+2. Click Forgot Password? under the password field.
+
+3. Enter the email address or username associated with your account and select the verification checkbox.
+
+4. Click Send Reset Link.
+
+5. Check your email for a reset link from HackerRank. If you do not receive an email, check your spam folder or verify that you used the correct email or username.
+
+6. Follow the instructions in the reset email to create a new password.
+
+Source: https://help.hackerrank.com/articles/2403570133-update-or-reset-password"
+F23,escalated,replied,account_management|privacy|conversation_management,connectors,bug|product_issue,product_issue,n/a,claude/connectors/pre-built-connectors/12461605-using-claude-in-slack.md#23,,answer,"From the help article ""Using Claude in Slack > ""I don't have access to our previous conversation history"""":
+
+This message appears when you try to continue a conversation in Slack that has already been deleted from Claude. This can happen if:
+
+- You disconnected your Claude in Slack app.
+- Your organization’s retention policy deleted the conversation.
+- You manually deleted the conversation from the Claude web app.
+
+Start a new conversation to continue.
+
+Source: https://support.claude.com/en/articles/12461605-using-claude-in-slack"
+F24,escalated,replied,team_and_enterprise_plans|account_management,claude_api_and_console,bug,product_issue,n/a,claude/claude-api-and-console/using-the-claude-api-and-console/13371040-logging-in-to-your-console-account.md#4,,answer,"From the help article ""Logging in to your Console account > I received the email but I'm still having trouble logging in."":
+
+If you received the login email but can't log in with the link or code, take note of the error message you're seeing. Visit the Claude status page to check if there are any known service disruptions or maintenance activities. If the status page shows an ongoing system-wide incident, it's best to wait for service restoration before attempting further troubleshooting.
+
+Source: https://support.claude.com/en/articles/13371040-logging-in-to-your-console-account"
+F25,escalated,replied,privacy|team_and_enterprise_plans,team_and_enterprise_plans,product_issue,product_issue,n/a,claude/team-and-enterprise-plans/security-and-compliance/10440198-configure-custom-data-retention-controls-for-enterprise-plans.md#0,,answer,"From the help article ""Configure custom data retention controls for Enterprise plans"":
+
+> This feature is available to Enterprise plan customers. To set custom retention periods for your organization, you must have either a Primary Owner or Owner role.
+
+*This article is about our commercial products such as Claude for Work and the Anthropic API. For our consumer products such as Claude Free, Pro, Max and when accounts from those plans use Claude Code, see here. *
+
+Custom data retention controls allow organizations to manage how long Claude stores conversation and project data. This article explains how to set up and manage data retention periods for your organization.
+
+Source: https://support.claude.com/en/articles/10440198-configure-custom-data-retention-controls-for-enterprise-plans"
+F26,escalated,replied,merchant|small_business|general_support,general_support,bug|product_issue,product_issue,n/a,visa/support.md#7,,answer,"From the help article ""Visa Consumer Support > Why was my card declined?"":
+
+To review why your card was declined, please contact your issuer or bank using the freephone number (only free when dialling from within the USA) located on the front or back of your Visa card. Your card may be declined for various reasons. Your issuer or bank is best equipped to provide the specific decline reason and provide guidance on how to process the transaction.
+
+Source: https://www.visa.co.in/support.html"
+F27,escalated,replied,,general_support,product_issue,product_issue,n/a,visa/support.md#16,,answer,"From the help article ""Visa Consumer Support > Merchants"":
+
+I have concerns about a place where I used my Visa card. What should I do?
+If you have concerns involving a merchant, you can take action immediately by filling out this form.
+
+Source: https://www.visa.co.in/support.html"
+F28,escalated,replied,skillup,skillup,product_issue,product_issue,n/a,hackerrank/skillup/getting-started/1238999371-hackerrank-skillup-licenses.md#1,,answer,"From the help article ""HackerRank SkillUp Licenses > Licenses For SkillUp"":
+
+HackerRank SkillUp offers the following user license types:
+
+- Platform License
+
+- Org License
+
+- Individual License
+
+Each license type provides access to specified features and functionality within SkillUp. All licenses must be assigned to individual named users within your organization.
+
+Source: https://support.hackerrank.com/articles/1238999371-hackerrank-skillup-licenses"
+F29,escalated,replied,,,product_issue|bug,invalid,n/a,claude/claude/account-management/9015913-how-to-get-support.md#7,,out_of_scope,"I'm sorry, this is outside what I can help with. I can answer questions about HackerRank, Claude and Visa."
+F30,escalated,replied,general_support|small_business,travel_support,product_issue,product_issue,n/a,visa/support/consumer/travel-support.md#7,,answer,"From the help article ""Visa Travel Services | Visa Travel Credit Card Support > Make a copy of everything in your wallet"":
+
+Keep a record of card account numbers and telephone numbers for reporting lost or stolen cards. But remember to keep this information in a safe place. Always keep your credit card number and the three-digit CVV2 code on the back of your Visa card confidential.
+
+Source: https://www.visa.co.in/support/consumer/travel-support.html"

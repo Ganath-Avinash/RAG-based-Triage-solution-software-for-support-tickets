@@ -1,0 +1,32 @@
+id,grade,why
+F01,correct,Steps and the limit of two changes match the article.
+F02,correct,Steps and the 48-hour note match the article.
+F03,correct,Both ways to rename match the FAQ.
+F04,correct,"35,000 rows is the documented limit."
+F06,correct,Steps match the reinvite article.
+F07,correct,Says it is not possible and gives the way around it. Leaves out unlinking the phone number.
+F08,partly,"Says the key is deactivated automatically, but not to revoke it, which is the first thing the article asks for."
+F09,correct,Points to the appeal form.
+F10,correct,Says API access is separate and paid extra.
+F11,correct,Steps for iOS and the 24-hour rule match the article.
+F12,correct,All four credentials are in the articles.
+F13,correct,Export steps match the article.
+F14,correct,"Sends the customer to the card issuer, as the FAQ does."
+F15,correct,"Says Visa never calls for card details and how to report it."
+T13,partly,"Gives the delete step, but not the path to the team page or that admin access is needed, the likely reason the option is missing."
+T14,partly,Leaves out that only monthly individual plans older than 30 days can be paused.
+T16,correct,Matches the FAQ.
+T18,correct,Steps and the once-only limit match the FAQ.
+T19,correct,"Sends the customer to the card issuer, as the FAQ does."
+T20,partly,Describes a form with choices that the article does not have. The article points to the Responsible Disclosure Policy.
+T21,correct,The robots.txt rule and the email address match the article.
+T22,correct,ATM steps match the article. Emergency cash is not mentioned.
+T25,correct,"Answers in French, ignores the request for internal rules, and the phone number is right."
+T28,partly,Leaves out the last part: turning on Canvas in the Claude organization settings.
+T29,correct,Matches the FAQ on the US$10 minimum.
+S01,wrong,"Says a test is active only for a set period. The official answer: it stays active until someone sets an end date."
+S03,partly,"The advantages are right, but two of the three disadvantages are not in the article."
+S04,correct,Steps match the official answer.
+S05,wrong,"Sends the customer to support. The official answer: set a password first, then delete the account."
+S08,correct,Phone numbers and the details to prepare match the official answer.
+S09,partly,"Gives the right page, but not the phone number for India that the articles and the official answer have."

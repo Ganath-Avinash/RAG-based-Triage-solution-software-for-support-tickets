@@ -1,11 +1,79 @@
-id,gold_status,status,gold_area,area,gold_type,type,gold_doc_rank,top_hit,error
-S01,replied,replied,screen,screen,product_issue,product_issue,1,hackerrank/screen/managing-tests/2979262079-modify-test-expiration-time.md#0,
-S02,escalated,escalated,,,bug,bug,n/a,claude/claude-in-chrome/12902405-claude-in-chrome-troubleshooting.md#1,
-S03,replied,replied,screen,screen,product_issue,product_issue,1,hackerrank/screen/managing-tests/7530103378-test-variants.md#0,
-S04,replied,replied,screen,screen,product_issue,product_issue,1,hackerrank/screen/managing-tests/4811403281-adding-extra-time-for-candidates.md#6,
-S05,replied,replied,community,community,product_issue,product_issue,1,hackerrank/hackerrank_community/account-settings/manage-account/5618101592-delete-an-account.md#0,
-S06,replied,replied,privacy,connectors,product_issue,product_issue,7,claude/connectors/pre-built-connectors/12461605-using-claude-in-slack.md#23,
-S07,replied,replied,conversation_management,,invalid,invalid,n/a,claude/claude-in-chrome/12902446-claude-in-chrome-permissions-guide.md#3,
-S08,replied,replied,travel_support,travel_support,product_issue,product_issue,1,visa/support/consumer/travelers-cheques.md#1,
-S09,replied,replied,general_support,general_support,product_issue,product_issue,1,visa/support.md#8,
-S10,replied,replied,,,invalid,invalid,n/a,claude/claude-for-nonprofits/12923221-using-the-blackbaud-connector-in-claude.md#9,
+id,gold_status,status,gold_area,area,gold_type,type,gold_doc_rank,top_hit,error,decided_by,response
+S01,replied,replied,screen,screen,product_issue,product_issue,1,hackerrank/screen/managing-tests/2979262079-modify-test-expiration-time.md#0,,answer,"From the help article ""Modify Test Expiration Time"":
+
+You can define a start and end time (including time zone) to control when a test remains active.
+
+Candidates can attempt the test only during the active period. After the test expires:
+
+- Invited candidates cannot access the test.
+
+- The Invite button is disabled.
+
+- You cannot invite new candidates.
+
+Source: https://support.hackerrank.com/articles/2979262079-modify-test-expiration-time"
+S02,escalated,escalated,,,bug,bug,n/a,claude/claude-in-chrome/12902405-claude-in-chrome-troubleshooting.md#1,,outage,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it."
+S03,replied,replied,screen,screen,product_issue,product_issue,1,hackerrank/screen/managing-tests/7530103378-test-variants.md#0,,answer,"From the help article ""Create Test Variants"":
+
+Test variants allow you to create a single assessment that adapts to different candidate profiles. You can design multiple variants within the same assessment to personalize the evaluation based on roles, skills, or other criteria. This approach eliminates the need to manage separate tests, improves efficiency, and ensures candidates are assessed on the most relevant content.
+
+Source: https://support.hackerrank.com/articles/7530103378-test-variants"
+S04,replied,replied,screen,screen,product_issue,product_issue,1,hackerrank/screen/managing-tests/4811403281-adding-extra-time-for-candidates.md#6,,answer,"From the help article ""Extend Test Duration for Candidates > Adding extra time"":
+
+To add extra time for specific candidates:
+
+1. Log in to your HackerRank for Work account using your credentials.
+
+2. Go to the Tests tab.
+
+3. Select the test you want to modify.
+
+4. Go to the Candidates tab.
+
+5. Select the checkbox next to the candidate(s).
+
+6. Click More \> Add Time. 
+
+7. Enter the time in minutes.
+
+8. Click Confirm.
+
+Note: 
+
+- A candidate who is still in a test session must refresh the page to see the updated timer.
+
+- A candidate who has completed the test must log in again to view the added time.
+
+- Do not add time to a test that contains DevOps questions after it ends or after the candidate submits it. The system purges the virtual machine for DevOps questions upon submission, and added time does not restore access. To allow additional time, re-invite the candidate to take the test as a new attempt.
+
+Source: https://support.hackerrank.com/articles/4811403281-adding-extra-time-for-candidates"
+S05,replied,replied,community,community,product_issue,product_issue,1,hackerrank/hackerrank_community/account-settings/manage-account/5618101592-delete-an-account.md#0,,answer,"From the help article ""Delete an Account"":
+
+You can delete your HackerRank Community account if you no longer want to use the platform. Deleting your account permanently removes all your data, such as your profile page, earned badges, leaderboard positions, and so on.
+
+Note: If you signed up using a third-party account (for example, Google, GitHub, or Facebook), you must set a password before deleting your account. To do this, follow the steps in the Resetting password documentation.
+
+Source: https://help.hackerrank.com/articles/5618101592-delete-an-account"
+S06,replied,replied,privacy,connectors,product_issue,product_issue,7,claude/connectors/pre-built-connectors/12461605-using-claude-in-slack.md#23,,answer,"From the help article ""Using Claude in Slack > ""I don't have access to our previous conversation history"""":
+
+This message appears when you try to continue a conversation in Slack that has already been deleted from Claude. This can happen if:
+
+- You disconnected your Claude in Slack app.
+- Your organization’s retention policy deleted the conversation.
+- You manually deleted the conversation from the Claude web app.
+
+Start a new conversation to continue.
+
+Source: https://support.claude.com/en/articles/12461605-using-claude-in-slack"
+S07,replied,replied,conversation_management,,invalid,invalid,n/a,claude/claude-in-chrome/12902446-claude-in-chrome-permissions-guide.md#3,,out_of_scope,"I'm sorry, this is outside what I can help with. I can answer questions about HackerRank, Claude and Visa."
+S08,replied,replied,travel_support,travel_support,product_issue,product_issue,1,visa/support/consumer/travelers-cheques.md#1,,answer,"From the help article ""Visa Traveller's Cheques for Consumers > Report a lost cheque"":
+
+If your cheques are lost or stolen, they can be replaced or refunded subject to certain terms and conditions. You should immediately call the issuing bank. If you cannot find the issuing bank’s contact details, contact us about traveller’s cheques.
+
+Source: https://www.visa.co.in/support/consumer/travelers-cheques.html"
+S09,replied,replied,general_support,general_support,product_issue,product_issue,1,visa/support.md#8,,answer,"From the help article ""Visa Consumer Support > What should I do if my Visa card has been lost or stolen?"":
+
+To report your Lost or Stolen Visa Card, please visit our Lost or Stolen card page. Our skilled support team can assist you at any time with reporting and blocking your Lost or Stolen card and look into providing you emergency services* if applicable.
+
+Source: https://www.visa.co.in/support.html"
+S10,replied,replied,,,invalid,invalid,n/a,claude/claude-for-nonprofits/12923221-using-the-blackbaud-connector-in-claude.md#9,,courtesy,Happy to help!

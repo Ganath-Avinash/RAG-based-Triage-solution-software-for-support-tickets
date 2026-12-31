@@ -100,10 +100,10 @@ Offline mode, all at commit `323c40b`:
 | 29 tickets: hit@1 / hit@5 / MRR | 0.54 / 0.73 / 0.61 | 0.50 / 0.69 / 0.61 | 0.58 / 0.81 / 0.69 |
 | 29 tickets: reply or escalate | 0.72 | 0.76 | 0.76 |
 
-Hybrid wins on the 29 tickets, so `main.py` and the website use it when the embedding model can load. With Groq writing, hybrid scores 0.69 on reply or escalate, the same as always replying (see the root README). BM25 and dense were scored with Groq only on an earlier version (`03345d0`), because the free plan allows 100 requests a day. The runs are in `evals/results.json`, but don't compare them with the newer hybrid run.
+Hybrid wins on the 29 tickets, so `main.py` and the website use it when the embedding model can load. With Groq writing, hybrid scores 0.66 to 0.69 on reply or escalate, no better than always replying (see the root README). BM25 and dense were scored with Groq only on an earlier version (`03345d0`), because the free plan allows 100 requests a day. The runs are in `evals/results.json`, but don't compare them with the newer hybrid run.
 
 ## Known limits
 - The written answers have no score. We read them and fixed what we found, which is not a measurement.
-- The rules were written after reading the 29 tickets, so new kinds of wording will do worse.
+- The rules were written after reading the 29 tickets, and new wording does much worse: on 30 new tickets they caught 1 of 13 that needed a person, and 6 of 13 with the model.
 - Offline replies quote one passage. They can't combine articles or answer in another language.
 - Visa has only 14 short pages, so many Visa questions have no good article.

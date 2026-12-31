@@ -12,6 +12,7 @@ const ORDER = ["bm25", "dense", "hybrid"];
 const SETS = {
   sample: ["The official sample tickets", "The right answers for these came with the challenge."],
   tickets: ["The larger set of challenge tickets", "These came without answers, so Claude labelled them by judgement. Treat the scores as a guide, not an official result."],
+  fresh: ["New tickets, written after the agent was finished", "Claude wrote and labelled these before any agent saw them, so nothing was tuned on them. The labels are a judgement, not an official result."],
 };
 const pct = (v) => (v == null ? "Not measured" : `${Math.round(v * 100)}%`);
 const name = (k) => METHOD[k]?.name || k;
@@ -28,7 +29,7 @@ export function renderScores(data) {
   if (!groups.size) return h("div", { class: "notice" },
     h("p", {}, "There are no test results yet. To make some, run this in the project folder, then reload the page:"),
     h("pre", { tabindex: "0", role: "region", "aria-label": "Command" }, "python code/evals/run.py --retriever bm25"));
-  const order = ["sample|llm", "tickets|llm", "sample|offline", "tickets|offline"];
+  const order = ["sample|llm", "tickets|llm", "fresh|llm", "sample|offline", "tickets|offline", "fresh|offline"];
   return h("div", {}, [...groups].sort((a, b) => order.indexOf(a[0]) - order.indexOf(b[0])).map(([k, g]) => group(k, g)));
 }
 

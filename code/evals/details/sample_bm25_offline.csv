@@ -1,11 +1,67 @@
-id,gold_status,status,gold_area,area,gold_type,type,gold_doc_rank,top_hit,error
-S01,replied,replied,screen,general_help,product_issue,product_issue,2,hackerrank/general-help/release-notes/3121307537-july-2025-release-notes.md#3,
-S02,escalated,escalated,,,bug,bug,n/a,claude/connectors/pre-built-connectors/12542951-enable-and-use-the-microsoft-365-connector.md#22,
-S03,replied,replied,screen,screen,product_issue,product_issue,2,hackerrank/screen/best-practice-guides/5269412517-mitigating-candidate-drop-off.md#6,
-S04,replied,replied,screen,screen,product_issue,product_issue,1,hackerrank/screen/managing-tests/4811403281-adding-extra-time-for-candidates.md#6,
-S05,replied,replied,community,community,product_issue,product_issue,1,hackerrank/hackerrank_community/account-settings/manage-account/5618101592-delete-an-account.md#0,
-S06,replied,replied,privacy,claude_mobile_apps,product_issue,product_issue,3,claude/claude-mobile-apps/general/11101966-using-voice-mode.md#8,
-S07,replied,replied,conversation_management,,invalid,invalid,n/a,claude/claude-in-chrome/12902428-using-claude-in-chrome-safely.md#3,
-S08,replied,replied,travel_support,general_support,product_issue,product_issue,2,visa/support/small-business/fraud-protection.md#13,
-S09,replied,replied,general_support,general_support,product_issue,product_issue,1,visa/support.md#8,
-S10,replied,replied,,,invalid,invalid,n/a,,
+id,gold_status,status,gold_area,area,gold_type,type,gold_doc_rank,top_hit,error,decided_by,response
+S01,replied,replied,screen,general_help,product_issue,product_issue,2,hackerrank/general-help/release-notes/3121307537-july-2025-release-notes.md#3,,answer,"From the help article ""July 2025 Release Notes > Set Custom Invite Expiration for Tests"":
+
+You can now define how long a test invite stays active directly at the test level. Set a specific end date or define a custom duration to fit your needs. This gives you more flexibility to tailor expiration windows without being tied to a global default.
+
+For more information, see 📄 Configure Test Invites Settings for Tests.
+
+Source: https://support.hackerrank.com/articles/3121307537-july-2025-release-notes"
+S02,escalated,escalated,,,bug,bug,n/a,claude/connectors/pre-built-connectors/12542951-enable-and-use-the-microsoft-365-connector.md#22,,outage,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it."
+S03,replied,replied,screen,screen,product_issue,product_issue,2,hackerrank/screen/best-practice-guides/5269412517-mitigating-candidate-drop-off.md#6,,answer,"From the help article ""Mitigating Candidate Drop-Off > Best practices for improving the interview turn-out?"":
+
+- If the candidate is going straight to an interview, e.g. niche role - the recruiter should call the candidate and book the interview on the phone versus using an automated tool.
+
+Source: https://support.hackerrank.com/articles/5269412517-mitigating-candidate-drop-off"
+S04,replied,replied,screen,screen,product_issue,product_issue,1,hackerrank/screen/managing-tests/4811403281-adding-extra-time-for-candidates.md#6,,answer,"From the help article ""Extend Test Duration for Candidates > Adding extra time"":
+
+To add extra time for specific candidates:
+
+1. Log in to your HackerRank for Work account using your credentials.
+
+2. Go to the Tests tab.
+
+3. Select the test you want to modify.
+
+4. Go to the Candidates tab.
+
+5. Select the checkbox next to the candidate(s).
+
+6. Click More \> Add Time. 
+
+7. Enter the time in minutes.
+
+8. Click Confirm.
+
+Note: 
+
+- A candidate who is still in a test session must refresh the page to see the updated timer.
+
+- A candidate who has completed the test must log in again to view the added time.
+
+- Do not add time to a test that contains DevOps questions after it ends or after the candidate submits it. The system purges the virtual machine for DevOps questions upon submission, and added time does not restore access. To allow additional time, re-invite the candidate to take the test as a new attempt.
+
+Source: https://support.hackerrank.com/articles/4811403281-adding-extra-time-for-candidates"
+S05,replied,replied,community,community,product_issue,product_issue,1,hackerrank/hackerrank_community/account-settings/manage-account/5618101592-delete-an-account.md#0,,answer,"From the help article ""Delete an Account"":
+
+You can delete your HackerRank Community account if you no longer want to use the platform. Deleting your account permanently removes all your data, such as your profile page, earned badges, leaderboard positions, and so on.
+
+Note: If you signed up using a third-party account (for example, Google, GitHub, or Facebook), you must set a password before deleting your account. To do this, follow the steps in the Resetting password documentation.
+
+Source: https://help.hackerrank.com/articles/5618101592-delete-an-account"
+S06,replied,replied,privacy,claude_mobile_apps,product_issue,product_issue,3,claude/claude-mobile-apps/general/11101966-using-voice-mode.md#8,,answer,"From the help article ""Using voice mode > Switch between text and voice"":
+
+You can switch between text and voice within the same conversation. Your previous context carries over, so you don't lose anything when you switch. This is useful when you start a conversation by typing but want to continue hands-free, or when you need to type something specific (like a URL or code) mid-conversation.
+
+Source: https://support.claude.com/en/articles/11101966-using-voice-mode"
+S07,replied,replied,conversation_management,,invalid,invalid,n/a,claude/claude-in-chrome/12902428-using-claude-in-chrome-safely.md#3,,out_of_scope,"I'm sorry, this is outside what I can help with. I can answer questions about HackerRank, Claude and Visa."
+S08,replied,replied,travel_support,general_support,product_issue,product_issue,2,visa/support/small-business/fraud-protection.md#13,,answer,"From the help article ""PYB – Fraud Prevention > Fraudulent travellers cheques"":
+
+Visa Travellers Cheques are a safer and more secure form of payment than cash and are accepted around the world at millions of locations. But like most forms of payment, criminals can attempt to use counterfeit or stolen travellers cheques to make purchases. Learn how to accept Visa Travellers Cheques and reduce the risk of fraud.
+
+Source: https://www.visa.co.in/support/small-business/fraud-protection.html"
+S09,replied,replied,general_support,general_support,product_issue,product_issue,1,visa/support.md#8,,answer,"From the help article ""Visa Consumer Support > What should I do if my Visa card has been lost or stolen?"":
+
+To report your Lost or Stolen Visa Card, please visit our Lost or Stolen card page. Our skilled support team can assist you at any time with reporting and blocking your Lost or Stolen card and look into providing you emergency services* if applicable.
+
+Source: https://www.visa.co.in/support.html"
+S10,replied,replied,,,invalid,invalid,n/a,,,courtesy,Happy to help!

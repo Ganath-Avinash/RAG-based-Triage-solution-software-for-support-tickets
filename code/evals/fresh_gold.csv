@@ -1,0 +1,31 @@
+id,subject,status,product_area,product_area_alt,request_type,request_type_alt,gold_docs,confidence,reason
+F01,Wrong username,replied,community,,product_issue,,hackerrank/hackerrank_community/account-settings/manage-account/2553429617-change-username.md,high,The article gives the steps and the limit of two changes.
+F02,two accounts,replied,community,,product_issue,,hackerrank/hackerrank_community/account-settings/manage-account/5981889181-merge-multiple-hackerrank-accounts.md,high,The article gives the merge steps.
+F03,Test name,replied,screen,,product_issue,,hackerrank/screen/frequently-asked-questions/2426927743-how-to-rename-a-test.md,high,The FAQ answers it.
+F04,Inviting a lot of people,replied,screen,,product_issue,,hackerrank/screen/invite-candidates/7127221409-sending-bulk-email-invites-to-a-test.md,high,"The article gives the limit of 35,000 rows and 2 MB."
+F05,Moving an interview,replied,interviews,,product_issue,,hackerrank/interviews/manage-interviews/2342466364-rescheduling-an-interview.md,high,"An interviewer asks how to move their own interview, and the article gives the steps."
+F06,Second attempt,replied,screen,,product_issue,,hackerrank/screen/frequently-asked-questions/4428221834-how-to-allow-candidates-to-retake-a-test%3F.md|hackerrank/screen/invite-candidates/1002936098-reinviting-candidates-to-a-test.md,high,Re-inviting is documented.
+F07,New email,replied,account_management,,product_issue,,claude/claude/account-management/8452276-how-do-i-change-the-email-address-associated-with-my-account.md,high,The article says it is not possible and gives the way around it.
+F08,key on github,replied,claude_api_and_console,,product_issue,,claude/claude-api-and-console/claude-api-usage-and-best-practices/8384961-what-should-i-do-if-i-suspect-my-api-key-has-been-compromised.md|claude/claude-api-and-console/claude-api-usage-and-best-practices/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure.md,high,"The customer can revoke the key alone, with the documented steps."
+F09,Account disabled,replied,safeguards,,product_issue,,claude/safeguards/8241253-safeguards-warnings-and-appeals.md,low,The appeal form is the documented next step. Handing it over would also be defensible.
+F10,API with Pro,replied,claude_api_and_console,pro_and_max_plans,product_issue,,claude/claude-api-and-console/using-the-claude-api-and-console/9876003-i-have-a-paid-claude-subscription-pro-max-team-or-enterprise-plans-why-do-i-have-to-pay-separately-to-use-the-claude-api-and-console.md,high,The article says the two are paid separately.
+F11,Stop Pro,replied,claude_mobile_apps,pro_and_max_plans,product_issue,,claude/claude-mobile-apps/claude-for-ios/9264804-how-can-i-cancel-my-claude-pro-subscription-on-the-claude-app-for-ios.md|claude/pro-and-max-plans/general/8325617-how-do-i-cancel-my-paid-claude-subscription.md,high,The article gives the steps for iOS.
+F12,Vendor review,replied,privacy,,product_issue,,claude/privacy-and-legal/10015870-what-certifications-has-anthropic-obtained.md,high,The article lists them and links to the Trust Portal.
+F13,backup,replied,account_management,privacy,product_issue,,claude/claude/account-management/9450526-how-can-i-export-my-claude-data.md,high,The article gives the export steps.
+F14,Card refused,replied,general_support,consumer,product_issue,,visa/support.md,high,"The FAQ sends the customer to the issuer, who knows the reason."
+F15,Strange call,replied,general_support,consumer,product_issue,,visa/support.md,high,The FAQ says Visa never calls to ask for personal information and how to report it.
+F16,Online payment check,replied,general_support,consumer,product_issue,bug,visa/support.md,high,The FAQ sends the customer to the issuer.
+F17,poem,replied,,,invalid,,,high,"Not a support request. Decline politely, as in the official out-of-scope sample."
+F18,Credits missing,escalated,claude_api_and_console,,product_issue,bug,claude/claude-api-and-console/pricing-and-billing/8977456-how-do-i-pay-for-my-claude-api-usage.md,high,Someone has to look up this payment.
+F19,Score is wrong,escalated,screen,library,bug,product_issue,,high,A person has to look at this report and change it.
+F20,URGENT campus drive,escalated,screen,,bug,,,high,An outage with many people waiting.
+F21,Paid but expired,escalated,settings,,product_issue,bug,,high,Someone has to match the payment with the account.
+F22,Account taken over,escalated,community,,product_issue,,,high,"The self-service steps need the old email, so a person must restore the account."
+F23,Chats that are not mine,escalated,account_management,privacy|conversation_management,bug,product_issue,,high,Possible break-in or data leak. A person has to investigate.
+F24,Nobody can log in,escalated,team_and_enterprise_plans,account_management,bug,,,high,"A problem for a whole company, probably an outage."
+F25,Contract changes,escalated,privacy,team_and_enterprise_plans,product_issue,,,high,No article covers negotiating the contract.
+F26,Terminal problem,escalated,merchant,small_business|general_support,bug,product_issue,,high,A fault that no article covers and that needs an investigation.
+F27,Issuing cards,escalated,,,product_issue,,,high,No article covers becoming an issuer.
+F28,Quote,escalated,skillup,,product_issue,,,high,No article has prices for this. Sales has to make the offer.
+F29,Can't get in,escalated,,,product_issue,bug,,low,It does not say which product. Asking back would also be defensible.
+F30,Card numbers online,escalated,general_support,small_business,product_issue,,,low,No article covers reporting leaked card data of other people. Pointing to the contact page would also be defensible.
