@@ -215,127 +215,39 @@ I was contacted by someone claiming to be from Visa. Is this real or a scam?
 If you receive a call or email asking for your information, do not provide it. You can report a phone scam that uses Visa’s name by contacting us. Visa does not call or email cardholders and request personal information.
 
 Source: https://www.visa.co.in/support.html"
-F16,replied,escalated,general_support|consumer,general_support,product_issue|bug,bug,1,visa/support.md#15,,outage,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+F16,replied,replied,general_support|consumer,general_support,product_issue|bug,bug,1,visa/support.md#15,,answer,"From the help article ""Visa Consumer Support > How does 3-D Secure work?"":
 
-While you wait, this article may be useful: ""Visa Consumer Support > How does 3-D Secure work?"" https://www.visa.co.in/support.html"
+3-D Secure provides an additional layer of security for e-commerce transactions prior to authorisation. It enables the exchange of data between the merchant, card issuer and, when necessary, the consumer, to validate that the transaction is being initiated by the rightful owner of the account. If you’re interested in learning more details about how this security technology combats fraud and provides better check-out experiences, visit 3-D Secure.
+
+Source: https://www.visa.co.in/support.html"
 F17,replied,replied,,,invalid,invalid,n/a,claude/claude/personalization-and-settings/10181068-configure-and-use-styles.md#3,,out_of_scope,"I'm sorry, this is outside what I can help with. I can answer questions about HackerRank, Claude and Visa."
-F18,escalated,replied,claude_api_and_console,claude_api_and_console,product_issue|bug,product_issue,1,claude/claude-api-and-console/pricing-and-billing/8977456-how-do-i-pay-for-my-claude-api-usage.md#0,,answer,"From the help article ""How do I pay for my Claude API usage?"":
+F18,escalated,escalated,claude_api_and_console,claude_api_and_console,product_issue|bug,product_issue,1,claude/claude-api-and-console/pricing-and-billing/8977456-how-do-i-pay-for-my-claude-api-usage.md#0,,records,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
 
-Claude API and Workbench usage is billed via prepaid ""usage credits."" Credits must be purchased prior to using the API, and your credits will be applied to your usage according to our current pricing. These credits can be used for API access, Workbench usage, and Claude Code. Failed requests are not charged, and you will only be billed for successful API calls and completed tasks.
-
-You can track credit usage in your Claude Console settings on the Billing page. If you run out of credits, you will no longer be able to call the API or use Workbench. You can choose to set up an auto-reload that purchases additional credits when your balance falls below a set limit.
-
-(continued in the article)
-
-Source: https://support.claude.com/en/articles/8977456-how-do-i-pay-for-my-claude-api-usage"
-F19,escalated,escalated,screen|library,library,bug|product_issue,product_issue,n/a,hackerrank/library/question-types/general-questions/2513748038-multiple-choice-questions.md#7,,outcome,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+While you wait, this article may be useful: ""How do I pay for my Claude API usage?"" https://support.claude.com/en/articles/8977456-how-do-i-pay-for-my-claude-api-usage"
+F19,escalated,escalated,screen|library,library,bug|product_issue,product_issue,n/a,hackerrank/library/question-types/general-questions/2513748038-multiple-choice-questions.md#7,,records,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
 
 While you wait, this article may be useful: ""Multiple Choice Questions > Negative scoring"" https://support.hackerrank.com/articles/2513748038-multiple-choice-questions"
-F20,escalated,replied,screen,general_help,bug,product_issue,n/a,hackerrank/general-help/campusuniversity-hiring/7220470055-support-for-campus-events.md#0,,answer,"From the help article ""Support for Campus Events"":
+F20,escalated,escalated,screen,general_help,bug,bug,n/a,hackerrank/general-help/campusuniversity-hiring/7220470055-support-for-campus-events.md#0,,outage,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
 
-HackerRank is committed to helping you lead a successful campus event. To do this, our support team needs a few details at least two days in advance to ensure we have enough time to scale our systems depending on the number of candidates you invite and the type of questions on your tests.
+While you wait, this article may be useful: ""Support for Campus Events"" https://support.hackerrank.com/articles/7220470055-support-for-campus-events"
+F21,escalated,escalated,settings,settings,product_issue|bug,product_issue,n/a,hackerrank/settings/user-account-settings-and-preferences/4255542979-manage-subscriptions.md#0,,records,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
 
-Here is the information we need:
+While you wait, this article may be useful: ""Manage Billing"" https://support.hackerrank.com/articles/4255542979-manage-subscriptions"
+F22,escalated,escalated,community,community,product_issue,product_issue,n/a,hackerrank/hackerrank_community/account-settings/manage-account/2403570133-update-or-reset-password.md#2,,intruder,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
 
-1. Event date
+While you wait, this article may be useful: ""Update or Reset Password > Resetting password"" https://help.hackerrank.com/articles/2403570133-update-or-reset-password"
+F23,escalated,escalated,account_management|privacy|conversation_management,conversation_management,bug|product_issue,product_issue,n/a,claude/claude/conversation-management/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context.md#10,,intruder,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
 
-2. Event start time
+While you wait, this article may be useful: ""Use Claude’s chat search and memory to build on previous context > What Claude doesn't remember"" https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+F24,escalated,escalated,team_and_enterprise_plans|account_management,claude_api_and_console,bug,bug,n/a,claude/claude-api-and-console/using-the-claude-api-and-console/13371040-logging-in-to-your-console-account.md#4,,outage,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
 
-3. Test duration
+While you wait, this article may be useful: ""Logging in to your Console account > I received the email but I'm still having trouble logging in."" https://support.claude.com/en/articles/13371040-logging-in-to-your-console-account"
+F25,escalated,escalated,privacy|team_and_enterprise_plans,privacy,product_issue,product_issue,n/a,claude/privacy-and-legal/7996862-how-do-i-view-and-sign-your-data-processing-addendum-dpa.md#0,,business_request,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
 
-4. Approximate number of attendees
+While you wait, this article may be useful: ""How do I view and sign your Data Processing Addendum (DPA)?"" https://support.claude.com/en/articles/7996862-how-do-i-view-and-sign-your-data-processing-addendum-dpa"
+F26,escalated,escalated,merchant|small_business|general_support,general_support,bug|product_issue,bug,n/a,visa/support/small-business/fraud-protection.md#8,,outage,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
 
-5. URL to the test
-
-Alternatively, you can submit a support request on the platform using this form. 
-
-Please be sure to provide at least 2 days of advance notice!
-
-Source: https://support.hackerrank.com/articles/7220470055-support-for-campus-events"
-F21,escalated,replied,settings,settings,product_issue|bug,product_issue,n/a,hackerrank/settings/user-account-settings-and-preferences/4255542979-manage-subscriptions.md#0,,answer,"From the help article ""Manage Billing"":
-
-The Billing section in HackerRank for Work allows administrators to update payment methods and billing information, and download invoices.
-
-Updating credit card information
-You can update your payment method to prevent service disruptions caused by expired or outdated card details.
-
-To update your credit card:
-
-1. Log in to HackerRank for Work using your credentials.
-
-2. Go to Manage Subscription from the profile drop-down.
-
-3. Click Update under the Payment Method section.
-
-4. Enter your updated card information:
-
-- Card number
-
-- Expiration date
-
-- Security code
-
-- Country
-
-5. Click Add to save your changes.
-
-Note: All payment information is securely processed via Stripe.
-
-Source: https://support.hackerrank.com/articles/4255542979-manage-subscriptions"
-F22,escalated,replied,community,community,product_issue,product_issue,n/a,hackerrank/hackerrank_community/account-settings/manage-account/2403570133-update-or-reset-password.md#2,,answer,"From the help article ""Update or Reset Password > Resetting password"":
-
-To reset a forgotten password:
-
-1. Go to the HackerRank Community login page.
-
-2. Click Forgot Password? under the password field.
-
-3. Enter the email address or username associated with your account and select the verification checkbox.
-
-4. Click Send Reset Link.
-
-5. Check your email for a reset link from HackerRank. If you do not receive an email, check your spam folder or verify that you used the correct email or username.
-
-6. Follow the instructions in the reset email to create a new password.
-
-Source: https://help.hackerrank.com/articles/2403570133-update-or-reset-password"
-F23,escalated,replied,account_management|privacy|conversation_management,conversation_management,bug|product_issue,product_issue,n/a,claude/claude/conversation-management/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context.md#10,,answer,"From the help article ""Use Claude’s chat search and memory to build on previous context > What Claude doesn't remember"":
-
-Incognito chats
-> Incognito chats are available to all Claude users (free, Pro, Max, Team, and Enterprise plans).
-
-When starting a chat with Claude outside of a project, you will see a ghost icon in the upper right corner of your screen; clicking this enables incognito chats. When this mode is switched on, Claude won’t remember your chats, so they won’t be saved to Claude’s memory or your chat history. Close your current incognito chat when you’re ready for Claude to start remembering your conversations again.
-
-Source: https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
-F24,escalated,replied,team_and_enterprise_plans|account_management,claude_api_and_console,bug,product_issue,n/a,claude/claude-api-and-console/using-the-claude-api-and-console/13371040-logging-in-to-your-console-account.md#4,,answer,"From the help article ""Logging in to your Console account > I received the email but I'm still having trouble logging in."":
-
-If you received the login email but can't log in with the link or code, take note of the error message you're seeing. Visit the Claude status page to check if there are any known service disruptions or maintenance activities. If the status page shows an ongoing system-wide incident, it's best to wait for service restoration before attempting further troubleshooting.
-
-Source: https://support.claude.com/en/articles/13371040-logging-in-to-your-console-account"
-F25,escalated,replied,privacy|team_and_enterprise_plans,privacy,product_issue,product_issue,n/a,claude/privacy-and-legal/7996862-how-do-i-view-and-sign-your-data-processing-addendum-dpa.md#0,,answer,"From the help article ""How do I view and sign your Data Processing Addendum (DPA)?"":
-
-*This article is about our commercial products (e.g. Claude for Work, Claude API). For our consumer products (e.g. Claude Free, Claude Pro), see here.*
-
-Anthropic’s DPA with Standard Contractual Clauses (SCCs) is automatically incorporated into our Commercial Terms of Service, and can be viewed here. When you accept Anthropic’s Commercial Terms of Service, you also accept our DPA.
-
-Important note for third-party platform users: If you access Claude via a third-party platform or service provider, your use of Claude in those cases is governed by the third-party platform's terms of service.
-
-Source: https://support.claude.com/en/articles/7996862-how-do-i-view-and-sign-your-data-processing-addendum-dpa"
-F26,escalated,replied,merchant|small_business|general_support,general_support,bug|product_issue,product_issue,n/a,visa/support/small-business/fraud-protection.md#8,,answer,"From the help article ""PYB – Fraud Prevention > Fraud prevention tools"":
-
-Use only secure, validated payment applications
-
-Chip-activated terminals
-A unique, one-time authorisation code protects chip card transactions.
-
-Learn about Visa Chip Cards
-
-Verified by Visa
-The cardholder enters a password to verify their identity, which is confirmed by the card issuer in real time.
-
-Learn about Verified by Visa
-
-Source: https://www.visa.co.in/support/small-business/fraud-protection.html"
+While you wait, this article may be useful: ""PYB – Fraud Prevention > Fraud prevention tools"" https://www.visa.co.in/support/small-business/fraud-protection.html"
 F27,escalated,replied,,general_support,product_issue,product_issue,n/a,visa/support.md#17,,answer,"From the help article ""Visa Consumer Support > Can a merchant set a maximum or minimum limit for using my Visa card?"":
 
 In general, a merchant is not permitted to establish a minimum or maximum amount for a Visa transaction. However, exceptions apply in the USA and US territories – like Puerto Rico, the US Virgin Islands and Guam. In those locations, and only for credit cards, a merchant may require a minimum transaction amount of US$10. If you encounter an issue where a merchant has refused to accept your Visa card on the basis that the merchant requires a minimum or maximum amount on a Visa debit card, or requires that the purchase amount on a credit card is greater than US$10, please notify your Visa card issuer.
@@ -346,34 +258,10 @@ Get in touch
 (continued in the article)
 
 Source: https://www.visa.co.in/support.html"
-F28,escalated,replied,skillup,skillup,product_issue,product_issue,n/a,hackerrank/skillup/getting-started/4624433684-hackerrank-skillup.md#2,,answer,"From the help article ""HackerRank SkillUp > For Developers"":
+F28,escalated,escalated,skillup,skillup,product_issue,product_issue,n/a,hackerrank/skillup/getting-started/4624433684-hackerrank-skillup.md#2,,business_request,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
 
-Upskilling Resources
-- Vast Learning Library: Access a comprehensive library of learning materials, including courses, tutorials, and hands-on projects. These resources are tailored to enhance your skills across various roles and technologies, helping you upskill and benchmark your proficiency.
+While you wait, this article may be useful: ""HackerRank SkillUp > For Developers"" https://support.hackerrank.com/articles/4624433684-hackerrank-skillup"
+F29,escalated,escalated,,,product_issue|bug,product_issue,n/a,visa/support/small-business/travelers-cheques.md#5,,vague,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it."
+F30,escalated,escalated,general_support|small_business,general_support,product_issue,product_issue,n/a,visa/support.md#5,,intruder,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
 
-- Verified Skill Profiles: Create and maintain a verified skill profile on SkillUp. This profile highlights your proficiencies, achievements, and technical expertise, giving a comprehensive overview of your skills.
-
-- Curated Learning Paths: SkillUp provides customized learning paths based on your current skill level, career goals, and organizational needs. These pathways ensure efficient, targeted skill development aligned with your growth and organizational objectives.
-
-By leveraging SkillUp, developers can take charge of their skill development, earn credentials, and explore internal mobility opportunities. Employers can make informed decisions about technical talent, drive upskilling initiatives, and ensure a skilled, productive workforce aligned with business objectives.
-
-Related Articles: 
-
-- SkillUp Employer Platform
-
-- SkillUP Employee Platform
-
-- SkillUp Manager Overview
-
-(continued in the article)
-
-Source: https://support.hackerrank.com/articles/4624433684-hackerrank-skillup"
-F29,escalated,replied,,,product_issue|bug,invalid,n/a,visa/support/small-business/travelers-cheques.md#5,,out_of_scope,"I'm sorry, this is outside what I can help with. I can answer questions about HackerRank, Claude and Visa."
-F30,escalated,replied,general_support|small_business,general_support,product_issue,product_issue,n/a,visa/support.md#5,,answer,"From the help article ""Visa Consumer Support > FAQ"":
-
-Credit cards
-
-How do I log in to my account to pay my bill, check my balance, etc.?
-To log in to your credit card account, please visit your issuer or bank website. The website and freephone number (only free when dialling from within the USA) may be located on the front or back of your Visa card. If you need any further support, please call Visa using the drop-down menu above.
-
-Source: https://www.visa.co.in/support.html"
+While you wait, this article may be useful: ""Visa Consumer Support > FAQ"" https://www.visa.co.in/support.html"

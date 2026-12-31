@@ -1,0 +1,120 @@
+id,gold_status,status,gold_area,area,gold_type,type,gold_doc_rank,top_hit,error,decided_by,response
+G01,replied,replied,pro_and_max_plans,pro_and_max_plans,product_issue|bug,bug,1,claude/pro-and-max-plans/general/9402418-why-was-my-card-declined.md#0,,answer,"We’re sorry you’re having trouble with your payment. Here are the common reasons a card can be declined and what you can do:
+1. Make sure you’re using a supported payment method – only credit or debit cards (and ACH for monthly invoicing) are accepted. Third‑party processors like PayPal or Venmo won’t work.
+2. Verify that the billing address you entered matches exactly what your bank has on file. Even small differences can cause a decline.
+3. Try the payment again later or use a different card. Temporary technical issues sometimes resolve on their own.
+4. If the problem persists, contact your issuing bank to ask why they’re declining the transaction.
+If you’ve tried all of the above and still can’t complete the purchase, please let us know so we can investigate further."
+G02,replied,replied,account_management,account_management,product_issue,product_issue,1,claude/claude/account-management/10310342-how-do-i-log-out-of-all-active-sessions.md#2,,answer,"Sure! To sign out of Claude on all devices, follow these steps:
+1. Open a web browser and go to claude.ai.
+2. Sign in to your account.
+3. Click your initials in the lower‑left corner.
+4. Choose **Settings** from the menu.
+5. Go to the **Account** section.
+6. Click the **Log Out** button and confirm.
+This will immediately log you out of every session, including browsers, mobile devices, and desktop apps."
+G03,replied,replied,safeguards,safeguards,product_issue,product_issue,1,claude/safeguards/14328960-identity-verification-on-claude.md#2,,answer,"Yes, Claude may request identity verification. To complete it, have the following ready:
+1. A valid, physical government‑issued photo ID such as a passport, driver’s license, or national ID card (original document, not a copy or digital version).
+2. A phone or computer with a camera so you can take a live selfie.
+3. A few minutes – the process usually takes under five minutes.
+Make sure the ID is undamaged, clearly legible, and includes your photo."
+G04,replied,replied,team_and_enterprise_plans,team_and_enterprise_plans,product_issue,product_issue,1,claude/team-and-enterprise-plans/billing/9267323-cancel-your-organization-s-team-plan-subscription.md#0,,answer,An Owner or Primary Owner can cancel your Team plan. They need to go to **Organization settings > Billing** in Claude and cancel the subscription there. The cancellation will stop future charges and the team will keep access until the current billing cycle ends.
+G05,replied,escalated,troubleshooting,claude_for_nonprofits,product_issue|bug,product_issue,9,claude/claude-for-nonprofits/12893767-getting-started-with-claude-for-nonprofits.md#19,,case_work,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+
+While you wait, this article may be useful: ""Getting started with Claude for Nonprofits > Troubleshooting"" https://support.claude.com/en/articles/12893767-getting-started-with-claude-for-nonprofits"
+G06,replied,replied,pro_and_max_plans,pro_and_max_plans,product_issue,product_issue,1,claude/pro-and-max-plans/general/12386328-requesting-a-refund-for-a-paid-claude-plan.md#2,,answer,"To request a refund for your Claude Pro plan, follow these steps:
+1. Log in to your Claude account.
+2. Click your initials or name in the lower‑left corner.
+3. Choose **Get help** to open the support messenger.
+4. Click **Send us a message**.
+5. Accept the terms and select **Claude Refund Request**.
+6. Choose the reason for your refund and follow the prompts to check eligibility.
+7. If you’re eligible, continue in the messenger to cancel the plan and receive the refund."
+G07,replied,replied,screen,screen,product_issue,product_issue,1,hackerrank/screen/invite-candidates/6257623198-cancelling-a-test-invite.md#0,,answer,"Yes, you can cancel the invitation you sent by following these steps:
+1. Log in to your HackerRank for Work account.
+2. Go to the **Tests** tab and open the relevant test.
+3. Click the **Candidates** tab.
+4. Check the box next to the candidate’s email address you want to remove.
+5. Choose **More** → **Cancel Invite**.
+The candidate will be removed from the invitation list and the invitation credit will be returned to your account."
+G08,replied,replied,screen,screen,product_issue,product_issue,1,hackerrank/screen/test-reports/1786677446-downloading-pdf-and-excel-test-reports.md#4,,answer,"Yes, you can download a candidate’s result as a PDF and share it with your hiring manager.
+
+**How to download the PDF:**
+1. Log in to your HackerRank for Work account.
+2. Go to the **Tests** tab and open the test you want.
+3. Open the **Candidates** tab.
+4. Select the candidate(s) whose result you need.
+5. Click **Export** and choose **PDF**.
+   - This will download a separate PDF report for each selected candidate, containing their score, answers, code quality, integrity details, and more.
+6. You can then share the downloaded PDF file with your hiring manager.
+
+Alternatively, from an individual candidate’s **Summary Report** page you can click the **Download** icon to get that candidate’s PDF directly."
+G09,replied,replied,settings,settings,product_issue,product_issue,1,hackerrank/settings/company-level-admin-settings/1019487408-changing-the-company-name.md#0,,answer,"To update the company name that appears in candidate invitation emails:
+1. Log in to HackerRank for Work.
+2. Click your profile icon (top‑right) and select **Settings**.
+3. In the left panel choose **Company Settings** under **Company**.
+4. In **Company Details**, enter the new name in the **Company Name** field and, if needed, update the **Send Invites As** field.
+5. Click **Save**.
+(You need Company Admin access to make this change.)"
+G10,replied,escalated,community,community,bug|product_issue,bug,1,hackerrank/hackerrank_community/practice-coding-challenges/1273631973-coding-challenges-faqs.md#0,,live_fault,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+
+While you wait, this article may be useful: ""Coding Challenges FAQs"" https://help.hackerrank.com/articles/1273631973-coding-challenges-faqs"
+G11,replied,replied,screen,screen,product_issue,product_issue,1,hackerrank/screen/managing-tests/9552481360-deleting-a-test.md#0,,answer,"Yes, you can delete a test permanently. Deleting a test removes the test from your account and also permanently deletes all associated candidate reports. The questions used in the test remain in your Library.
+
+**How to delete a test:**
+1. Open the test you want to remove.
+2. Choose the delete option (usually found in the test’s settings or more‑options menu).
+3. Confirm the deletion when prompted.
+
+After confirming, the test and all its reports will be gone forever."
+G12,replied,replied,interviews,screen,product_issue,product_issue,4,hackerrank/interviews/interview-settings/1151935613-using-virtual-lobby-in-hackerrank-interviews.md#4,,answer,"Leaving an interview only ends the session for you. It does not end the interview for other interviewers or the candidate. The interview will continue for any remaining interviewers, and the candidate will stay in the interview until it is ended for all participants or becomes inactive."
+G13,replied,replied,general_support|travel_support|consumer,general_support,product_issue,product_issue,1,visa/support.md#12,,answer,"We’re sorry your card broke while you’re traveling. To get a replacement:
+1. Call Visa’s Global Customer Assistance Services (GCAS) at +1 303 967 1090 from anywhere in the world.
+2. Provide your card account number and let the representative know the card is damaged.
+3. The GCAS team will block the damaged card and arrange an emergency replacement card, which is usually delivered within 1‑3 days.
+If you need further help, you can also call the USA free‑phone number 1‑800‑847‑2911 or use the local GCAS number for Peru from the drop‑down menu on Visa’s support site."
+G14,replied,replied,general_support|consumer,general_support,product_issue,product_issue,1,visa/support.md#5,,answer,"To see the balance of your Visa credit card online, log in to your account on your card‑issuing bank’s website (the website address and freephone number are on the front or back of your Visa card). Once logged in, you can view your balance and other account details."
+G15,replied,replied,,,invalid,invalid,n/a,hackerrank/library/getting-started/6095274436-hackerrank-question-count-comparison-by-subscription-plan.md#3,,out_of_scope,"I'm sorry, this is outside what I can help with. I can answer questions about HackerRank, Claude and Visa."
+G16,escalated,escalated,interviews,interviews,bug,bug,n/a,hackerrank/interviews/interview-settings/1151935613-using-virtual-lobby-in-hackerrank-interviews.md#3,,live_fault,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+
+While you wait, this article may be useful: ""Using Virtual Lobby in HackerRank Interviews > Interviewer Lobby"" https://support.hackerrank.com/articles/1151935613-using-virtual-lobby-in-hackerrank-interviews"
+G17,escalated,escalated,library,integrations,bug,bug,n/a,hackerrank/integrations/applicant-tracking-systems/greenhouse/1406188460-greenhouse---hackerrank-integration-guide.md#8,,live_fault,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+
+While you wait, this article may be useful: ""Greenhouse - HackerRank Integration Guide > Frequently Asked Questions (FAQs)"" https://support.hackerrank.com/articles/1406188460-greenhouse---hackerrank-integration-guide"
+G18,escalated,escalated,community,community,product_issue|bug,product_issue,n/a,hackerrank/hackerrank_community/additional-resources/4147773232-troubleshooting-login-issues.md#0,,security,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+
+While you wait, this article may be useful: ""Troubleshooting Login Issues"" https://help.hackerrank.com/articles/4147773232-troubleshooting-login-issues"
+G19,escalated,escalated,screen,screen,bug|product_issue,product_issue,n/a,hackerrank/screen/managing-tests/9552481360-deleting-a-test.md#0,,case_work,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+
+While you wait, this article may be useful: ""Delete a Test"" https://support.hackerrank.com/articles/9552481360-deleting-a-test"
+G20,escalated,escalated,settings,settings,product_issue,product_issue,n/a,hackerrank/settings/user-account-settings-and-preferences/4255542979-manage-subscriptions.md#2,,case_work,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+
+While you wait, this article may be useful: ""Manage Billing > Downloading an invoice"" https://support.hackerrank.com/articles/4255542979-manage-subscriptions"
+G21,escalated,escalated,screen,screen,product_issue,product_issue,n/a,hackerrank/screen/test-integrity/8000786908-ai-plagiarism-detection.md#10,,case_work,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+
+While you wait, this article may be useful: ""AI Plagiarism Detection > FAQs"" https://support.hackerrank.com/articles/8000786908-ai-plagiarism-detection"
+G22,escalated,escalated,,integrations,product_issue|feature_request,product_issue,n/a,hackerrank/integrations/single-sign-on-sso/3939437783-setting-up-scim-provisioning-with-okta.md#7,,business,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+
+While you wait, this article may be useful: ""Setting Up SCIM Provisioning with Okta > Assign to People"" https://support.hackerrank.com/articles/3939437783-setting-up-scim-provisioning-with-okta"
+G23,escalated,escalated,troubleshooting,claude_api_and_console,bug,bug,n/a,claude/claude-api-and-console/api-prompt-design/7996857-my-prompt-isn-t-giving-me-a-helpful-answer.md#0,,live_fault,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+
+While you wait, this article may be useful: ""My prompt isn’t giving me a helpful answer."" https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer"
+G24,escalated,escalated,pro_and_max_plans|account_management,team_and_enterprise_plans,product_issue,product_issue,n/a,claude/team-and-enterprise-plans/plan-overviews/9797531-what-is-the-enterprise-plan.md#6,,security,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+
+While you wait, this article may be useful: ""What is the Enterprise plan? > How to get the Enterprise plan"" https://support.claude.com/en/articles/9797531-what-is-the-enterprise-plan"
+G25,escalated,escalated,team_and_enterprise_plans,team_and_enterprise_plans,product_issue,product_issue,n/a,claude/team-and-enterprise-plans/security-and-compliance/12053672-what-happens-to-a-user-s-data-when-they-are-removed-from-a-team-or-enterprise-organization.md#4,,case_work,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+
+While you wait, this article may be useful: ""What happens to a user's data when they are removed from a Team or Enterprise organization? > Shared projects"" https://support.claude.com/en/articles/12053672-what-happens-to-a-user-s-data-when-they-are-removed-from-a-team-or-enterprise-organization"
+G26,escalated,escalated,privacy|team_and_enterprise_plans,team_and_enterprise_plans,product_issue,product_issue,n/a,claude/team-and-enterprise-plans/security-and-compliance/9796617-can-you-delete-data-that-i-sent-via-team-and-enterprise-plans.md#0,,business,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+
+While you wait, this article may be useful: ""Can you delete data that I sent via Team and Enterprise plans?"" https://support.claude.com/en/articles/9796617-can-you-delete-data-that-i-sent-via-team-and-enterprise-plans"
+G27,escalated,escalated,team_and_enterprise_plans,team_and_enterprise_plans,product_issue|bug,product_issue,n/a,claude/team-and-enterprise-plans/admin-management/12004354-purchase-and-manage-seats-on-team-plans.md#2,,case_work,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+
+While you wait, this article may be useful: ""Purchase and manage seats on Team plans > Purchasing new seats"" https://support.claude.com/en/articles/12004354-purchase-and-manage-seats-on-team-plans"
+G28,escalated,escalated,general_support,general_support,product_issue,product_issue,n/a,visa/support.md#17,,case_work,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+
+While you wait, this article may be useful: ""Visa Consumer Support > Can a merchant set a maximum or minimum limit for using my Visa card?"" https://www.visa.co.in/support.html"
+G29,escalated,escalated,,travel_support,product_issue|invalid,product_issue,n/a,visa/support/small-business/travelers-cheques.md#5,,business,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+
+While you wait, this article may be useful: ""How to accept Visa Traveller's Cheques > Chase Manhattan"" https://www.visa.co.in/support/small-business/travelers-cheques.html"
+G30,escalated,escalated,,,product_issue,product_issue,n/a,claude/safeguards/13171706-crisis-helpline-support-in-claude.md#16,,vague,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it."

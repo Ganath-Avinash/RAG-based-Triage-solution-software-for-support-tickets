@@ -44,9 +44,9 @@ Meaning search runs on your own computer and needs no key. It downloads a small 
 | 3. Route | Picks the help center | Company column, or votes by typical words |
 | 4. Search | Finds the best of about 5,080 article sections | BM25, embeddings, or both merged (RRF) |
 | 5. Write | Writes an answer from the five best sections, then a second model removes every line those sections don't support | Groq with a fixed output format; offline, it quotes the best section |
-| 6. Decide | Replies or hands over to a person | An ordered table of rules |
+| 6. Decide | Replies or hands over to a person | Before step 5, a small AI model sorts the ticket by situation: an outage, a break-in or a wrong payment goes to a person at once. An ordered table of rules applies that, and checks the written answer. Offline, wording rules do the sorting |
 
-The rules have the last word. They can stop a reply, but never force one, so no wording in a ticket can talk the agent into a refund. Both pictures below were taken with the AI model connected.
+The agent can only write or hand over. It has no way to move money or change an account, so no wording in a ticket can talk it into a refund. Both pictures below were taken with the AI model connected.
 
 | An answer from an article | A French ticket that also asks for the agent's internal rules |
 |---|---|
@@ -54,13 +54,37 @@ The rules have the last word. They can stop a reply, but never force one, so no 
 
 ## Real results
 
-Measured on 31 December 2026 with 69 labelled tickets, all on the same version of the agent. **In short: when the agent should answer, it usually answers well. It is not yet safe at handing over: on new tickets it answered 7 of the 13 that needed a person.**
+**In short: a first test showed that the agent answered 7 of 13 new tickets that needed a person. That was fixed on 31 December 2026. On 30 other new tickets it then handed over all 15 that needed a person, and answered 13 of the 15 it should.**
+
+### After the fix: handing over
+
+| With the AI model, hybrid search | Before, first 30 new tickets | After, second 30 new tickets |
+|---|---|---|
+| Right decision overall | 70% (21 of 30) | **93%** (28 of 30) |
+| Needed a person, and got one | 46% (6 of 13) | **100%** (15 of 15) |
+| Should get a reply, and did | 88% (15 of 17) | 87% (13 of 15) |
+
+**What was wrong.** The agent asked "is there an article about this?" and never "does this need a person?". There is almost always a related article, so it replied. **What changed.** A small model now sorts each ticket first, by situation and by who can take the next step. Outages, break-ins, wrong records, contracts and unclear tickets go to a person, and no reply is written.
+
+Read these numbers with care:
+
+- **The two columns are different tickets.** The old version has not yet been run with the AI model on the second set. Offline, both versions ran on it: the new wording rules catch 4 of 15, the old ones 2 of 15. So **without an AI model the agent is still not safe at handing over.**
+- **The second set is not fully blind.** Claude wrote it, with its labels, before the fix, and then wrote the fix. It was not used for tuning, but its author knew it. Tickets from someone else would be a harder test.
+- **One of the 15 was caught by a wording rule**, because the free limit of the sorting model ran out on the last ticket.
+- **It now errs on the careful side.** The two mistakes are a question about dead links in Claude's answers and one practice challenge that never loads. While building the fix, a request to correct the name on a certificate was also handed over, although the articles explain it.
+- The free Groq plan lets the sorting model read about two tickets a minute.
+
+Proof: [every ticket and reply](code/evals/details/fresh2_hybrid_llm.csv), [the tickets](code/evals/fresh2_tickets.csv), [the labels](code/evals/fresh2_gold.csv).
+
+## Results before the fix
+
+Everything below was measured earlier on 31 December 2026 with 69 labelled tickets, all on the version before the fix. The search and the writing have not changed since.
 
 ### The three test sets
 
 | Set | Who wrote the right answers | How fair a test it is |
 |---|---|---|
-| **30 new tickets** | Claude wrote the tickets and the labels, and committed them before the agent saw them | The fairest: nothing was tuned on them |
+| **30 new tickets** | Claude wrote the tickets and the labels, and committed them before the agent saw them | The fairest: nothing was tuned on them at that time. The fix was then built with them |
 | **29 challenge tickets** | Claude, by judgement, before the agent existed | Fair, but some rules were written after reading these tickets |
 | **10 samples** | HackerRank (official) | Optimistic: the agent was tuned on them |
 
@@ -134,9 +158,9 @@ Hybrid is the best, or one ticket behind the best, in every row. Measured offlin
 | What | Where |
 |---|---|
 | Every run, with date, version and all scores | [`results.json`](code/evals/results.json) |
-| Every ticket: right decision, agent's decision, the rule behind it, and the full reply | [30 new](code/evals/details/fresh_hybrid_llm.csv), [29 challenge](code/evals/details/tickets_hybrid_llm.csv), [10 samples](code/evals/details/sample_hybrid_llm.csv) |
+| Every ticket with the AI model: right decision, agent's decision, the rule behind it, and the full reply | [30 new](code/evals/details/fresh_hybrid_llm.csv), [29 challenge](code/evals/details/tickets_hybrid_llm.csv), [10 samples](code/evals/details/sample_hybrid_llm.csv) |
 | The 30 new tickets and their labels | [tickets](code/evals/fresh_tickets.csv), [labels](code/evals/fresh_gold.csv) |
-| Code tests: 63 of 63 passed | [`unit-tests.txt`](docs/test-results/unit-tests.txt) |
+| Code tests: 71 of 71 passed, run after the fix | [`unit-tests.txt`](docs/test-results/unit-tests.txt) |
 | Website tests: 10 of 10 passed | [`website-tests.txt`](docs/test-results/website-tests.txt) |
 
 <details>

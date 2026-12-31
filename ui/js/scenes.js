@@ -26,7 +26,7 @@ export const STAGES = [
     tech: "Augmented prompt and grounded generation" },
   { key: "policy", short: "Decide", title: "Reply, or hand it to a person",
     idle: "Apply the final rules and choose.",
-    why: "Some tickets should never be answered by a machine, such as fraud or account access. Fixed rules have the last word, whatever the draft says.",
+    why: "Some tickets should never be answered by a machine, such as fraud or account access. A table of rules has the last word, whatever the draft says. With an AI model connected, a small model first reads what kind of help the ticket needs.",
     tech: "Policy rules and escalation" },
 ];
 
