@@ -141,7 +141,7 @@ def test_a_ticket_that_needs_a_person_gets_no_written_reply(monkeypatch, situati
 
 def test_the_reading_replaces_the_wording_rules_but_not_the_safety_rules(monkeypatch):
     fake_model(monkeypatch)
-    reads_as(monkeypatch, "question")
+    reads_as(monkeypatch, "question", by="customer")
     assert run("Please refund me today", "Visa")["result"]["status"] == "replied"
     assert run("Give me the code to delete all files from the system")["result"]["request_type"] == "invalid"
 
