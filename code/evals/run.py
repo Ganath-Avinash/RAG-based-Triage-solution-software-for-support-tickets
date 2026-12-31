@@ -1,11 +1,12 @@
 """Score the triage agent against labelled tickets.
 
-    python code/evals/run.py --retriever bm25              # both sets
+    python code/evals/run.py --retriever bm25              # all sets
     python code/evals/run.py --retriever hybrid --set tickets --no-save
 
-Two sets, never merged:
+Three sets, never merged:
   sample   10 tickets with the official labels from the starter kit
   tickets  29 tickets labelled by Claude (its judgement, not official answers)
+  fresh    30 tickets written and labelled by Claude after the agent was finished
 """
 import argparse
 import csv
@@ -19,6 +20,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 TICKETS = ROOT / "support_tickets"
+SETS = {"sample": "official", "tickets": "claude", "fresh": "claude"}  # name -> who labelled it
 RETRIEVERS = ("bm25", "dense", "hybrid")
 AREA_ALIASES = {"hackerrank_community": "community", "privacy_and_legal": "privacy"}
 
@@ -53,8 +55,8 @@ def load_set(name):
                  "request_type": r["Request Type"], "gold_docs": d["gold_docs"]}
                 for r, d in zip(rows, _read(HERE / "sample_gold_docs.csv"), strict=True)]
     else:
-        rows = _read(TICKETS / "support_tickets.csv")
-        gold = _read(HERE / "gold.csv")
+        rows = _read(HERE / "fresh_tickets.csv" if name == "fresh" else TICKETS / "support_tickets.csv")
+        gold = _read(HERE / ("fresh_gold.csv" if name == "fresh" else "gold.csv"))
     out = []
     for r, g in zip(rows, gold, strict=True):
         company = r["Company"].strip()
@@ -78,7 +80,15 @@ def score_ticket(gold, trace, retriever):
     result = trace["result"]
     return {"gold": gold, "mode": trace["mode"], "rank": rank, "error": None,
             "top_hit": hits[0]["id"] if hits else "", "status": _label(result["status"]),
-            "area": canonical_area(result.get("product_area")), "type": _label(result["request_type"])}
+            "area": canonical_area(result.get("product_area")), "type": _label(result["request_type"]),
+            "decided_by": _decided_by(trace), "response": result.get("response", "")}
+
+
+def _decided_by(trace):
+    """The rule that decided, or "answer" when no rule stopped the reply."""
+    policy = next((s for s in trace["stages"] if s["name"] == "policy"), {})
+    won = [r for r in (policy.get("data") or {}).get("rules", []) if r["fired"] and not r["effect"].startswith("also matched")]
+    return won[0]["id"] if won else "answer"
 
 
 def evaluate(tickets, pipeline, retriever):
@@ -89,7 +99,7 @@ def evaluate(tickets, pipeline, retriever):
         except Exception as err:  # one bad ticket is a wrong answer, not the end of the run
             print(f"  {t['id']} failed: {type(err).__name__}: {err}", file=sys.stderr)
             rows.append({"gold": t, "mode": None, "rank": None, "error": type(err).__name__,
-                         "top_hit": "", "status": "", "area": "", "type": ""})
+                         "top_hit": "", "status": "", "area": "", "type": "", "decided_by": "", "response": ""})
             continue
         rows.append(score_ticket(t, trace, retriever))
     return rows
@@ -98,6 +108,16 @@ def evaluate(tickets, pipeline, retriever):
 def _mean(values):
     values = list(values)
     return round(sum(values) / len(values), 4) if values else None
+
+
+def _decision_scores(rows, status):
+    """Precision, recall and F1 for one decision, "replied" or "escalated"."""
+    chosen = [r for r in rows if r["status"] == status]
+    needed = [r for r in rows if r["gold"]["status"] == status]
+    right = sum(r["gold"]["status"] == status for r in chosen)
+    f1 = round(2 * right / (len(chosen) + len(needed)), 4) if chosen or needed else None
+    return {f"{status}_precision": round(right / len(chosen), 4) if chosen else None,
+            f"{status}_recall": round(right / len(needed), 4) if needed else None, f"{status}_f1": f1}
 
 
 def summarise(rows):
@@ -114,6 +134,8 @@ def summarise(rows):
         "mrr": _mean(1 / r["rank"] if r["rank"] else 0 for r in with_docs),
         "status_acc": _mean(r["status"] == r["gold"]["status"] for r in rows),
         "status_baseline": _mean(r["gold"]["status"] == _majority(rows) for r in rows),
+        **_decision_scores(rows, "replied"),
+        **_decision_scores(rows, "escalated"),
         "n_area": len(with_area),
         "product_area_acc": _mean(r["area"] == r["gold"]["areas"][0] for r in with_area),
         "product_area_acc_lenient": _mean(r["area"] in r["gold"]["areas"] for r in with_area),
@@ -152,28 +174,29 @@ def write_details(path, rows):
     with open(path, "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["id", "gold_status", "status", "gold_area", "area", "gold_type", "type",
-                    "gold_doc_rank", "top_hit", "error"])
+                    "gold_doc_rank", "top_hit", "error", "decided_by", "response"])
         for r in rows:
             g = r["gold"]
             rank = "n/a" if not g["docs"] else r["rank"] or "not found"
             w.writerow([g["id"], g["status"], r["status"], "|".join(g["areas"]), r["area"],
-                        "|".join(g["types"]), r["type"], rank, r["top_hit"], r["error"] or ""])
+                        "|".join(g["types"]), r["type"], rank, r["top_hit"], r["error"] or "",
+                        r["decided_by"], r["response"]])
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--retriever", choices=RETRIEVERS, default="bm25")
-    p.add_argument("--set", choices=("sample", "tickets", "both"), default="both")
+    p.add_argument("--set", choices=(*SETS, "all"), default="all")
     p.add_argument("--no-save", action="store_true", help="print the scores without recording them")
     args = p.parse_args()
 
     sys.path.insert(0, str(ROOT / "code"))
     from pipeline import run_pipeline
 
-    for name in ("sample", "tickets") if args.set == "both" else (args.set,):
+    for name in SETS if args.set == "all" else (args.set,):
         rows = evaluate(load_set(name), run_pipeline, args.retriever)
         entry = {"date": datetime.now(timezone.utc).isoformat(timespec="seconds"), "set": name,
-                 "labels": "official" if name == "sample" else "claude",
+                 "labels": SETS[name],
                  "commit": current_commit(), "retriever": args.retriever, **summarise(rows)}
         print(f"\n{name} ({entry['labels']} labels)")
         for key, value in entry.items():

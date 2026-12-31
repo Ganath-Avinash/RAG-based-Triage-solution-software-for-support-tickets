@@ -88,6 +88,23 @@ def test_missed_and_unneeded_escalations_are_counted_separately():
     assert s["status_baseline"] == pytest.approx(2 / 3, abs=1e-4)
 
 
+def test_each_decision_gets_its_own_precision_and_recall():
+    replied, escalated = gold(), gold(status="escalated")
+    s = summary([(replied, trace()), (replied, trace()), (replied, trace(status="escalated")),
+                 (escalated, trace(status="escalated")), (escalated, trace())])
+    assert (s["replied_precision"], s["replied_recall"]) == (0.6667, 0.6667)
+    assert (s["escalated_precision"], s["escalated_recall"], s["escalated_f1"]) == (0.5, 0.5, 0.5)
+
+
+def test_the_deciding_rule_is_recorded():
+    t = trace(status="escalated")
+    assert run.score_ticket(gold(), t, "bm25")["decided_by"] == "answer"
+    t["stages"].append({"name": "policy", "ms": 0, "data": {"rules": [
+        {"id": "vague", "fired": False, "effect": ""}, {"id": "outage", "fired": True, "effect": "escalated: x"},
+        {"id": "money", "fired": True, "effect": "also matched, but an earlier rule decided"}]}})
+    assert run.score_ticket(gold(), t, "bm25")["decided_by"] == "outage"
+
+
 def test_an_exception_on_one_ticket_is_scored_wrong_and_reported():
     def broken(*_):
         raise ValueError("boom")
@@ -102,9 +119,9 @@ def test_mixed_modes_are_reported_as_mixed():
 
 
 def test_sets_load_with_every_gold_document_on_disk():
-    sample, tickets = run.load_set("sample"), run.load_set("tickets")
-    assert (len(sample), len(tickets)) == (10, 29)
-    for t in sample + tickets:
+    sample, tickets, fresh = (run.load_set(name) for name in run.SETS)
+    assert (len(sample), len(tickets), len(fresh)) == (10, 29, 30)
+    for t in sample + tickets + fresh:
         assert t["status"] in ("replied", "escalated")
         assert t["types"][0] in ("product_issue", "feature_request", "bug", "invalid")
         assert all((run.ROOT / "data" / d).is_file() for d in t["docs"])
