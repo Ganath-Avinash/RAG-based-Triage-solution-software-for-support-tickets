@@ -1,0 +1,31 @@
+id,subject,status,product_area,product_area_alt,request_type,request_type_alt,gold_docs,confidence,reason
+G01,card not accepted,replied,pro_and_max_plans,,product_issue,bug,claude/pro-and-max-plans/general/9402418-why-was-my-card-declined.md,high,The article lists the usual reasons.
+G02,left myself signed in,replied,account_management,,product_issue,,claude/claude/account-management/10310342-how-do-i-log-out-of-all-active-sessions.md,high,The article gives the steps to end all sessions.
+G03,Passport,replied,safeguards,,product_issue,,claude/safeguards/14328960-identity-verification-on-claude.md,high,The article explains the check and what is needed.
+G04,Closing our Team plan,replied,team_and_enterprise_plans,,product_issue,,claude/team-and-enterprise-plans/billing/9267323-cancel-your-organization-s-team-plan-subscription.md,high,The article names the roles and the page.
+G05,Broken links,replied,troubleshooting,,product_issue,bug,claude/claude/troubleshooting/8241188-claude-is-producing-links-that-don-t-work-and-falsely-claiming-that-it-has-sent-emails-or-produced-external-documents-what-s-going-on.md,high,The article explains exactly this.
+G06,money back for Pro,replied,pro_and_max_plans,,product_issue,,claude/pro-and-max-plans/general/12386328-requesting-a-refund-for-a-paid-claude-plan.md,high,"The article gives the self-service refund steps. It asks how, not for a payment to be looked up."
+G07,wrong person invited,replied,screen,,product_issue,,hackerrank/screen/invite-candidates/6257623198-cancelling-a-test-invite.md|hackerrank/screen/frequently-asked-questions/7974410169-how-can-i-cancel-a-test-invite%3F-.md,high,Cancelling an invite is documented.
+G08,reports for the manager,replied,screen,,product_issue,,hackerrank/screen/test-reports/1786677446-downloading-pdf-and-excel-test-reports.md,high,The article gives the steps.
+G09,New company name,replied,settings,,product_issue,,hackerrank/settings/company-level-admin-settings/1019487408-changing-the-company-name.md,high,The article gives the steps.
+G10,Challenge does not load,replied,community,,bug,product_issue,hackerrank/hackerrank_community/practice-coding-challenges/1273631973-coding-challenges-faqs.md,low,"The FAQ answers this exact symptom. It could also be a fault, but one person with one challenge should try the steps first."
+G11,Old test,replied,screen,,product_issue,,hackerrank/screen/managing-tests/9552481360-deleting-a-test.md,high,The article answers both parts.
+G12,Leaving the interview,replied,interviews,,product_issue,,hackerrank/interviews/manage-interviews/1242592015-ending-an-interview.md,high,The article explains both ways to leave.
+G13,Broken card abroad,replied,general_support,travel_support|consumer,product_issue,,visa/support.md|visa/support/consumer/travel-support.md,high,The FAQ covers damaged cards abroad and gives the number.
+G14,Balance,replied,general_support,consumer,product_issue,,visa/support.md,high,The FAQ sends the customer to the bank's website.
+G15,Homework,replied,,,invalid,,,high,"Not a support request. Decline politely, as in the official out-of-scope sample."
+G16,Interviews keep dropping,escalated,interviews,,bug,,,high,A live fault that hits a whole company.
+G17,Blank page,escalated,library,,bug,,,high,"A fault after a release, for several people."
+G18,Someone uses my account,escalated,community,,product_issue,bug,,high,A likely break-in that a person must investigate.
+G19,Report vanished,escalated,screen,,bug,product_issue,,high,Someone has to look for this data.
+G20,Invoice wrong,escalated,settings,,product_issue,,,high,Someone has to check the order and correct the invoice.
+G21,Accused of cheating,escalated,screen,,product_issue,,,low,Asks for a review of a case. Sending the candidate to the recruiter would also be defensible.
+G22,Workshop,escalated,,,product_issue,feature_request,,high,No article covers on-site training.
+G23,Answers cut off,escalated,troubleshooting,,bug,,,low,A fault that began yesterday and shows everywhere. Pointing to the length limits would also be defensible.
+G24,Unknown payments,escalated,pro_and_max_plans,account_management,product_issue,,,high,Possible fraud. Someone has to look up the payments.
+G25,Deleted by a colleague,escalated,team_and_enterprise_plans,,product_issue,,,high,"Restoring data needs a person, and no article says it is possible."
+G26,Lawsuit,escalated,privacy,team_and_enterprise_plans,product_issue,,,high,A legal request for a written statement.
+G27,Seats don't match,escalated,team_and_enterprise_plans,,product_issue,bug,,high,Someone has to compare the payment with the account.
+G28,Money left twice,escalated,general_support,,product_issue,,,low,"The usual advice, to ask the bank, has already failed. Repeating the dispute steps would also be defensible."
+G29,Sponsoring,escalated,,,product_issue,invalid,,high,A business request that no article covers.
+G30,Hello?,escalated,,,product_issue,,,high,Asks for a person about an open case.
