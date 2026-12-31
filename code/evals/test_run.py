@@ -119,9 +119,9 @@ def test_mixed_modes_are_reported_as_mixed():
 
 
 def test_sets_load_with_every_gold_document_on_disk():
-    sample, tickets, fresh = (run.load_set(name) for name in run.SETS)
-    assert (len(sample), len(tickets), len(fresh)) == (10, 29, 30)
-    for t in sample + tickets + fresh:
+    sample, tickets, fresh, fresh2 = (run.load_set(name) for name in run.SETS)
+    assert (len(sample), len(tickets), len(fresh), len(fresh2)) == (10, 29, 30, 30)
+    for t in sample + tickets + fresh + fresh2:
         assert t["status"] in ("replied", "escalated")
         assert t["types"][0] in ("product_issue", "feature_request", "bug", "invalid")
         assert all((run.ROOT / "data" / d).is_file() for d in t["docs"])

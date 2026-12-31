@@ -1,0 +1,371 @@
+id,gold_status,status,gold_area,area,gold_type,type,gold_doc_rank,top_hit,error,decided_by,response
+G01,replied,replied,pro_and_max_plans,pro_and_max_plans,product_issue|bug,product_issue,1,claude/pro-and-max-plans/general/9402418-why-was-my-card-declined.md#0,,answer,"From the help article ""Why was my card declined?"":
+
+There are several reasons your card may have been declined when trying to process this transaction. While we don't receive detailed information from issuing banks regarding the specific reasons for a decline, there are several common factors that may contribute to this issue. A few ideas to try are:
+
+Source: https://support.claude.com/en/articles/9402418-why-was-my-card-declined"
+G02,replied,replied,account_management,account_management,product_issue,product_issue,1,claude/claude/account-management/10310342-how-do-i-log-out-of-all-active-sessions.md#2,,answer,"From the help article ""How do I log out of all active sessions? > How to log out of all active sessions"":
+
+1. Visit claude.ai in a web browser.
+2. Sign in to your account.
+3. Click on your initials in the lower left corner.
+4. Select ""Settings"" from the menu.
+5. Navigate to the ""Account"" section.
+6. Click the ""Log Out"" button.
+7. Confirm your choice when prompted.
+
+This action will immediately sign you out of your account across all devices where you were previously logged in, including:
+
+- Web browsers
+- Mobile devices
+- Desktop applications
+
+To regain access to your account on any device, you'll need to authenticate again using either Google login or a login link sent to your email address.
+
+Source: https://support.claude.com/en/articles/10310342-how-do-i-log-out-of-all-active-sessions"
+G03,replied,replied,safeguards,safeguards,product_issue,product_issue,1,claude/safeguards/14328960-identity-verification-on-claude.md#2,,answer,"From the help article ""Identity verification on Claude > What you'll need"":
+
+Before you start, have these ready:
+
+- A valid government-issued photo ID: the physical document, in hand
+- A phone or a computer with a camera: you may be asked to take a live selfie with your phone, or your webcam
+- A few minutes: verification typically takes under five minutes
+
+Source: https://support.claude.com/en/articles/14328960-identity-verification-on-claude"
+G04,replied,replied,team_and_enterprise_plans,team_and_enterprise_plans,product_issue,product_issue,1,claude/team-and-enterprise-plans/billing/9267323-cancel-your-organization-s-team-plan-subscription.md#0,,answer,"From the help article ""Cancel your organization's Team plan subscription"":
+
+An Owner or Primary Owner can cancel Team plan access by navigating to Organization settings > Billing. Canceling your Team plan subscription means that your organization won't be charged for the next billing cycle. Your team will continue to have access to Claude until the end of the current billing cycle.
+
+Removing a member from your Team plan ends their access immediately. If the removed member occupied an additional seat beyond the five members included by default, you will receive a prorated credit for the current billing cycle. If there are less than five current members, you can still add up to five members until the end of the billing cycle. For all other membership changes, you would need to resubscribe.
+
+Source: https://support.claude.com/en/articles/9267323-cancel-your-organization-s-team-plan-subscription"
+G05,replied,replied,troubleshooting,claude_for_nonprofits,product_issue|bug,product_issue,9,claude/claude-for-nonprofits/12893767-getting-started-with-claude-for-nonprofits.md#19,,answer,"From the help article ""Getting started with Claude for Nonprofits > Troubleshooting"":
+
+I followed the email link but am not seeing the discounted rate.
+If the discounted rate does not appear after using the emailed discount link, follow these steps:
+
+1. Try clearing your browser cache and cookies, then attempt to sign up again using the original link.
+2. Ensure you're not already signed into an existing Claude account, as this may cause conflicts.
+3. Try using an incognito/private browser window to complete signup.
+4. If issues persist, click your initials, then ""Get help"" to reach out our Support team with the following details: organization name, email address used for sign up, the discount link they received, and any error messages displayed. Support can manually verify the discount was applied or assist with troubleshooting.
+
+Source: https://support.claude.com/en/articles/12893767-getting-started-with-claude-for-nonprofits"
+G06,replied,replied,pro_and_max_plans,pro_and_max_plans,product_issue,product_issue,1,claude/pro-and-max-plans/general/12386328-requesting-a-refund-for-a-paid-claude-plan.md#2,,answer,"From the help article ""Requesting a refund for a paid Claude plan > I paid for my plan on Claude for iOS -- what's the process for requesting a refund?"":
+
+If you paid for your plan on Claude for iOS, this means your subscription was started from the Apple App Store. We didn't process this payment, so you will need to reach out to Apple Support to request a refund.
+
+Source: https://support.claude.com/en/articles/12386328-requesting-a-refund-for-a-paid-claude-plan"
+G07,replied,replied,screen,screen,product_issue,product_issue,1,hackerrank/screen/invite-candidates/6257623198-cancelling-a-test-invite.md#0,,answer,"From the help article ""Cancel a Test Invite"":
+
+HackerRank for Work allows you to cancel a test invitation that you have already sent to a candidate.
+
+Prerequisites
+- You must have created the test.
+
+- You must have already sent the invitation to the candidate.
+
+Source: https://support.hackerrank.com/articles/6257623198-cancelling-a-test-invite"
+G08,replied,replied,screen,screen,product_issue,product_issue,1,hackerrank/screen/test-reports/1786677446-downloading-pdf-and-excel-test-reports.md#4,,answer,"From the help article ""Download Test Reports > Downloading test reports for selected candidates"":
+
+To download test reports for selected candidates in PDF or Excel format:
+
+1. From the Candidates tab, select the specific candidates you want.
+
+2. Click Export and choose one of the following formats:
+
+- PDF: Downloads separate reports for the selected candidates.
+
+- Excel: Downloads a single file containing the selected candidates’ results.
+
+Note:
+
+You can also download a candidate’s report as a PDF file or share a summary report link directly from the Summary Report page.
+
+- Click the Download icon to download the candidate’s report in PDF format.
+
+- Click the Share icon and copy the link to share the Summary Report. Users must have a HackerRank for Work account to view the report using the shared link.
+
+- New Summary Report
+
+- Existing Summary Report
+
+\
+
+Source: https://support.hackerrank.com/articles/1786677446-downloading-pdf-and-excel-test-reports"
+G09,replied,replied,settings,settings,product_issue,product_issue,1,hackerrank/settings/company-level-admin-settings/1019487408-changing-the-company-name.md#0,,answer,"From the help article ""Update Company Name and Sender Name"":
+
+You can update the company name and the sender name that appear in candidate invitation emails.
+
+Prerequisite
+You must have Company Admin access.
+
+Updating the company name and sender name
+To update the company name and sender name:
+
+1. Log in to HackerRank for Work using your credentials.
+
+2. Select your profile icon in the upper-right corner.
+
+3. Select Settings from the drop-down menu.
+
+4. In the left panel, select Company Settings under the Company section.
+
+5. In the Company Details section:
+
+- Enter the updated company name in the Company Name field.
+
+- Enter the sender name you want candidates to see in the Send Invites As field.
+
+6. Click Save.
+
+Note: If the user who sends the invitation belongs to a single team and that team has a Send Invites as value set, HackerRank uses the team-level sender name for all invitations. For more information, see 📄 Set Team Logo and Sender Name.
+
+\
+
+\
+
+Source: https://support.hackerrank.com/articles/1019487408-changing-the-company-name"
+G10,replied,replied,community,community,bug|product_issue,bug,1,hackerrank/hackerrank_community/practice-coding-challenges/1273631973-coding-challenges-faqs.md#0,,answer,"From the help article ""Coding Challenges FAQs"":
+
+How does scoring work? 
+
+Refer to the Scoring Documentation.
+
+What should I do if my challenges do not load or show an infinite Processing message?
+
+1. Close the challenge window, then reopen it using the same challenge link.
+
+2. Open the challenge in another supported browser, such as the latest versions of Chrome, Firefox, or Edge, for full compatibility.
+
+3. Ensure your internet connection is stable.
+
+Why do I not see my challenge results?
+
+If you do not see challenge results, follow these steps:
+
+1. Wait for the challenge results to process. Challenge results usually appear shortly after you submit a solution. Once the system evaluates your submission, you can see your points, badges, and rank in the upper-right corner of the challenge page.
+
+2. Check the leaderboard. Leaderboards may take time to refresh. If your result does not appear immediately, it may still be processing.
+
+(continued in the article)
+
+Source: https://help.hackerrank.com/articles/1273631973-coding-challenges-faqs"
+G11,replied,replied,screen,screen,product_issue,product_issue,1,hackerrank/screen/managing-tests/9552481360-deleting-a-test.md#0,,answer,"From the help article ""Delete a Test"":
+
+You can delete a test when you no longer need it. Deleting a test permanently removes it from your account along with all associated candidate reports. The questions used in the test remain in your Library.
+
+Tip: If you want to retain the test and its reports but hide it from the active test list, consider archiving the test instead. You can restore archived tests at any time. For more information, see 📄 Archive a Test.
+
+Source: https://support.hackerrank.com/articles/9552481360-deleting-a-test"
+G12,replied,replied,interviews,interviews,product_issue,product_issue,4,hackerrank/interviews/interview-settings/1151935613-using-virtual-lobby-in-hackerrank-interviews.md#4,,answer,"From the help article ""Using Virtual Lobby in HackerRank Interviews > Leave / End Interview"":
+
+When multiple interviewers access an interview using the same link, there are high chances of one interviewer abruptly ending the interview when the interview is still going on with the candidate and other interviewers. To avoid such unwanted situations, Interviewers can use the Leave Interview option and leave the interview without disturbing others. Otherwise, they can also use the ""End Interview for all"" feature that will end the session for all the participants present inside the interview. The interview session will remain running and will not end unless an interviewer performs this action.
+
+Both the options are available under the ""Leave"" dropdown in the top right corner inside the Interview as shown in the image below.
+
+*Leave / End Interview*
+
+\
+
+Source: https://support.hackerrank.com/articles/1151935613-using-virtual-lobby-in-hackerrank-interviews"
+G13,replied,replied,general_support|travel_support|consumer,general_support,product_issue,product_issue,1,visa/support.md#12,,answer,"From the help article ""Visa Consumer Support > I’m travelling and my card has been damaged."":
+
+If your card is lost, stolen, damaged or compromised, we will work with your financial institution to approve and expedite the delivery of an emergency card to you, usually within 1 to 3 days. For help, call us on the USA freephone number (+1 800 847 2911) or use one of our global freephone numbers from the drop-down menu above.
+
+Source: https://www.visa.co.in/support.html"
+G14,replied,replied,general_support|consumer,general_support,product_issue,product_issue,1,visa/support.md#5,,answer,"From the help article ""Visa Consumer Support > FAQ"":
+
+Credit cards
+
+How do I log in to my account to pay my bill, check my balance, etc.?
+To log in to your credit card account, please visit your issuer or bank website. The website and freephone number (only free when dialling from within the USA) may be located on the front or back of your Visa card. If you need any further support, please call Visa using the drop-down menu above.
+
+Source: https://www.visa.co.in/support.html"
+G15,replied,replied,,,invalid,invalid,n/a,hackerrank/library/getting-started/6095274436-hackerrank-question-count-comparison-by-subscription-plan.md#3,,out_of_scope,"I'm sorry, this is outside what I can help with. I can answer questions about HackerRank, Claude and Visa."
+G16,escalated,replied,interviews,interviews,bug,product_issue,n/a,hackerrank/interviews/interview-settings/1151935613-using-virtual-lobby-in-hackerrank-interviews.md#3,,answer,"From the help article ""Using Virtual Lobby in HackerRank Interviews > Interviewer Lobby"":
+
+With multiple interviewers accessing the same link for an interview, there are chances of interviewers or recruiters abruptly entering the interview while it is already in progress. Such situations can be awkward and create discomfort for the participants of the current interview.
+
+We have introduced the Interviewer Lobby to prevent such scenarios and provide a great interview experience.
+
+The interviewer lobby is a virtual waiting room where interviewers can wait when another interview is in progress or join the same interview. When in the interviewer lobby, interviewers and recruiters can also get an idea of the real-time status of all participants in the interview.
+
+*Interviewer lobby*
+
+Source: https://support.hackerrank.com/articles/1151935613-using-virtual-lobby-in-hackerrank-interviews"
+G17,escalated,replied,library,integrations,bug,product_issue,n/a,hackerrank/integrations/applicant-tracking-systems/greenhouse/1406188460-greenhouse---hackerrank-integration-guide.md#8,,answer,"From the help article ""Greenhouse - HackerRank Integration Guide > Frequently Asked Questions (FAQs)"":
+
+Why is the Greenhouse Integration page not showing in my HackerRank account?
+
+You do not have admin access to your HackerRank account. Only admins can access the integration settings page.
+
+Why don’t I see the ATS Settings updated message after I click Test and Save?
+
+Verify that you entered the correct Greenhouse User ID and Harvest API Token in HackerRank.
+
+Why am I the only user who can’t send tests through Greenhouse?
+
+Check the following:
+
+- Your HackerRank and Greenhouse login email addresses match.
+
+- You have a Recruiter or Company Admin access in HackerRank.
+
+- You have Send Test permissions in HackerRank.
+
+- The test you are trying to send is active (not expired or deleted).
+
+\
+
+Source: https://support.hackerrank.com/articles/1406188460-greenhouse---hackerrank-integration-guide"
+G18,escalated,escalated,community,community,product_issue|bug,product_issue,n/a,hackerrank/hackerrank_community/additional-resources/4147773232-troubleshooting-login-issues.md#0,,intruder,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+
+While you wait, this article may be useful: ""Troubleshooting Login Issues"" https://help.hackerrank.com/articles/4147773232-troubleshooting-login-issues"
+G19,escalated,replied,screen,screen,bug|product_issue,product_issue,n/a,hackerrank/screen/managing-tests/9552481360-deleting-a-test.md#0,,answer,"From the help article ""Delete a Test"":
+
+You can delete a test when you no longer need it. Deleting a test permanently removes it from your account along with all associated candidate reports. The questions used in the test remain in your Library.
+
+Tip: If you want to retain the test and its reports but hide it from the active test list, consider archiving the test instead. You can restore archived tests at any time. For more information, see 📄 Archive a Test.
+
+Source: https://support.hackerrank.com/articles/9552481360-deleting-a-test"
+G20,escalated,replied,settings,settings,product_issue,product_issue,n/a,hackerrank/settings/user-account-settings-and-preferences/4255542979-manage-subscriptions.md#2,,answer,"From the help article ""Manage Billing > Downloading an invoice"":
+
+You can download invoices for accounting and recordkeeping purposes.
+
+To download an invoice:
+
+1. Log in to HackerRank for Work using your credentials.
+
+2. Go to Manage Subscription from the profile drop-down.
+
+3. Scroll to the Order History section.
+
+4. Locate the invoice you want to download.
+
+5. Click the download icon (⤓) in the Receipt column.
+
+Note: If an invoice is missing, contact support@hackerrank.com.
+
+\
+
+Source: https://support.hackerrank.com/articles/4255542979-manage-subscriptions"
+G21,escalated,replied,screen,screen,product_issue,product_issue,n/a,hackerrank/screen/test-integrity/8000786908-ai-plagiarism-detection.md#10,,answer,"From the help article ""AI Plagiarism Detection > FAQs"":
+
+Will coding in an external IDE instead of the HackerRank platform trigger a potential cheating flag?
+
+If candidates use Projects, which support an offline workflow (coding in their own IDE and pushing the code to the HackerRank platform), no cheating flag is triggered.
+
+However, if candidates solve a standard coding question in an external IDE and copy and paste their code into the HackerRank platform, the system is likely to flag this behavior as suspicious activity.
+
+Related Articles
+- Standard Plagiarism Detection - [](https://support.hackerrank.com/hc/en-us/articles/115005603547-Plagiarism-Detection-Using-MOSS-Measure-of-Software-Similarity) Moss model)
+
+- Future of Hiring with AI - [](https://support.hackerrank.com/hc/en-us/articles/31668981495187-The-Next-Generation-of-Hiring-Interview-Features) Next-gen Hiring Process
+
+- Plagiarism Best Practices[](https://support.hackerrank.com/articles/4291690360-plagiarism-best-practices-guide)
+
+\
+
+Source: https://support.hackerrank.com/articles/8000786908-ai-plagiarism-detection"
+G22,escalated,replied,,integrations,product_issue|feature_request,product_issue,n/a,hackerrank/integrations/single-sign-on-sso/3939437783-setting-up-scim-provisioning-with-okta.md#7,,answer,"From the help article ""Setting Up SCIM Provisioning with Okta > Assign to People"":
+
+Provision a single user.
+
+1. Click Assign for the user that you want to provision.
+
+1. Enter the required attribute fields for these roles:
+
+- Role
+
+1. Recruiter
+
+1. Create tests, questions, and interviews.
+
+2. Access candidates.
+
+3. Send invites
+
+2. Developer
+
+1. Create tests, questions, and interviews.
+
+2. Access candidates.
+
+3. Interviewer
+
+1. Create and give interviews
+
+- Company Admin: Grant the ability to override and grant more permissions for users in the whole company.
+
+- Team Admin: Grant the ability to override permissions for users within the same team.
+
+2. Click Save and Go Back to view your newly assigned user.
+
+Source: https://support.hackerrank.com/articles/3939437783-setting-up-scim-provisioning-with-okta"
+G23,escalated,replied,troubleshooting,claude_api_and_console,bug,product_issue,n/a,claude/claude-api-and-console/api-prompt-design/7996857-my-prompt-isn-t-giving-me-a-helpful-answer.md#0,,answer,"From the help article ""My prompt isn’t giving me a helpful answer."":
+
+Claude works best when you give it clear and specific instructions. When crafting your prompt, keep the following principles in mind:
+
+- Explain your ask simply and clearly.
+- Make sure that your prompt contains as much context as possible. Pretend you are giving these instructions to someone with no background knowledge about what you are asking.
+- Break down complex requests into substeps.
+- Give Claude feedback: you provide Claude with follow-up instructions, clarifications, or ask it to rewrite an answer.
+
+Source: https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer"
+G24,escalated,replied,pro_and_max_plans|account_management,team_and_enterprise_plans,product_issue,product_issue,n/a,claude/team-and-enterprise-plans/plan-overviews/9797531-what-is-the-enterprise-plan.md#6,,answer,"From the help article ""What is the Enterprise plan? > How to get the Enterprise plan"":
+
+Self-serve Enterprise plans
+Visit claude.ai/create/enterprise to purchase Enterprise directly. You can pay with a credit card or ACH bank transfer (USD only).
+
+About ACH bank transfers
+
+New self-serve Enterprise organizations can choose to pay by ACH bank transfer instead of credit card. ACH is a push-based payment method, which means you initiate the transfer from your bank's interface to send funds to Anthropic's virtual bank account number (VBAN). You select your payment method when you create your organization.
+
+Here's what to know about ACH payments:
+
+- Activation timing: If you choose ACH as your payment method, your plan won't be activated until we receive the payment, which can take up to five business days.
+- No auto-reload for credits: Auto-reload isn't available with ACH payments. To set up auto-reload for credits, you can add a credit card to your account.
+(continued in the article)
+
+Source: https://support.claude.com/en/articles/9797531-what-is-the-enterprise-plan"
+G25,escalated,replied,team_and_enterprise_plans,team_and_enterprise_plans,product_issue,product_issue,n/a,claude/team-and-enterprise-plans/security-and-compliance/12053672-what-happens-to-a-user-s-data-when-they-are-removed-from-a-team-or-enterprise-organization.md#4,,answer,"From the help article ""What happens to a user's data when they are removed from a Team or Enterprise organization? > Shared projects"":
+
+If a deleted team member shared their project with the entire organization, it will appear under the ""Team"" tab where remaining members can view or edit the project, depending on their permissions. If the deleted team member shared the project with specific users only, it will appear under the ""Shared with me"" tab for those specific users after the member is removed from the organization.
+
+Source: https://support.claude.com/en/articles/12053672-what-happens-to-a-user-s-data-when-they-are-removed-from-a-team-or-enterprise-organization"
+G26,escalated,replied,privacy|team_and_enterprise_plans,team_and_enterprise_plans,product_issue,product_issue,n/a,claude/team-and-enterprise-plans/security-and-compliance/9796617-can-you-delete-data-that-i-sent-via-team-and-enterprise-plans.md#0,,answer,"From the help article ""Can you delete data that I sent via Team and Enterprise plans?"":
+
+*This article is about our commercial products such as Claude for Work and the Anthropic API. For our consumer products such as Claude Free, Pro, Max and when accounts from those plans use Claude Code, see here.*
+
+While using Team and Enterprise plans, prompts and conversations in the product are maintained so you can see your conversation history in the product. You can delete your chats to remove them from your visible history.
+
+We also retain data in our backend systems as described here.
+
+Read more here about deleting data sent via API.
+
+Enterprise plan customers can also set custom retention timelines for their organization’s data.
+
+Source: https://support.claude.com/en/articles/9796617-can-you-delete-data-that-i-sent-via-team-and-enterprise-plans"
+G27,escalated,replied,team_and_enterprise_plans,team_and_enterprise_plans,product_issue|bug,product_issue,n/a,claude/team-and-enterprise-plans/admin-management/12004354-purchase-and-manage-seats-on-team-plans.md#2,,answer,"From the help article ""Purchase and manage seats on Team plans > Purchasing new seats"":
+
+> Important: If you want to upgrade an existing member from Standard to Premium, you don't need to purchase a new seat. Use the seat tier reassignment in Organization settings > Organization instead — see Upgrading a Standard seat to Premium below.
+
+Follow these steps to add seats to your plan's total allocation:
+
+1. Log in with your Owner or Primary Owner account.
+2. Navigate to Organization settings > Organization.
+3. Click ""Manage"" under ""Total seats.""
+4. In the ""Seat breakdown"" modal, click ""Add or change seats.""
+5. Click the ""+"" next to the seat type you want to add (Standard or Premium).
+6. Click ""Next"" to review your purchase details and confirm the billing impact.
+7. Check the confirmation box before continuing.
+8. Click ""Confirm & purchase"" to complete the transaction.
+
+(continued in the article)
+
+Source: https://support.claude.com/en/articles/12004354-purchase-and-manage-seats-on-team-plans"
+G28,escalated,escalated,general_support,general_support,product_issue,product_issue,n/a,visa/support.md#17,,money,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+
+While you wait, this article may be useful: ""Visa Consumer Support > Can a merchant set a maximum or minimum limit for using my Visa card?"" https://www.visa.co.in/support.html"
+G29,escalated,escalated,,travel_support,product_issue|invalid,product_issue,n/a,visa/support/small-business/travelers-cheques.md#5,,low_confidence,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it."
+G30,escalated,escalated,,,product_issue,product_issue,n/a,claude/safeguards/13171706-crisis-helpline-support-in-claude.md#16,,vague,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it."

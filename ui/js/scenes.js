@@ -26,7 +26,7 @@ export const STAGES = [
     tech: "Augmented prompt and grounded generation" },
   { key: "policy", short: "Decide", title: "Reply, or hand it to a person",
     idle: "Apply the final rules and choose.",
-    why: "Some tickets should never be answered by a machine, such as fraud or account access. Fixed rules have the last word, whatever the draft says.",
+    why: "Some tickets should never be answered by a machine, such as fraud or account access. A table of rules has the last word, whatever the draft says. With an AI model connected, a small model first reads what kind of help the ticket needs.",
     tech: "Policy rules and escalation" },
 ];
 
@@ -173,7 +173,7 @@ const scenes = {
 export function renderScene(key, trace) {
   const s = stageOf(trace, key), meta = STAGES.find((x) => x.key === key);
   const kids = s.skipped && !(key === "generate" && s.data?.prompt)
-    ? [h("p", { class: "notice", cue: 1 }, ruledOut(s) ? "Nothing was written here, and no AI model was called. When a rule decides first, a draft would be wasted. The next step shows the rule." : `This step did not run. Reason: ${words(s.skipped)}.`)]
+    ? [h("p", { class: "notice", cue: 1 }, ruledOut(s) ? "Nothing was written here. When a rule decides first, a draft would be wasted. The next step shows the rule." : `This step did not run. Reason: ${words(s.skipped)}.`)]
     : scenes[key](s.data || {}, trace).filter(Boolean);
   return h("div", { class: `scene scene-${key}` },
     h("p", { class: "did" }, summary(key, trace)),

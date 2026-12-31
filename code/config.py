@@ -34,6 +34,7 @@ class Provider:
     base_url: str | None
     model: str  # writes the answer
     check_model: str  # checks it against the articles
+    sort_model: str  # decides first whether the ticket needs a person
     options: dict = field(hash=False)  # a dict can't be hashed, and _client() caches by provider
 
 
@@ -41,10 +42,13 @@ PROVIDERS = (
     Provider("Groq", "GROQ_API_KEY", "https://api.groq.com/openai/v1",
              os.environ.get("GROQ_CHAT_MODEL", "openai/gpt-oss-120b"),
              os.environ.get("GROQ_CHECK_MODEL", "openai/gpt-oss-20b"),
+             # Trained to apply a written policy, and has its own daily limit on the free plan.
+             os.environ.get("GROQ_SORT_MODEL", "openai/gpt-oss-safeguard-20b"),
              {"temperature": 0, "seed": 7, "reasoning_effort": "low"}),
     Provider("OpenAI", "OPENAI_API_KEY", None,
              os.environ.get("OPENAI_CHAT_MODEL", "gpt-6-luna"),
              os.environ.get("OPENAI_CHECK_MODEL", "gpt-6-luna"),
+             os.environ.get("OPENAI_SORT_MODEL", "gpt-6-luna"),
              {"reasoning_effort": "low"}),
 )
 

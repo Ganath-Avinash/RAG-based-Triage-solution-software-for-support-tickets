@@ -72,7 +72,11 @@ Set `GROQ_API_KEY` (or copy `.env.example` to `.env`) to turn on written answers
 ### 6. Policy (`policy.py`)
 - **What:** an ordered table of rules; the first that fires decides. Most look only at the ticket, and when one fires the model isn't called. The rest check the model's answer: it must cite a source, have support in the articles, fit the customer, and not contain a link or phone number that the articles don't have.
 - **Why:** rules can only make the outcome more careful. They can turn a reply into an escalation, never the reverse.
-- **Rejected:** letting the model decide about refunds or account access.
+- **Who sorts the ticket.** With a model connected, `llm.sort_ticket` reads the ticket first and names its situation (outage, break-in, wrong record, business, unclear, or a plain question) and who can take the next step. The table then sends everything that needs our staff to a person. It sees the titles of the articles found, not their text, because a related passage tempts a model to reply.
+- **Why not wording rules only:** they know only phrases someone thought of. They caught 7 of 9 on the tickets they were written for and 1 of 13 on new ones. They remain for offline mode and for when the sorting model fails.
+- **Why ask who acts:** a leaked key sounds like a break-in, but the customer can revoke it alone, and faster.
+- **What this gives up:** the wording rules could not be argued with, and a model can. The harm is limited: the worst case is a reply taken from the articles, because the agent can't act on an account.
+- **Rejected:** letting any model carry out a refund or restore access.
 
 ## What the BM25 tuning did, and didn't, improve
 
@@ -104,6 +108,6 @@ Hybrid wins on the 29 tickets, so `main.py` and the website use it when the embe
 
 ## Known limits
 - The written answers have no score. We read them and fixed what we found, which is not a measurement.
-- The rules were written after reading the 29 tickets, and new wording does much worse: on 30 new tickets they caught 1 of 13 that needed a person, and 6 of 13 with the model.
+- Without a model, the wording rules still miss most tickets that need a person: they caught 4 of 15 on the second set of new tickets.
 - Offline replies quote one passage. They can't combine articles or answer in another language.
 - Visa has only 14 short pages, so many Visa questions have no good article.

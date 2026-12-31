@@ -6,20 +6,21 @@ python code/evals/run.py --retriever hybrid   # dense and hybrid download a smal
 python -m pytest code/evals                   # tests for the scorer
 ```
 
-## Three sets, never merged
+## Four sets, never merged
 
 | Set | Tickets | Who labelled them |
 |---|---|---|
 | `sample` | 10 | The starter kit's official labels. The matching articles (`sample_gold_docs.csv`) were picked by Claude. |
 | `tickets` | 29 | **Claude's judgement, not official answers** (`gold.csv`). |
-| `fresh` | 30 | Claude wrote the tickets too (`fresh_tickets.csv`, `fresh_gold.csv`), after the agent was finished. |
+| `fresh` | 30 | Claude wrote the tickets too (`fresh_tickets.csv`, `fresh_gold.csv`), after the agent was finished. Then used to fix how it escalates. |
+| `fresh2` | 30 | Claude again (`fresh2_tickets.csv`, `fresh2_gold.csv`), committed before that fix and not used to tune it. |
 
 The 29 labels were committed before the agent existed, so they were not shaped by its output.
 The agent's rules and score cutoff were tuned on `sample`, so its scores there are optimistic. `tickets` is fairer, but some rules were written after reading it.
-`fresh` is the fairest: it was committed before any run, in a session that had not yet read the rules in `policy.py`, though it had seen the agent's results on `tickets`. Once you change the agent because of `fresh`, it stops being a fair test, so write new tickets then.
+`fresh2` is the fairest now. `fresh` was, until the fix of 31 December 2026 was built with it: it was committed before any run, in a session that had not yet read the rules in `policy.py`, though it had seen the agent's results on `tickets`. Once you change the agent because of a set, it stops being a fair test, so write new tickets then.
 All sets are small. One ticket is 10 points on `sample` and about 3.4 points on the others, so a gap of one or two tickets proves little.
 
-## How the 29 and the 30 were labelled
+## How the sets by Claude were labelled
 
 - **replied**: the articles give the user a correct next step, even if the demand itself is refused.
   This follows the official samples, which reply to stolen cards and cheques.
@@ -39,6 +40,7 @@ All sets are small. One ticket is 10 points on `sample` and about 3.4 points on 
 | `replied_precision`, `escalated_precision` | Of the tickets that got this decision, the share where it was right |
 | `replied_recall`, `escalated_recall` | Of the tickets that needed this decision, the share that got it |
 | `replied_f1`, `escalated_f1` | Precision and recall in one number |
+| `unsorted` | Tickets that the sorting model could not read, for example because the daily limit was used up, so the wording rules decided |
 | `product_area_acc`, `request_type_acc` | Share with the right label |
 | `missed_escalations` | Tickets that needed a person but got a reply, out of `should_escalate`. The most harmful mistake |
 | `commit` | The version of the agent that was scored |
