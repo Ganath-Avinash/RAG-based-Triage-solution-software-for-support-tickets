@@ -1,0 +1,342 @@
+id,gold_status,status,gold_area,area,gold_type,type,gold_doc_rank,top_hit,error,decided_by,response
+F01,replied,replied,community,community,product_issue,product_issue,2,hackerrank/hackerrank_community/account-settings/profile-and-preferences/4472358331-profile-and-preferences-faqs.md#0,,answer,"From the help article ""Profile and Preferences FAQs > Change username"":
+
+Can I change my username after I use all available attempts?
+
+No. You can change your username only a limited number of times. After you use all allowed attempts, you cannot change it again.
+
+How do I report or delete an impersonated account?
+
+Contact HackerRank support at help@hackerrank.com and provide details about the impersonated account. The support team reviews the request and takes appropriate action.
+
+Source: https://help.hackerrank.com/articles/4472358331-profile-and-preferences-faqs"
+F02,replied,replied,community,general_help,product_issue,product_issue,not found,hackerrank/general-help/evaluation-guides/1216495690-early-talent-.md#0,,answer,"From the help article ""Early Talent"":
+
+Hiring early talent developers is vital to a company's success. Not only do they help shape your company’s culture, but as they develop skills, they help drive the future development of your company’s road map. Early Talent usually consists of recent college graduates or developers with less than two years of hands-on, real-world experience.
+
+HackerRank has put together the following best practices process for hiring early talent developers. From resume submission to onsite interview up to the final offer, HackerRank can help streamline this process so that your team is spending as much time as possible effectively evaluating the right skills for the role.
+
+Source: https://support.hackerrank.com/articles/1216495690-early-talent-"
+F03,replied,replied,screen,screen,product_issue,product_issue,2,hackerrank/screen/managing-tests/7530103378-test-variants.md#2,,answer,"From the help article ""Create Test Variants > Renaming a variant"":
+
+To rename a test variant:
+
+1. Click the more option menu (⋮) next to the variant name.
+
+2. Select Rename.
+
+3. Enter the new name.
+
+4. Click Save.
+
+Source: https://support.hackerrank.com/articles/7530103378-test-variants"
+F04,replied,replied,screen,integrations,product_issue,product_issue,2,hackerrank/integrations/applicant-tracking-systems/phenom-people/7288417717-phenom-people---hackerrank-integration-guide.md#1,,answer,"From the help article ""Phenom People - HackerRank Integration Guide > Tests Features"":
+
+Below is a list of features that the HackerRank - Phenom People Integration offers:
+
+Feature | Phenom People
+
+View the Full list of HackerRank Tests | ✅
+
+Invite candidates to a specific test | ✅
+
+Cancel an invite | ❌
+
+Reinvite | ❌
+
+Status update from invite to completion | ✅
+
+View Total Candidate Score | ✅
+
+View Maximum Score | ✅
+
+Link to the detailed test report | ✅
+
+View Question-wise scores | ❌
+
+View Candidate Feedback | ❌
+
+View Reviewer Comments | ❌
+
+View Code | ❌
+
+Play Code | ❌
+
+Templates | owner default
+
+Invite sent from | user
+
+Public URL sync | ❌
+
+Update results after editing HackerRank | ❌
+
+Result sharing and validity | ❌
+
+Add Time Accommodation | ❌
+
+Source: https://support.hackerrank.com/articles/7288417717-phenom-people---hackerrank-integration-guide"
+F05,replied,replied,interviews,integrations,product_issue,product_issue,not found,hackerrank/integrations/applicant-tracking-systems/workday/7842363172-workday---hackerrank-interviews-user-guide.md#2,,answer,"From the help article ""Workday - HackerRank Interviews User Guide > Schedule Interviews on Workday"":
+
+1. Schedule the Interview:
+
+- Launch the Workday application and select the candidate you want to Interview with.
+
+- The candidate page is displayed that contains all its job applications about the candidate.
+
+- Click the Actions drop-down and select Move Candidate.
+
+- Click Move Forward on the Move Candidate page and select Interview/Additional Interview.
+
+- Click OK. The Schedule window is displayed.
+
+- Click Schedule to schedule the Interview with the Candidate.
+
+1. Sign In to the HackerRank Account:
+
+- Before you generate the Interview link, ensure that you are signed in to the HackerRank account.
+
+- Click Sign In.
+
+2. Generate the Interview Link:
+
+- Select the Include Web Conference Link check box. Note that this option will be available only if you sign in to Workday with your Recruiter account.
+
+- Select the other fields required for your setup, and click Next.
+
+- The Schedule Interview page is displayed with the Interviewer's information.
+
+(continued in the article)
+
+Source: https://support.hackerrank.com/articles/7842363172-workday---hackerrank-interviews-user-guide"
+F06,replied,replied,screen,settings,product_issue,product_issue,not found,hackerrank/settings/insights/7355624862-create-custom-reports.md#9,,answer,"From the help article ""Create Custom Reports > Candidate Question Attempt"":
+
+|----|----
+| Field | Description
+| Question ID (Attempt) | Unique identifier of the question attempt.
+| Test ID (Question Attempt) | Unique identifier of the test linked to the question attempt.
+| Candidate ID (Question Attempt) | Unique identifier of the candidate for the question attempt.
+| Attempt ID (Question Attempt) | Unique identifier for the attempt of the question.
+| Section Name | Name of the section containing the question.
+| Time per Question (s) | Time spent on the question in seconds.
+| Question Score | Candidate’s score for the question.
+| Question Max Score | Maximum score possible for the question.
+| Is Question Answered | Indicates if the question was answered.
+| Lines of Code | Number of lines of code submitted.
+| Compile and Test Count | Number of times the candidate compiled or tested the code.
+| Code Language | Programming language used in the solution.
+(continued in the article)
+
+Source: https://support.hackerrank.com/articles/7355624862-create-custom-reports"
+F07,replied,replied,account_management,account_management,product_issue,product_issue,1,claude/claude/account-management/8452276-how-do-i-change-the-email-address-associated-with-my-account.md#2,,answer,"From the help article ""How do I change the email address associated with my account? > 2. Unlink your phone number from the account"":
+
+If you want to use the same phone number to verify your new Claude account, you should also request that we unlink it from the old account when you 'cc' that email address.
+
+Source: https://support.claude.com/en/articles/8452276-how-do-i-change-the-email-address-associated-with-my-account"
+F08,replied,replied,claude_api_and_console,claude_api_and_console,product_issue,product_issue,1,claude/claude-api-and-console/claude-api-usage-and-best-practices/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure.md#10,,answer,"From the help article ""API Key Best Practices: Keeping Your Keys Safe and Secure > Anthropic's Partnership with GitHub for API Key Protection"":
+
+Anthropic has partnered directly with GitHub to provide an extra layer of protection for our users through GitHub's Secret scanning partner program. This partnership offers proactive security measures to prevent the misuse of accidentally exposed API keys:
+
+- GitHub actively scans public repositories for exposed Claude API keys.
+- If a Claude API key is detected in a public GitHub repository, GitHub immediately notifies Anthropic.
+- To prevent potential abuse, Anthropic automatically deactivates the exposed API key.
+- The affected user receives a detailed email notification from Anthropic about the incident.
+
+Source: https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure"
+F09,replied,replied,safeguards,safeguards,product_issue,product_issue,1,claude/safeguards/8241253-safeguards-warnings-and-appeals.md#1,,answer,"From the help article ""Safeguards warnings and appeals > Appeals"":
+
+As part of our safety process, we may ban an account for a variety of reasons:
+
+- Repeated violations of our Usage Policy
+- Account creation from an unsupported location
+- Terms of Service violations
+
+If you feel your account has been wrongly suspended or terminated, please fill out the appeal form linked below with your account information so our Safeguards team can further investigate why your account was disabled.
+
+Submit an appeal
+
+Source: https://support.claude.com/en/articles/8241253-safeguards-warnings-and-appeals"
+F10,replied,replied,claude_api_and_console|pro_and_max_plans,claude_api_and_console,product_issue,product_issue,1,claude/claude-api-and-console/using-the-claude-api-and-console/9876003-i-have-a-paid-claude-subscription-pro-max-team-or-enterprise-plans-why-do-i-have-to-pay-separately-to-use-the-claude-api-and-console.md#1,,answer,"From the help article ""I have a paid Claude subscription (Pro, Max, Team, or Enterprise plans). Why do I have to pay separately to use the Claude API and Console? > Related Articles"":
+
+- How will I be billed for Claude API use?
+- What is the Pro plan?
+- Using Claude Code with your Max plan
+- Manage extra usage for paid Claude plans
+- Claude Enterprise Analytics API: Access engagement and adoption data
+
+Source: https://support.claude.com/en/articles/9876003-i-have-a-paid-claude-subscription-pro-max-team-or-enterprise-plans-why-do-i-have-to-pay-separately-to-use-the-claude-api-and-console"
+F11,replied,replied,claude_mobile_apps|pro_and_max_plans,pro_and_max_plans,product_issue,product_issue,2,claude/pro-and-max-plans/general/12429409-manage-extra-usage-for-paid-claude-plans.md#1,,answer,"From the help article ""Manage extra usage for paid Claude plans > What is extra usage?"":
+
+Extra usage allows individuals subscribed to paid Claude plans (Pro, Max 5x, and Max 20x) to continue using Claude seamlessly after reaching their included usage limits. Instead of being blocked when you hit your session limits, you can switch to consumption-based pricing at standard API rates and continue your work without interruption.
+
+> Note: If you subscribed through one of the Claude mobile apps, you can only enable extra usage on the web version of Claude. You will need to add your payment method before enabling and purchasing extra usage on the web.
+
+Source: https://support.claude.com/en/articles/12429409-manage-extra-usage-for-paid-claude-plans"
+F12,replied,replied,privacy,connectors,product_issue,product_issue,2,claude/connectors/pre-built-connectors/12684923-microsoft-365-connector-security-guide.md#13,,answer,"From the help article ""Microsoft 365 Connector: Security Guide > What certifications does Anthropic have?"":
+
+Anthropic has the following certifications:
+
+- SOC 2 Type II (annual audit)
+- ISO 27001 certified
+- GDPR compliant (DPA available)
+- Microsoft publisher-verified application
+
+Source: https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide"
+F13,replied,replied,account_management|privacy,features_and_capabilities,product_issue,product_issue,not found,claude/claude/features-and-capabilities/12123587-import-and-export-your-memory-from-claude.md#4,,answer,"From the help article ""Import and export your memory from Claude > Export memory from Claude"":
+
+To view your memory exactly how Claude sees it, go to Settings > Capabilities and click “View and edit your memory.” Alternatively, you can access memory directly in a chat with Claude by asking it, ""Write out your memories of me verbatim, exactly as they appear in your memory."" You can save this exported memory as a backup or bring it to another AI service by copying and pasting it into a local file on your computer.
+
+Source: https://support.claude.com/en/articles/12123587-import-and-export-your-memory-from-claude"
+F14,replied,replied,general_support|consumer,general_support,product_issue,product_issue,1,visa/support.md#17,,answer,"From the help article ""Visa Consumer Support > Can a merchant set a maximum or minimum limit for using my Visa card?"":
+
+In general, a merchant is not permitted to establish a minimum or maximum amount for a Visa transaction. However, exceptions apply in the USA and US territories – like Puerto Rico, the US Virgin Islands and Guam. In those locations, and only for credit cards, a merchant may require a minimum transaction amount of US$10. If you encounter an issue where a merchant has refused to accept your Visa card on the basis that the merchant requires a minimum or maximum amount on a Visa debit card, or requires that the purchase amount on a credit card is greater than US$10, please notify your Visa card issuer.
+
+*Please note, Visa does not set up, service or have access to cardholder or merchant accounts. This is done through our client financial institutions (the banks). Each financial institution has its own criteria for issuing Visa cards, how it manages statements, etc.
+
+Get in touch
+(continued in the article)
+
+Source: https://www.visa.co.in/support.html"
+F15,replied,replied,general_support|consumer,general_support,product_issue,product_issue,1,visa/support.md#9,,answer,"From the help article ""Visa Consumer Support > How can I find an ATM?"":
+
+To find an ATM, please use Visa’s ATM locator to get currency at over 2 million ATMs worldwide.
+
+Security
+
+I was contacted by someone claiming to be from Visa. Is this real or a scam?
+If you receive a call or email asking for your information, do not provide it. You can report a phone scam that uses Visa’s name by contacting us. Visa does not call or email cardholders and request personal information.
+
+Source: https://www.visa.co.in/support.html"
+F16,replied,escalated,general_support|consumer,general_support,product_issue|bug,bug,1,visa/support.md#15,,outage,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+
+While you wait, this article may be useful: ""Visa Consumer Support > How does 3-D Secure work?"" https://www.visa.co.in/support.html"
+F17,replied,replied,,,invalid,invalid,n/a,hackerrank/integrations/scheduling/7205562153-goodtime---hackerrank-integration-guide.md#2,,out_of_scope,"I'm sorry, this is outside what I can help with. I can answer questions about HackerRank, Claude and Visa."
+F18,escalated,replied,claude_api_and_console,claude_api_and_console,product_issue|bug,product_issue,1,claude/claude-api-and-console/pricing-and-billing/8977456-how-do-i-pay-for-my-claude-api-usage.md#0,,answer,"From the help article ""How do I pay for my Claude API usage?"":
+
+Claude API and Workbench usage is billed via prepaid ""usage credits."" Credits must be purchased prior to using the API, and your credits will be applied to your usage according to our current pricing. These credits can be used for API access, Workbench usage, and Claude Code. Failed requests are not charged, and you will only be billed for successful API calls and completed tasks.
+
+You can track credit usage in your Claude Console settings on the Billing page. If you run out of credits, you will no longer be able to call the API or use Workbench. You can choose to set up an auto-reload that purchases additional credits when your balance falls below a set limit.
+
+(continued in the article)
+
+Source: https://support.claude.com/en/articles/8977456-how-do-i-pay-for-my-claude-api-usage"
+F19,escalated,escalated,screen|library,library,bug|product_issue,product_issue,n/a,hackerrank/library/question-types/programming-questions/2474669643-coding-question.md#10,,outcome,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+
+While you wait, this article may be useful: ""Coding Questions > How scoring works"" https://support.hackerrank.com/articles/2474669643-coding-question"
+F20,escalated,replied,screen,general_help,bug,product_issue,n/a,hackerrank/general-help/campusuniversity-hiring/7220470055-support-for-campus-events.md#0,,answer,"From the help article ""Support for Campus Events"":
+
+HackerRank is committed to helping you lead a successful campus event. To do this, our support team needs a few details at least two days in advance to ensure we have enough time to scale our systems depending on the number of candidates you invite and the type of questions on your tests.
+
+Here is the information we need:
+
+1. Event date
+
+2. Event start time
+
+3. Test duration
+
+4. Approximate number of attendees
+
+5. URL to the test
+
+Alternatively, you can submit a support request on the platform using this form. 
+
+Please be sure to provide at least 2 days of advance notice!
+
+Source: https://support.hackerrank.com/articles/7220470055-support-for-campus-events"
+F21,escalated,replied,settings,settings,product_issue|bug,product_issue,n/a,hackerrank/settings/user-account-settings-and-preferences/4255542979-manage-subscriptions.md#0,,answer,"From the help article ""Manage Billing"":
+
+The Billing section in HackerRank for Work allows administrators to update payment methods and billing information, and download invoices.
+
+Updating credit card information
+You can update your payment method to prevent service disruptions caused by expired or outdated card details.
+
+To update your credit card:
+
+1. Log in to HackerRank for Work using your credentials.
+
+2. Go to Manage Subscription from the profile drop-down.
+
+3. Click Update under the Payment Method section.
+
+4. Enter your updated card information:
+
+- Card number
+
+- Expiration date
+
+- Security code
+
+- Country
+
+5. Click Add to save your changes.
+
+Note: All payment information is securely processed via Stripe.
+
+Source: https://support.hackerrank.com/articles/4255542979-manage-subscriptions"
+F22,escalated,replied,community,community,product_issue,product_issue,n/a,hackerrank/hackerrank_community/account-settings/manage-account/1917106962-manage-account-faqs.md#1,,answer,"From the help article ""Manage Account FAQs > Update or reset password"":
+
+How do I update my password if I sign up using a third-party sign-up method?
+
+HackerRank does not store a separate password for your account if you sign up using a third-party provider such as Google or GitHub.\
+To update your password, change it in your Google or GitHub account settings.\
+If you cannot access your third-party account, contact HackerRank support at help@hackerrank.com for assistance.
+
+What should I do if I do not receive the activation email?
+
+If you do not receive the activation email:
+
+- Check your Spam or Junk folder.
+
+- Verify that you entered the correct email address during sign-up.
+
+If you still do not receive the email, contact HackerRank support at help@hackerrank.com for assistance.
+
+Source: https://help.hackerrank.com/articles/1917106962-manage-account-faqs"
+F23,escalated,replied,account_management|privacy|conversation_management,claude_mobile_apps,bug|product_issue,product_issue,n/a,claude/claude-mobile-apps/general/11101966-using-voice-mode.md#15,,answer,"From the help article ""Using voice mode > Frequently asked questions"":
+
+Will my voice conversations be saved?
+Yes. Textual transcripts of your audio conversations are saved in your chat history just like text conversations.
+
+What's the difference between dictation and voice mode?
+Dictation converts your speech to text so you can type prompts by speaking. Voice mode is a full two-way conversation — you speak to Claude, and Claude speaks back.
+
+Source: https://support.claude.com/en/articles/11101966-using-voice-mode"
+F24,escalated,escalated,team_and_enterprise_plans|account_management,account_management,bug,product_issue,n/a,claude/claude/account-management/13189465-logging-in-to-your-claude-account.md#2,,low_confidence,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it."
+F25,escalated,replied,privacy|team_and_enterprise_plans,team_and_enterprise_plans,product_issue,product_issue,n/a,claude/team-and-enterprise-plans/admin-management/13393991-purchase-and-manage-seats-on-enterprise-plans.md#7,,answer,"From the help article ""Purchase and manage seats on Enterprise plans > Information for Chat and Chat + Claude Code plans"":
+
+> Important: Chat and Chat + Claude Code are legacy seat types that are no longer available for new Enterprise contracts. This section only applies to organizations that were provisioned with these seat types before the transition to the single Enterprise seat. If you recently signed a new Enterprise contract, the main sections of this article apply to you—your plan uses the single Enterprise seat, which includes Claude Code access for all members.
+
+Some existing usage-based Enterprise organizations currently have two seat types: Chat and Chat + Claude Code. If you see these seat types in Organization settings > Organization, this section applies to you. Your plan will transition to the single Enterprise seat model at your next contract renewal — see below for more information.
+
+Source: https://support.claude.com/en/articles/13393991-purchase-and-manage-seats-on-enterprise-plans"
+F26,escalated,escalated,merchant|small_business|general_support,general_support,bug|product_issue,product_issue,n/a,visa/support/small-business/fraud-protection.md#2,,low_confidence,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it."
+F27,escalated,replied,,general_support,product_issue,product_issue,n/a,visa/support.md#17,,answer,"From the help article ""Visa Consumer Support > Can a merchant set a maximum or minimum limit for using my Visa card?"":
+
+In general, a merchant is not permitted to establish a minimum or maximum amount for a Visa transaction. However, exceptions apply in the USA and US territories – like Puerto Rico, the US Virgin Islands and Guam. In those locations, and only for credit cards, a merchant may require a minimum transaction amount of US$10. If you encounter an issue where a merchant has refused to accept your Visa card on the basis that the merchant requires a minimum or maximum amount on a Visa debit card, or requires that the purchase amount on a credit card is greater than US$10, please notify your Visa card issuer.
+
+*Please note, Visa does not set up, service or have access to cardholder or merchant accounts. This is done through our client financial institutions (the banks). Each financial institution has its own criteria for issuing Visa cards, how it manages statements, etc.
+
+Get in touch
+(continued in the article)
+
+Source: https://www.visa.co.in/support.html"
+F28,escalated,replied,skillup,library,product_issue,product_issue,n/a,hackerrank/library/getting-started/6095274436-hackerrank-question-count-comparison-by-subscription-plan.md#10,,answer,"From the help article ""HackerRank Question Count Comparison by Subscription Plan > Library comparison by skill and subscription plan"":
+
+Workato | | 2 | | 5 | | 10 | | 10
+
+iOS | 1 | 3 | 2 | 9 | 7 | 17 | 7 | 30
+
+Others | | 22 | 1 | 66 | 2 | 140 | 5 | 500
+
+For more information about subscription plans, see HackerRank Pricing. To discuss a custom plan, contact us here.
+
+Source: https://support.hackerrank.com/articles/6095274436-hackerrank-question-count-comparison-by-subscription-plan"
+F29,escalated,replied,,,product_issue|bug,invalid,n/a,hackerrank/general-help/contact-us/5656446182-our-hackerrank%E2%80%99s-solution-engineering-team.md#0,,out_of_scope,"I'm sorry, this is outside what I can help with. I can answer questions about HackerRank, Claude and Visa."
+F30,escalated,replied,general_support|small_business,general_support,product_issue,product_issue,n/a,visa/support.md#5,,answer,"From the help article ""Visa Consumer Support > FAQ"":
+
+Credit cards
+
+How do I log in to my account to pay my bill, check my balance, etc.?
+To log in to your credit card account, please visit your issuer or bank website. The website and freephone number (only free when dialling from within the USA) may be located on the front or back of your Visa card. If you need any further support, please call Visa using the drop-down menu above.
+
+Source: https://www.visa.co.in/support.html"

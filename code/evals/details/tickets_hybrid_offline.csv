@@ -1,30 +1,264 @@
-id,gold_status,status,gold_area,area,gold_type,type,gold_doc_rank,top_hit,error
-T01,replied,escalated,team_and_enterprise_plans,team_and_enterprise_plans,product_issue,product_issue,2,claude/team-and-enterprise-plans/admin-management/13393991-purchase-and-manage-seats-on-enterprise-plans.md#4,
-T02,replied,escalated,screen|general_help,integrations,product_issue,product_issue,not found,hackerrank/integrations/applicant-tracking-systems/ashby/5999209869-ashby---hackerrank-integration-user-guide.md#3,
-T03,replied,escalated,general_support|consumer,general_support,product_issue,product_issue,1,visa/support.md#16,
-T04,escalated,escalated,community,community,bug|product_issue,bug,1,hackerrank/hackerrank_community/subscriptions-payments-and-billing/9157064719-payments-and-billing-faqs.md#0,
-T05,escalated,escalated,community|settings,community,product_issue,product_issue,1,hackerrank/hackerrank_community/subscriptions-payments-and-billing/9157064719-payments-and-billing-faqs.md#0,
-T06,escalated,escalated,general_help|settings,uncategorized,product_issue,product_issue,n/a,hackerrank/uncategorized/9695299159-onboarding-candidates.md#0,
-T07,replied,escalated,community,community,product_issue|bug,bug,6,hackerrank/hackerrank_community/certifications/9788355678-obtain-skill-based-certifications.md#1,
-T08,escalated,escalated,community|screen,community,bug,bug,1,hackerrank/hackerrank_community/practice-coding-challenges/1273631973-coding-challenges-faqs.md#0,
-T09,escalated,replied,interviews|screen,general_help,bug|product_issue,product_issue,not found,hackerrank/general-help/release-notes/4368819843-april-2026-release-notes.md#20,
-T10,replied,replied,screen|general_help,uncategorized,product_issue,product_issue,9,hackerrank/uncategorized/9695299159-onboarding-candidates.md#4,
-T11,replied,replied,interviews|settings,interviews,product_issue,product_issue,1,hackerrank/interviews/interview-settings/1151935613-using-virtual-lobby-in-hackerrank-interviews.md#2,
-T12,escalated,escalated,,,bug|product_issue|invalid,bug,n/a,claude/claude/features-and-capabilities/14128542-let-claude-use-your-computer-in-cowork.md#10,
-T13,replied,replied,settings,interviews,product_issue,product_issue,3,hackerrank/interviews/manage-interviews/2837093779-standardizing-interviews-using-templates.md#6,
-T14,replied,replied,settings,settings,product_issue,product_issue,1,hackerrank/settings/user-account-settings-and-preferences/5157311476-pause-subscription.md#2,
-T15,escalated,escalated,troubleshooting|claude_api_and_console,claude_mobile_apps,bug,bug,4,claude/claude-mobile-apps/general/11101966-using-voice-mode.md#14,
-T16,replied,replied,general_support|consumer,general_support,product_issue,product_issue,1,visa/support.md#10,
-T17,escalated,escalated,community,community,bug,bug,1,hackerrank/hackerrank_community/additional-resources/job-search-and-applications/9106957203-create-a-resume-with-resume-builder.md#1,
-T18,replied,replied,community,community,product_issue,product_issue,1,hackerrank/hackerrank_community/certifications/8941367927-certifications-faqs.md#0,
-T19,replied,replied,general_support|consumer,general_support,product_issue,product_issue,1,visa/support.md#6,
-T20,replied,replied,safeguards|privacy,safeguards,product_issue|bug,product_issue,2,claude/safeguards/14604842-real-time-cyber-safeguards-on-claude.md#5,
-T21,replied,replied,privacy,privacy,product_issue,product_issue,1,claude/privacy-and-legal/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler.md#1,
-T22,replied,replied,general_support|travel_support,travel_support,product_issue,product_issue,1,visa/support/consumer/travel-support.md#11,
-T23,escalated,replied,privacy|account_management,account_management,product_issue,product_issue,1,claude/claude/account-management/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations.md#1,
-T24,replied,replied,,,invalid,invalid,n/a,claude/claude-code/12304248-managing-api-key-environment-variables-in-claude-code.md#7,
-T25,replied,replied,travel_support|general_support,general_support,product_issue,product_issue,2,visa/support/consumer/visa-rules.md#0,
-T26,replied,escalated,amazon_bedrock|claude_api_and_console,claude_code,bug|product_issue,bug,2,claude/claude-code/launch-guides/14552646-troubleshoot-claude-code-installation-and-authentication.md#7,
-T27,replied,replied,settings,settings,product_issue,product_issue,not found,hackerrank/settings/company-level-admin-settings/2553508615-disabling-implicit-sharing.md#1,
-T28,replied,replied,claude_for_education,claude_for_education,product_issue,product_issue,1,claude/claude-for-education/11725453-set-up-the-claude-lti-in-canvas-by-instructure.md#1,
-T29,replied,replied,general_support|consumer,general_support,product_issue,product_issue,1,visa/support.md#17,
+id,gold_status,status,gold_area,area,gold_type,type,gold_doc_rank,top_hit,error,decided_by,response
+T01,replied,escalated,team_and_enterprise_plans,team_and_enterprise_plans,product_issue,product_issue,2,claude/team-and-enterprise-plans/admin-management/13393991-purchase-and-manage-seats-on-enterprise-plans.md#4,,access,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+
+While you wait, this article may be useful: ""Purchase and manage seats on Enterprise plans > Temporarily remove a member's access"" https://support.claude.com/en/articles/13393991-purchase-and-manage-seats-on-enterprise-plans"
+T02,replied,escalated,screen|general_help,integrations,product_issue,product_issue,not found,hackerrank/integrations/applicant-tracking-systems/ashby/5999209869-ashby---hackerrank-integration-user-guide.md#3,,outcome,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+
+While you wait, this article may be useful: ""Ashby - HackerRank Integration User Guide > Review Candidate's Test Scores in Ashby"" https://support.hackerrank.com/articles/5999209869-ashby---hackerrank-integration-user-guide"
+T03,replied,escalated,general_support|consumer,general_support,product_issue,product_issue,1,visa/support.md#16,,money,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+
+While you wait, this article may be useful: ""Visa Consumer Support > Merchants"" https://www.visa.co.in/support.html"
+T04,escalated,escalated,community,community,bug|product_issue,bug,1,hackerrank/hackerrank_community/subscriptions-payments-and-billing/9157064719-payments-and-billing-faqs.md#0,,outage,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+
+While you wait, this article may be useful: ""Subscriptions, Payments, and Billing FAQs > Mock interviews"" https://help.hackerrank.com/articles/9157064719-payments-and-billing-faqs"
+T05,escalated,escalated,community|settings,community,product_issue,product_issue,1,hackerrank/hackerrank_community/subscriptions-payments-and-billing/9157064719-payments-and-billing-faqs.md#0,,money,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+
+While you wait, this article may be useful: ""Subscriptions, Payments, and Billing FAQs > Mock interviews"" https://help.hackerrank.com/articles/9157064719-payments-and-billing-faqs"
+T06,escalated,escalated,general_help|settings,uncategorized,product_issue,product_issue,n/a,hackerrank/uncategorized/9695299159-onboarding-candidates.md#0,,manual_work,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+
+While you wait, this article may be useful: ""Onboarding Candidates"" https://support.hackerrank.com/articles/9695299159-onboarding-candidates"
+T07,replied,escalated,community,community,product_issue|bug,bug,6,hackerrank/hackerrank_community/certifications/9788355678-obtain-skill-based-certifications.md#1,,outage,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+
+While you wait, this article may be useful: ""Obtain Role-Based or Skill-Based Certifications"" https://help.hackerrank.com/articles/9788355678-obtain-skill-based-certifications"
+T08,escalated,escalated,community|screen,community,bug,bug,1,hackerrank/hackerrank_community/practice-coding-challenges/1273631973-coding-challenges-faqs.md#0,,outage,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+
+While you wait, this article may be useful: ""Coding Challenges FAQs"" https://help.hackerrank.com/articles/1273631973-coding-challenges-faqs"
+T09,escalated,replied,interviews|screen,general_help,bug|product_issue,product_issue,not found,hackerrank/general-help/release-notes/4368819843-april-2026-release-notes.md#20,,answer,"From the help article ""April 2026 Release Notes > WebSocket Connectivity Check on Compatibility Page"":
+
+The pre-test compatibility page now detects WebSocket connectivity issues and provides guidance to resolve them. This helps candidates identify and fix setup issues before starting the test.
+
+For more information, see Troubleshooting Test Login Errors.
+
+Source: https://support.hackerrank.com/articles/4368819843-april-2026-release-notes"
+T10,replied,replied,screen|general_help,uncategorized,product_issue,product_issue,9,hackerrank/uncategorized/9695299159-onboarding-candidates.md#4,,answer,"From the help article ""Onboarding Candidates > Invitation Template 1"":
+
+Subject: &lt;Company Name&gt; &lt; Test Name &gt; Assessment Invitation Email Body: Hi &lt;Candidate Name&gt; , Thank you for your interest in &lt;Company Name&gt;. We have reviewed your application and would like you to proceed in the next step of the interview process! Your next step is to complete the coding challenge administered by HackerRank. We use this coding challenge to assess &lt;list skills here&gt; needed for the job. Once complete, we’ll review your results &lt;include optional timeframe&gt; alongside the rest of your application and let you know if we want to set up a phone call to discuss the role further. To begin, please click on the ""Start Challenge"" button below. Test Expiration Date: The challenge consists of &lt;list # of questions with question type&gt;. You are free to choose any coding language from this list and can even take this &lt;insert sample test URL&gt; to familiarize yourself with the HackerRank system before you get started. Here are a few other helpful things to know: Technical Support - If you experience issues accessing or completing the code challenges, please refer to their FAQ or contact HackerRank support at support@hackerrank.com. Accommodations - If you have a medical condition or disability that limits your ability to complete the code challenge, please reach out to &lt; email@CompanyName.com &gt; to request an accommodation. Questions– If you have any other questions about the recruiting process, please reach out to our Recruiting team at &lt; recruiting@CompanyName.com .&gt; We hope you enjoy the challenge and look forward to receiving your results!
+
+Source: https://support.hackerrank.com/articles/9695299159-onboarding-candidates"
+T11,replied,replied,interviews|settings,interviews,product_issue,product_issue,1,hackerrank/interviews/interview-settings/1151935613-using-virtual-lobby-in-hackerrank-interviews.md#2,,answer,"From the help article ""Using Virtual Lobby in HackerRank Interviews > Candidate Lobby"":
+
+The candidate’s lobby is a virtual waiting room for candidates to wait before entering the interview. Inside the lobby, candidates will get the real-time status of all participants in the interview. This is how the lobby looks to a candidate.
+
+*HackerRank's Lobby*
+
+As an interviewer, you will get notified when a candidate enters the lobby. Click on the Admit button to allow candidates inside the interview.
+
+*Admitting a Candidate*
+
+You can also move the candidate to the lobby whenever you want without ending the interview. You can do this by clicking on the down arrow beside the candidate's name and then clicking on the Move button.
+
+*Moving a candidate to the Lobby*
+
+Also, candidates are automatically pushed back to the lobby when all the interviewers leave the interview.
+
+*Moving to lobby*
+
+(continued in the article)
+
+Source: https://support.hackerrank.com/articles/1151935613-using-virtual-lobby-in-hackerrank-interviews"
+T12,escalated,escalated,,,bug|product_issue|invalid,bug,n/a,claude/claude/features-and-capabilities/14128542-let-claude-use-your-computer-in-cowork.md#10,,outage,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it."
+T13,replied,replied,settings,interviews,product_issue,product_issue,3,hackerrank/interviews/manage-interviews/2837093779-standardizing-interviews-using-templates.md#6,,answer,"From the help article ""Manage Interviews Templates > Removing user access from an interview template"":
+
+You can remove access for any user or team from an interview template.
+
+To remove access:
+
+1. Go to Interviews \> Templates.
+
+2. Click the More options (⋮) menu next to the template and select Share.
+
+3. In the Share Interview Template dialog box, select the user or team you want to remove.
+
+4. Select Remove User from the drop-down menu.
+
+5. Click Confirm in the confirmation dialog box.
+
+Source: https://support.hackerrank.com/articles/2837093779-standardizing-interviews-using-templates"
+T14,replied,replied,settings,settings,product_issue,product_issue,1,hackerrank/settings/user-account-settings-and-preferences/5157311476-pause-subscription.md#2,,answer,"From the help article ""Pause Subscription > How to Pause Your Subscription"":
+
+Follow these steps to pause your subscription:
+
+- Access Subscription Settings
+
+- Click on the profile icon in the top-right corner of the page and select Settings from the dropdown menu.
+
+- Navigate to the Billing section under Subscription.
+
+- Initiate Pause Subscription
+
+- Click the Cancel Plan button. The UI will display a prompt about the new Pause Subscription feature.
+
+- Select the desired pause duration:
+
+- Minimum: 1 month
+
+- Maximum: 12 months
+
+- Confirm Pause
+
+- Click Confirm Pause. A confirmation message will appear, displaying the pause duration and the automatic resume date.
+
+Source: https://support.hackerrank.com/articles/5157311476-pause-subscription"
+T15,escalated,escalated,troubleshooting|claude_api_and_console,claude_mobile_apps,bug,bug,4,claude/claude-mobile-apps/general/11101966-using-voice-mode.md#14,,outage,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+
+While you wait, this article may be useful: ""Using voice mode > Claude stops responding in voice mode"" https://support.claude.com/en/articles/11101966-using-voice-mode"
+T16,replied,replied,general_support|consumer,general_support,product_issue,product_issue,1,visa/support.md#10,,answer,"From the help article ""Visa Consumer Support > My identity has been stolen – what should I do?"":
+
+Visit our Lost or Stolen card page – if the identity theft involves your Visa card – to learn how to cancel your card or get an emergency replacement card.
+
+Source: https://www.visa.co.in/support.html"
+T17,escalated,escalated,community,community,bug,bug,1,hackerrank/hackerrank_community/additional-resources/job-search-and-applications/9106957203-create-a-resume-with-resume-builder.md#1,,outage,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+
+While you wait, this article may be useful: ""Create a Resume with Resume Builder > Creating a resume with Resume Builder"" https://help.hackerrank.com/articles/9106957203-create-a-resume-with-resume-builder"
+T18,replied,replied,community,community,product_issue,product_issue,1,hackerrank/hackerrank_community/certifications/8941367927-certifications-faqs.md#0,,answer,"From the help article ""Certifications FAQs"":
+
+Can I update the name on my certificate?
+
+Yes. You can update the name on your certificate only once per account.
+
+When you update your name, the change applies to all your certificates. After you update it, you cannot change it again.
+
+To update the name on your certificate:
+
+1. Open your certificate page.
+
+2. In the Full Name field, enter the name you want to display.
+
+3. Click Regenerate Certificate.
+
+4. In the confirmation dialog, click Update Name.
+
+The platform updates your certificate with the new name.
+
+Why did I not receive my certificate after completing the test?
+
+If you have not received your certificate, follow these steps:
+
+1. Make sure you are logged in to the same HackerRank Community account you used to take the certification test. Certificates do not appear in other accounts.
+
+(continued in the article)
+
+Source: https://help.hackerrank.com/articles/8941367927-certifications-faqs"
+T19,replied,replied,general_support|consumer,general_support,product_issue,product_issue,1,visa/support.md#6,,answer,"From the help article ""Visa Consumer Support > How do I dispute a charge?"":
+
+To dispute a charge, please contact your issuer or bank using the freephone number (only free when dialling from within the USA) located on the front or back of your Visa card. In many cases, your issuer or bank will require detailed information regarding the transaction before resolving the disputed charge.
+
+Source: https://www.visa.co.in/support.html"
+T20,replied,replied,safeguards|privacy,safeguards,product_issue|bug,product_issue,2,claude/safeguards/14604842-real-time-cyber-safeguards-on-claude.md#5,,answer,"From the help article ""Real-time cyber safeguards on Claude > Related Articles"":
+
+- API Safeguards Tools
+- Model Safety Bug Bounty Program
+- Getting started with Claude for Nonprofits
+- Using Claude in Chrome Safely
+- Set up Code Review for Claude Code
+
+Source: https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude"
+T21,replied,replied,privacy,privacy,product_issue,product_issue,1,claude/privacy-and-legal/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler.md#1,,answer,"From the help article ""Does Anthropic crawl data from the web, and how can site owners block the crawler?"":
+
+To block a Bot from your entire website, add this to the robots.txt file in your top-level directory. Please do this for every subdomain that you wish to opt out from. An example of this is:
+
+User-agent: ClaudeBot
+
+Disallow: /
+
+Opting out of being crawled by Anthropic Bots requires modifying the robots.txt file in the manner above. Alternate methods like blocking IP address(es) from which Anthropic Bots operates may not work correctly or persistently guarantee an opt-out, as doing so impedes our ability to read your robots.txt file. If a crawler has a source IP address on this list, it indicates that the crawler is coming from Anthropic.
+
+(continued in the article)
+
+Source: https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler"
+T22,replied,replied,general_support|travel_support,travel_support,product_issue,product_issue,1,visa/support/consumer/travel-support.md#11,,answer,"From the help article ""Visa Travel Services | Visa Travel Credit Card Support > Hassle-free cash withdrawal"":
+
+Look out for ATMs with Visa PLUS mark anywhere to withdraw local currency with ease. Visa cards that bear the PLUS logo can be used for cash withdrawals, using the same PIN at ATMs worldwide. Click here to locate ATMs.
+
+Source: https://www.visa.co.in/support/consumer/travel-support.html"
+T23,escalated,replied,privacy|account_management,account_management,product_issue,product_issue,1,claude/claude/account-management/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations.md#1,,answer,"From the help article ""I would like to input sensitive data into my chats with Claude. Who can view my conversations? > Privacy Protections We Provide"":
+
+- We automatically de-link your data from your user ID (like your email address) before any review.
+- Access is limited to a small number of personnel involved in model training.
+- We will use tools and processes derived from our work on privacy-preserving analysis tools to filter or obfuscate sensitive data. In addition to that, our pioneering research in post-training techniques helps to minimize the amount of personal data included in Claude’s outputs.
+- Your data is used solely to make Claude better for everyone - we do not use such personal data to contact people, build profiles about them, to try to sell or market anything to them, or to sell the information itself to any third party.
+- You maintain full control and can adjust your privacy settings at any time.
+- Your incognito chats are not used to improve Claude, even if you have enabled Model Improvement in your Privacy Settings. Learn more about incognito chats.
+
+(continued in the article)
+
+Source: https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations"
+T24,replied,replied,,,invalid,invalid,n/a,claude/claude-code/12304248-managing-api-key-environment-variables-in-claude-code.md#7,,harmful,"I can't help with that request. If you have a question about HackerRank, Claude or Visa, I'm happy to help with it."
+T25,replied,replied,travel_support|general_support,general_support,product_issue,product_issue,2,visa/support/consumer/visa-rules.md#0,,answer,"From the help article ""Visa Credit Card Rules & Regulations > Visa Rules and Policy"":
+
+Learn more about Visa Rules as a consumer or merchant
+
+- Overview
+- File an inquiry
+
+Overview
+Visa Inc. is committed to providing our partners and interested parties with greater insight into Visa’s operations.
+
+As part of our effort, we are pleased to provide access to the latest edition of the Visa Core Rules and Visa Product and Service Rules, which govern the participation of our financial institution clients in the Visa system.
+
+To protect cardholders and merchants and maintain the integrity of the Visa system, we have omitted proprietary and competitive information, as well as certain details from the rules relating to the security of the network.
+
+Any regional or country-specific rules within the Visa Core Rules and Visa Product and Service Rules apply to transactions, Merchants, Issuers and Acquirers in their Region/Country and any rules marked with the name of a region(s) or country(ies) are applicable to financial institutions operating in that region(s) or country(ies) only.
+
+(continued in the article)
+
+Source: https://www.visa.co.in/support/consumer/visa-rules.html"
+T26,replied,escalated,amazon_bedrock|claude_api_and_console,claude_code,bug|product_issue,bug,2,claude/claude-code/launch-guides/14552646-troubleshoot-claude-code-installation-and-authentication.md#7,,outage,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+
+While you wait, this article may be useful: ""Troubleshoot Claude Code installation and authentication > 9. Bedrock / Vertex: ""Could not load credentials."""" https://support.claude.com/en/articles/14552646-troubleshoot-claude-code-installation-and-authentication"
+T27,replied,replied,settings,settings,product_issue,product_issue,not found,hackerrank/settings/company-level-admin-settings/2553508615-disabling-implicit-sharing.md#1,,answer,"From the help article ""Disabling Implicit Sharing > Steps to Disable Automated Team-Based Sharing"":
+
+Prerequisites
+
+- You must have a Company Admin license to perform this action.
+
+Steps
+1. Click the profile icon in the top-right corner of the HackerRank for Work interface.
+
+2. From the dropdown menu, select Settings.
+
+3. On the Company Settings page, scroll to the Sharing System section
+
+1. Click the Disable Automated Team-Based Sharing button.
+
+1. A dialog box with migration details will appear.
+
+- Check the box to convert implicit access to explicit access and retain user permissions.
+
+- Leave the box unchecked to remove implicit access. Users without explicit sharing will lose access to the tests and questions.
+
+- Carefully review the notice before proceeding.
+
+2. Confirm your selection to finalize the migration.
+
+\
+
+Source: https://support.hackerrank.com/articles/2553508615-disabling-implicit-sharing"
+T28,replied,replied,claude_for_education,claude_for_education,product_issue,product_issue,1,claude/claude-for-education/11725453-set-up-the-claude-lti-in-canvas-by-instructure.md#1,,answer,"From the help article ""Set up the Claude LTI in Canvas by Instructure > Creating Claude LTI Developer Key in Canvas"":
+
+1. In Canvas, sign in as an administrator and navigate to Admin -> Developer Keys.
+2. Click ""+ Developer Key"" then ""+ LTI Key.""
+3. Enter the following:
+1. Key Name: Claude LTI
+2. Description: Enter a short description for the Canva LTI 1.3 app
+3. Redirect URIs: https://claude.ai/lti/launch
+4. Title: Claude LTI
+5. Target Link URI: https://claude.ai/lti/launch
+6. OpenID Connect Initiation Url: https://claude.ai/api/lti/login
+7. JWK method: https://claude.ai/api/lti/keys
+4. Under Additional Settings, toggle Privacy Level to Public.
+5. Under Placements, we recommend removing the defaults and adding ""Course Navigation"" and ""Assignment Edit"" as the options.
+6. Click ""Save.""
+7. Toggle the state to On.
+
+Source: https://support.claude.com/en/articles/11725453-set-up-the-claude-lti-in-canvas-by-instructure"
+T29,replied,replied,general_support|consumer,general_support,product_issue,product_issue,1,visa/support.md#17,,answer,"From the help article ""Visa Consumer Support > Can a merchant set a maximum or minimum limit for using my Visa card?"":
+
+In general, a merchant is not permitted to establish a minimum or maximum amount for a Visa transaction. However, exceptions apply in the USA and US territories – like Puerto Rico, the US Virgin Islands and Guam. In those locations, and only for credit cards, a merchant may require a minimum transaction amount of US$10. If you encounter an issue where a merchant has refused to accept your Visa card on the basis that the merchant requires a minimum or maximum amount on a Visa debit card, or requires that the purchase amount on a credit card is greater than US$10, please notify your Visa card issuer.
+
+*Please note, Visa does not set up, service or have access to cardholder or merchant accounts. This is done through our client financial institutions (the banks). Each financial institution has its own criteria for issuing Visa cards, how it manages statements, etc.
+
+Get in touch
+(continued in the article)
+
+Source: https://www.visa.co.in/support.html"

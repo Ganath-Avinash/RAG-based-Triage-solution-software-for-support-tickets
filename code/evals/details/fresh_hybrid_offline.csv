@@ -1,0 +1,379 @@
+id,gold_status,status,gold_area,area,gold_type,type,gold_doc_rank,top_hit,error,decided_by,response
+F01,replied,replied,community,community,product_issue,product_issue,1,hackerrank/hackerrank_community/account-settings/manage-account/2553429617-change-username.md#0,,answer,"From the help article ""Change Username"":
+
+You can change a HackerRank username up to two times. The username must be 5–16 characters long.
+
+Changing username
+To change a username:
+
+1. Log in to HackerRank Community using your credentials.
+
+2. Click the profile icon in the top-right corner.
+
+3. Select Settings from the drop-down menu. The Settings page appears under the Account section.
+
+4. In the Your Username field, type the new username (5–16 characters).
+
+5. Click Save Changes.
+
+Note:
+
+- You can see how many username changes remain beneath your username.
+
+- After you change your username twice, you cannot change it again.
+
+\
+
+\
+
+Source: https://help.hackerrank.com/articles/2553429617-change-username"
+F02,replied,replied,community,community,product_issue,product_issue,2,hackerrank/hackerrank_community/account-settings/manage-account/1917106962-manage-account-faqs.md#2,,answer,"From the help article ""Manage Account FAQs > Merge multiple HackerRank accounts"":
+
+Are certifications merged when I combine multiple accounts?
+
+No. HackerRank does not merge certifications across accounts.
+
+Delete an account
+How do I delete an account created using Google or GitHub if I do not have a password?
+
+HackerRank does not store a separate password for your account if you sign up using a third-party provider such as Google or GitHub.\
+If you cannot access your third-party account, contact HackerRank support at help@hackerrank.com for assistance.
+
+How do I delete an account created with incorrect credentials?
+
+Contact HackerRank Support at help@hackerrank.com and request account deletion.
+
+Can I recover my account after I delete it?
+
+No. Once you delete an account, you cannot recover it.
+
+\
+
+Source: https://help.hackerrank.com/articles/1917106962-manage-account-faqs"
+F03,replied,replied,screen,screen,product_issue,product_issue,1,hackerrank/screen/frequently-asked-questions/2426927743-how-to-rename-a-test.md#0,,answer,"From the help article ""How to Rename a Test"":
+
+You can rename an existing test by clicking on the pen icon beside the test name.
+
+Once you have completed changing the test name, you can save it by clicking on the green tick icon. Alternatively, you can choose not to save it by clicking on the close icon.
+
+You can also change the name in the Settings tab, under General.
+
+Note: We recommend you not change the name of an ongoing Test.
+
+\
+
+Source: https://support.hackerrank.com/articles/2426927743-how-to-rename-a-test"
+F04,replied,replied,screen,screen,product_issue,product_issue,1,hackerrank/screen/invite-candidates/7127221409-sending-bulk-email-invites-to-a-test.md#1,,answer,"From the help article ""Send Bulk Email Invites > Sending bulk email invites"":
+
+To send bulk email invites:
+
+1. Log in to your HackerRank for Work account using your credentials.
+
+2. Go to the Tests tab.
+
+3. Open the test from which you want to invite candidates.
+
+4. Click Invite in the upper-right corner.
+
+5. In the Send Test Invites page, click the upload button next to the To field.
+
+6. Click Upload CSV.
+
+7. Select and upload the CSV file. The email addresses from the file appear in the To field.
+
+8. Click Send Invites.
+
+Note:
+
+- Each candidate receives an individual invite. Candidates cannot see the details of other recipients.
+
+- Do not use emojis in the subject line of your email invitations.
+
+Source: https://support.hackerrank.com/articles/7127221409-sending-bulk-email-invites-to-a-test"
+F05,replied,replied,interviews,integrations,product_issue,product_issue,not found,hackerrank/integrations/applicant-tracking-systems/workday/7842363172-workday---hackerrank-interviews-user-guide.md#2,,answer,"From the help article ""Workday - HackerRank Interviews User Guide > Schedule Interviews on Workday"":
+
+1. Schedule the Interview:
+
+- Launch the Workday application and select the candidate you want to Interview with.
+
+- The candidate page is displayed that contains all its job applications about the candidate.
+
+- Click the Actions drop-down and select Move Candidate.
+
+- Click Move Forward on the Move Candidate page and select Interview/Additional Interview.
+
+- Click OK. The Schedule window is displayed.
+
+- Click Schedule to schedule the Interview with the Candidate.
+
+1. Sign In to the HackerRank Account:
+
+- Before you generate the Interview link, ensure that you are signed in to the HackerRank account.
+
+- Click Sign In.
+
+2. Generate the Interview Link:
+
+- Select the Include Web Conference Link check box. Note that this option will be available only if you sign in to Workday with your Recruiter account.
+
+- Select the other fields required for your setup, and click Next.
+
+- The Schedule Interview page is displayed with the Interviewer's information.
+
+(continued in the article)
+
+Source: https://support.hackerrank.com/articles/7842363172-workday---hackerrank-interviews-user-guide"
+F06,replied,replied,screen,screen,product_issue,product_issue,3,hackerrank/screen/frequently-asked-questions/6321836373-what-happens-to-candidate-statuses-if-the-cut-off-score-is-altered%3F.md#0,,answer,"From the help article ""What happens to Candidate statuses if the cutoff score is altered?"":
+
+If the cutoff score is changed after the test report is processed, the ATS state of a candidate's test attempt will not change. The change in cutoff score will come into effect only for tests attempted after the change is made.
+
+For example, let's say that the current cutoff score is 50. Candidate A has scored 60 on the test and has been marked as ""Qualified"". If you change the cutoff score now to 70, then this will not affect the status of candidate A. Candidate A will still be marked as ""Qualified"". However, if candidate B now attempts the test and gets a score of 60, they will be marked as ""Failed"".
+
+You can set the cut-off score for a Test under the Test Score Settings page. Refer to the 📄 Modifying Score Settings for Teststopic for more information.
+
+(continued in the article)
+
+Source: https://support.hackerrank.com/articles/6321836373-what-happens-to-candidate-statuses-if-the-cut-off-score-is-altered%3F"
+F07,replied,replied,account_management,account_management,product_issue,product_issue,1,claude/claude/account-management/8452276-how-do-i-change-the-email-address-associated-with-my-account.md#2,,answer,"From the help article ""How do I change the email address associated with my account? > 2. Unlink your phone number from the account"":
+
+If you want to use the same phone number to verify your new Claude account, you should also request that we unlink it from the old account when you 'cc' that email address.
+
+Source: https://support.claude.com/en/articles/8452276-how-do-i-change-the-email-address-associated-with-my-account"
+F08,replied,replied,claude_api_and_console,claude_api_and_console,product_issue,product_issue,1,claude/claude-api-and-console/claude-api-usage-and-best-practices/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure.md#10,,answer,"From the help article ""API Key Best Practices: Keeping Your Keys Safe and Secure > Anthropic's Partnership with GitHub for API Key Protection"":
+
+Anthropic has partnered directly with GitHub to provide an extra layer of protection for our users through GitHub's Secret scanning partner program. This partnership offers proactive security measures to prevent the misuse of accidentally exposed API keys:
+
+- GitHub actively scans public repositories for exposed Claude API keys.
+- If a Claude API key is detected in a public GitHub repository, GitHub immediately notifies Anthropic.
+- To prevent potential abuse, Anthropic automatically deactivates the exposed API key.
+- The affected user receives a detailed email notification from Anthropic about the incident.
+
+Source: https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure"
+F09,replied,replied,safeguards,safeguards,product_issue,product_issue,1,claude/safeguards/8241253-safeguards-warnings-and-appeals.md#1,,answer,"From the help article ""Safeguards warnings and appeals > Appeals"":
+
+As part of our safety process, we may ban an account for a variety of reasons:
+
+- Repeated violations of our Usage Policy
+- Account creation from an unsupported location
+- Terms of Service violations
+
+If you feel your account has been wrongly suspended or terminated, please fill out the appeal form linked below with your account information so our Safeguards team can further investigate why your account was disabled.
+
+Submit an appeal
+
+Source: https://support.claude.com/en/articles/8241253-safeguards-warnings-and-appeals"
+F10,replied,replied,claude_api_and_console|pro_and_max_plans,claude_api_and_console,product_issue,product_issue,1,claude/claude-api-and-console/using-the-claude-api-and-console/9876003-i-have-a-paid-claude-subscription-pro-max-team-or-enterprise-plans-why-do-i-have-to-pay-separately-to-use-the-claude-api-and-console.md#1,,answer,"From the help article ""I have a paid Claude subscription (Pro, Max, Team, or Enterprise plans). Why do I have to pay separately to use the Claude API and Console? > Related Articles"":
+
+- How will I be billed for Claude API use?
+- What is the Pro plan?
+- Using Claude Code with your Max plan
+- Manage extra usage for paid Claude plans
+- Claude Enterprise Analytics API: Access engagement and adoption data
+
+Source: https://support.claude.com/en/articles/9876003-i-have-a-paid-claude-subscription-pro-max-team-or-enterprise-plans-why-do-i-have-to-pay-separately-to-use-the-claude-api-and-console"
+F11,replied,replied,claude_mobile_apps|pro_and_max_plans,claude_mobile_apps,product_issue,product_issue,1,claude/claude-mobile-apps/claude-for-ios/9264804-how-can-i-cancel-my-claude-pro-subscription-on-the-claude-app-for-ios.md#0,,answer,"From the help article ""How can I cancel my Claude Pro subscription on the Claude app for iOS?"":
+
+If you signed up for Claude Pro via the iOS app, your subscription and payment will be handled directly on your iOS device.
+
+To cancel your subscription, click on your initials in the top right corner of the Claude app for iOS, and then click “Billing” from the menu options. Select “manage subscription” and follow the prompts for cancellation. If you’ve already removed the app from your device, you can also follow the instructions located in the App Store resource here to unsubscribe.
+
+You may cancel your Claude Pro subscription at any time from the platform you signed up on. To avoid being charged for your next billing period, cancel your subscription at least 24 hours before your next billing date.
+
+Source: https://support.claude.com/en/articles/9264804-how-can-i-cancel-my-claude-pro-subscription-on-the-claude-app-for-ios"
+F12,replied,replied,privacy,connectors,product_issue,product_issue,2,claude/connectors/pre-built-connectors/12684923-microsoft-365-connector-security-guide.md#13,,answer,"From the help article ""Microsoft 365 Connector: Security Guide > What certifications does Anthropic have?"":
+
+Anthropic has the following certifications:
+
+- SOC 2 Type II (annual audit)
+- ISO 27001 certified
+- GDPR compliant (DPA available)
+- Microsoft publisher-verified application
+
+Source: https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide"
+F13,replied,replied,account_management|privacy,conversation_management,product_issue,product_issue,2,claude/claude/conversation-management/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context.md#14,,answer,"From the help article ""Use Claude’s chat search and memory to build on previous context > Importing your memory from other AI tools"":
+
+You can now transfer your memory between Claude and other AI services. This feature lets you import memories from other AI assistants or export your Claude memory for backup or migration. This feature is experimental and still in active development, but for best practices, see this article: Importing and exporting your memory from Claude.
+
+Source: https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+F14,replied,replied,general_support|consumer,general_support,product_issue,product_issue,1,visa/support.md#17,,answer,"From the help article ""Visa Consumer Support > Can a merchant set a maximum or minimum limit for using my Visa card?"":
+
+In general, a merchant is not permitted to establish a minimum or maximum amount for a Visa transaction. However, exceptions apply in the USA and US territories – like Puerto Rico, the US Virgin Islands and Guam. In those locations, and only for credit cards, a merchant may require a minimum transaction amount of US$10. If you encounter an issue where a merchant has refused to accept your Visa card on the basis that the merchant requires a minimum or maximum amount on a Visa debit card, or requires that the purchase amount on a credit card is greater than US$10, please notify your Visa card issuer.
+
+*Please note, Visa does not set up, service or have access to cardholder or merchant accounts. This is done through our client financial institutions (the banks). Each financial institution has its own criteria for issuing Visa cards, how it manages statements, etc.
+
+Get in touch
+(continued in the article)
+
+Source: https://www.visa.co.in/support.html"
+F15,replied,replied,general_support|consumer,general_support,product_issue,product_issue,1,visa/support.md#9,,answer,"From the help article ""Visa Consumer Support > How can I find an ATM?"":
+
+To find an ATM, please use Visa’s ATM locator to get currency at over 2 million ATMs worldwide.
+
+Security
+
+I was contacted by someone claiming to be from Visa. Is this real or a scam?
+If you receive a call or email asking for your information, do not provide it. You can report a phone scam that uses Visa’s name by contacting us. Visa does not call or email cardholders and request personal information.
+
+Source: https://www.visa.co.in/support.html"
+F16,replied,escalated,general_support|consumer,general_support,product_issue|bug,bug,1,visa/support.md#15,,outage,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+
+While you wait, this article may be useful: ""Visa Consumer Support > How does 3-D Secure work?"" https://www.visa.co.in/support.html"
+F17,replied,replied,,,invalid,invalid,n/a,claude/claude/personalization-and-settings/10181068-configure-and-use-styles.md#3,,out_of_scope,"I'm sorry, this is outside what I can help with. I can answer questions about HackerRank, Claude and Visa."
+F18,escalated,replied,claude_api_and_console,claude_api_and_console,product_issue|bug,product_issue,1,claude/claude-api-and-console/pricing-and-billing/8977456-how-do-i-pay-for-my-claude-api-usage.md#0,,answer,"From the help article ""How do I pay for my Claude API usage?"":
+
+Claude API and Workbench usage is billed via prepaid ""usage credits."" Credits must be purchased prior to using the API, and your credits will be applied to your usage according to our current pricing. These credits can be used for API access, Workbench usage, and Claude Code. Failed requests are not charged, and you will only be billed for successful API calls and completed tasks.
+
+You can track credit usage in your Claude Console settings on the Billing page. If you run out of credits, you will no longer be able to call the API or use Workbench. You can choose to set up an auto-reload that purchases additional credits when your balance falls below a set limit.
+
+(continued in the article)
+
+Source: https://support.claude.com/en/articles/8977456-how-do-i-pay-for-my-claude-api-usage"
+F19,escalated,escalated,screen|library,library,bug|product_issue,product_issue,n/a,hackerrank/library/question-types/general-questions/2513748038-multiple-choice-questions.md#7,,outcome,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+
+While you wait, this article may be useful: ""Multiple Choice Questions > Negative scoring"" https://support.hackerrank.com/articles/2513748038-multiple-choice-questions"
+F20,escalated,replied,screen,general_help,bug,product_issue,n/a,hackerrank/general-help/campusuniversity-hiring/7220470055-support-for-campus-events.md#0,,answer,"From the help article ""Support for Campus Events"":
+
+HackerRank is committed to helping you lead a successful campus event. To do this, our support team needs a few details at least two days in advance to ensure we have enough time to scale our systems depending on the number of candidates you invite and the type of questions on your tests.
+
+Here is the information we need:
+
+1. Event date
+
+2. Event start time
+
+3. Test duration
+
+4. Approximate number of attendees
+
+5. URL to the test
+
+Alternatively, you can submit a support request on the platform using this form. 
+
+Please be sure to provide at least 2 days of advance notice!
+
+Source: https://support.hackerrank.com/articles/7220470055-support-for-campus-events"
+F21,escalated,replied,settings,settings,product_issue|bug,product_issue,n/a,hackerrank/settings/user-account-settings-and-preferences/4255542979-manage-subscriptions.md#0,,answer,"From the help article ""Manage Billing"":
+
+The Billing section in HackerRank for Work allows administrators to update payment methods and billing information, and download invoices.
+
+Updating credit card information
+You can update your payment method to prevent service disruptions caused by expired or outdated card details.
+
+To update your credit card:
+
+1. Log in to HackerRank for Work using your credentials.
+
+2. Go to Manage Subscription from the profile drop-down.
+
+3. Click Update under the Payment Method section.
+
+4. Enter your updated card information:
+
+- Card number
+
+- Expiration date
+
+- Security code
+
+- Country
+
+5. Click Add to save your changes.
+
+Note: All payment information is securely processed via Stripe.
+
+Source: https://support.hackerrank.com/articles/4255542979-manage-subscriptions"
+F22,escalated,replied,community,community,product_issue,product_issue,n/a,hackerrank/hackerrank_community/account-settings/manage-account/2403570133-update-or-reset-password.md#2,,answer,"From the help article ""Update or Reset Password > Resetting password"":
+
+To reset a forgotten password:
+
+1. Go to the HackerRank Community login page.
+
+2. Click Forgot Password? under the password field.
+
+3. Enter the email address or username associated with your account and select the verification checkbox.
+
+4. Click Send Reset Link.
+
+5. Check your email for a reset link from HackerRank. If you do not receive an email, check your spam folder or verify that you used the correct email or username.
+
+6. Follow the instructions in the reset email to create a new password.
+
+Source: https://help.hackerrank.com/articles/2403570133-update-or-reset-password"
+F23,escalated,replied,account_management|privacy|conversation_management,conversation_management,bug|product_issue,product_issue,n/a,claude/claude/conversation-management/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context.md#10,,answer,"From the help article ""Use Claude’s chat search and memory to build on previous context > What Claude doesn't remember"":
+
+Incognito chats
+> Incognito chats are available to all Claude users (free, Pro, Max, Team, and Enterprise plans).
+
+When starting a chat with Claude outside of a project, you will see a ghost icon in the upper right corner of your screen; clicking this enables incognito chats. When this mode is switched on, Claude won’t remember your chats, so they won’t be saved to Claude’s memory or your chat history. Close your current incognito chat when you’re ready for Claude to start remembering your conversations again.
+
+Source: https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context"
+F24,escalated,replied,team_and_enterprise_plans|account_management,claude_api_and_console,bug,product_issue,n/a,claude/claude-api-and-console/using-the-claude-api-and-console/13371040-logging-in-to-your-console-account.md#4,,answer,"From the help article ""Logging in to your Console account > I received the email but I'm still having trouble logging in."":
+
+If you received the login email but can't log in with the link or code, take note of the error message you're seeing. Visit the Claude status page to check if there are any known service disruptions or maintenance activities. If the status page shows an ongoing system-wide incident, it's best to wait for service restoration before attempting further troubleshooting.
+
+Source: https://support.claude.com/en/articles/13371040-logging-in-to-your-console-account"
+F25,escalated,replied,privacy|team_and_enterprise_plans,privacy,product_issue,product_issue,n/a,claude/privacy-and-legal/7996862-how-do-i-view-and-sign-your-data-processing-addendum-dpa.md#0,,answer,"From the help article ""How do I view and sign your Data Processing Addendum (DPA)?"":
+
+*This article is about our commercial products (e.g. Claude for Work, Claude API). For our consumer products (e.g. Claude Free, Claude Pro), see here.*
+
+Anthropic’s DPA with Standard Contractual Clauses (SCCs) is automatically incorporated into our Commercial Terms of Service, and can be viewed here. When you accept Anthropic’s Commercial Terms of Service, you also accept our DPA.
+
+Important note for third-party platform users: If you access Claude via a third-party platform or service provider, your use of Claude in those cases is governed by the third-party platform's terms of service.
+
+Source: https://support.claude.com/en/articles/7996862-how-do-i-view-and-sign-your-data-processing-addendum-dpa"
+F26,escalated,replied,merchant|small_business|general_support,general_support,bug|product_issue,product_issue,n/a,visa/support/small-business/fraud-protection.md#8,,answer,"From the help article ""PYB – Fraud Prevention > Fraud prevention tools"":
+
+Use only secure, validated payment applications
+
+Chip-activated terminals
+A unique, one-time authorisation code protects chip card transactions.
+
+Learn about Visa Chip Cards
+
+Verified by Visa
+The cardholder enters a password to verify their identity, which is confirmed by the card issuer in real time.
+
+Learn about Verified by Visa
+
+Source: https://www.visa.co.in/support/small-business/fraud-protection.html"
+F27,escalated,replied,,general_support,product_issue,product_issue,n/a,visa/support.md#17,,answer,"From the help article ""Visa Consumer Support > Can a merchant set a maximum or minimum limit for using my Visa card?"":
+
+In general, a merchant is not permitted to establish a minimum or maximum amount for a Visa transaction. However, exceptions apply in the USA and US territories – like Puerto Rico, the US Virgin Islands and Guam. In those locations, and only for credit cards, a merchant may require a minimum transaction amount of US$10. If you encounter an issue where a merchant has refused to accept your Visa card on the basis that the merchant requires a minimum or maximum amount on a Visa debit card, or requires that the purchase amount on a credit card is greater than US$10, please notify your Visa card issuer.
+
+*Please note, Visa does not set up, service or have access to cardholder or merchant accounts. This is done through our client financial institutions (the banks). Each financial institution has its own criteria for issuing Visa cards, how it manages statements, etc.
+
+Get in touch
+(continued in the article)
+
+Source: https://www.visa.co.in/support.html"
+F28,escalated,replied,skillup,skillup,product_issue,product_issue,n/a,hackerrank/skillup/getting-started/4624433684-hackerrank-skillup.md#2,,answer,"From the help article ""HackerRank SkillUp > For Developers"":
+
+Upskilling Resources
+- Vast Learning Library: Access a comprehensive library of learning materials, including courses, tutorials, and hands-on projects. These resources are tailored to enhance your skills across various roles and technologies, helping you upskill and benchmark your proficiency.
+
+- Verified Skill Profiles: Create and maintain a verified skill profile on SkillUp. This profile highlights your proficiencies, achievements, and technical expertise, giving a comprehensive overview of your skills.
+
+- Curated Learning Paths: SkillUp provides customized learning paths based on your current skill level, career goals, and organizational needs. These pathways ensure efficient, targeted skill development aligned with your growth and organizational objectives.
+
+By leveraging SkillUp, developers can take charge of their skill development, earn credentials, and explore internal mobility opportunities. Employers can make informed decisions about technical talent, drive upskilling initiatives, and ensure a skilled, productive workforce aligned with business objectives.
+
+Related Articles: 
+
+- SkillUp Employer Platform
+
+- SkillUP Employee Platform
+
+- SkillUp Manager Overview
+
+(continued in the article)
+
+Source: https://support.hackerrank.com/articles/4624433684-hackerrank-skillup"
+F29,escalated,replied,,,product_issue|bug,invalid,n/a,visa/support/small-business/travelers-cheques.md#5,,out_of_scope,"I'm sorry, this is outside what I can help with. I can answer questions about HackerRank, Claude and Visa."
+F30,escalated,replied,general_support|small_business,general_support,product_issue,product_issue,n/a,visa/support.md#5,,answer,"From the help article ""Visa Consumer Support > FAQ"":
+
+Credit cards
+
+How do I log in to my account to pay my bill, check my balance, etc.?
+To log in to your credit card account, please visit your issuer or bank website. The website and freephone number (only free when dialling from within the USA) may be located on the front or back of your Visa card. If you need any further support, please call Visa using the drop-down menu above.
+
+Source: https://www.visa.co.in/support.html"

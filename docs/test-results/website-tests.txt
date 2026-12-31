@@ -1,0 +1,13 @@
+TAP version 13
+ok 1 - no accessibility violations or sideways scroll, 1280px, offline
+ok 2 - no accessibility violations or sideways scroll, 1280px, with key
+ok 3 - no accessibility violations or sideways scroll, 320px, offline
+ok 4 - no accessibility violations or sideways scroll, 320px, with key
+ok 5 - plays by itself, pauses, and reaches the answer
+ok 6 - reduced motion: nothing advances by itself
+ok 7 - own ticket: empty is refused with a message, text runs, HTML stays text
+ok 8 - keyboard only: skip link, run, and walk to the end
+ok 9 - server problems are explained
+ok 10 - offline results are always labelled
+# pass 10
+# fail 0

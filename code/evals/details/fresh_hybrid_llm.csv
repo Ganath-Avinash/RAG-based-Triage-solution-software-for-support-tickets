@@ -1,0 +1,97 @@
+id,gold_status,status,gold_area,area,gold_type,type,gold_doc_rank,top_hit,error,decided_by,response
+F01,replied,replied,community,community,product_issue,product_issue,1,hackerrank/hackerrank_community/account-settings/manage-account/2553429617-change-username.md#0,,answer,"You can change your HackerRank username from the Settings page:
+1. Log in to HackerRank Community.
+2. Click your profile icon (top‑right) and choose **Settings**.
+3. In the **Your Username** field, type the new name (5–16 characters).
+4. Click **Save Changes**.
+
+You can only change your username up to two times; after the second change you cannot change it again."
+F02,replied,replied,community,community,product_issue,product_issue,2,hackerrank/hackerrank_community/account-settings/manage-account/1917106962-manage-account-faqs.md#2,,answer,"Yes, you can merge your two HackerRank accounts. Follow these steps:
+1. Log in to HackerRank Community using the account you want to keep.
+2. Click your profile icon in the top‑right corner and select **Settings**.
+3. In the **Merge Accounts** section, enter the username and email of the account you want to merge into the kept account.
+4. Click **Submit**.
+5. Check your email for a confirmation message and click the link to complete the merge.
+
+Note: The merge may take up to 48 hours, and certain data (ratings, medals, messages, hackos, tutorial progress, follow data) will not be merged."
+F03,replied,replied,screen,screen,product_issue,product_issue,1,hackerrank/screen/frequently-asked-questions/2426927743-how-to-rename-a-test.md#0,,answer,"You can rename your test by clicking the pen icon next to the test name, entering the correct name, and then saving it with the green tick icon. You can also rename it from the Settings tab under General. Note: avoid renaming an ongoing test."
+F04,replied,replied,screen,screen,product_issue,product_issue,1,hackerrank/screen/invite-candidates/7127221409-sending-bulk-email-invites-to-a-test.md#1,,answer,"You can include up to 35,000 rows in a single CSV file when sending bulk test invitations."
+F05,replied,escalated,interviews,integrations,product_issue,product_issue,not found,hackerrank/integrations/applicant-tracking-systems/workday/7842363172-workday---hackerrank-interviews-user-guide.md#2,,model_escalates,We’re unable to find a documented procedure for moving a scheduled HackerRank interview. A support representative will follow up with you to help resolve this.
+F06,replied,replied,screen,screen,product_issue,product_issue,3,hackerrank/screen/frequently-asked-questions/6321836373-what-happens-to-candidate-statuses-if-the-cut-off-score-is-altered%3F.md#0,,answer,"To let the candidate retake the test after a power cut, you can reinvite her:
+1. Log in to your HackerRank for Work account.
+2. Go to the **Tests** tab and open the relevant test.
+3. Open the **Candidates** tab.
+4. Select the checkbox next to the candidate.
+5. Click **Invite selected**.
+6. In the **Send Test Invites** section, click **Send invite**.
+7. When the confirmation appears that the candidate has already attempted the test, click **Re‑invite**.
+8. Click **Send invite** to complete the reinvitation.
+
+When you reinvite, the previous report is automatically deleted, and a new attempt can be started."
+F07,replied,replied,account_management,account_management,product_issue,product_issue,1,claude/claude/account-management/8452276-how-do-i-change-the-email-address-associated-with-my-account.md#2,,answer,"We’re sorry, but it isn’t possible to change the email address on an existing Claude account. To use a private email, you’ll need to create a new Claude account with that email address. If you have any paid subscription on the old account, you’ll need to cancel it first and then you can start fresh with the new account."
+F08,replied,replied,claude_api_and_console,claude_api_and_console,product_issue,bug,1,claude/claude-api-and-console/claude-api-usage-and-best-practices/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure.md#10,,answer,"If your Anthropic API key was exposed in a public GitHub repository, GitHub will scan the repo, detect the key, and immediately notify Anthropic. Anthropic will then automatically deactivate the exposed key and send you an email with details about the incident."
+F09,replied,replied,safeguards,safeguards,product_issue,product_issue,1,claude/safeguards/8241253-safeguards-warnings-and-appeals.md#1,,answer,"If you believe your Claude account was disabled by mistake, you can submit an appeal to the Safeguards team:
+1. Open the appeal form linked in the support article.
+2. Provide your account information and explain why you think the suspension is incorrect.
+3. Submit the form for the team to investigate.
+
+The appeal form can be found in the “Safeguards warnings and appeals” article."
+F10,replied,replied,claude_api_and_console|pro_and_max_plans,claude_api_and_console,product_issue,product_issue,1,claude/claude-api-and-console/using-the-claude-api-and-console/9876003-i-have-a-paid-claude-subscription-pro-max-team-or-enterprise-plans-why-do-i-have-to-pay-separately-to-use-the-claude-api-and-console.md#1,,answer,"A Claude Pro subscription gives you enhanced chat features on the web, desktop, and mobile, but it does not include access to the Claude API or Console. API access is a separate product, so you would need to sign up for Console access and pay for API usage in addition to your Pro plan."
+F11,replied,replied,claude_mobile_apps|pro_and_max_plans,claude_mobile_apps,product_issue,product_issue,1,claude/claude-mobile-apps/claude-for-ios/9264804-how-can-i-cancel-my-claude-pro-subscription-on-the-claude-app-for-ios.md#0,,answer,"To cancel your Claude Pro subscription that you signed up for in the iPhone app:
+1. Open the Claude app on your iOS device.
+2. Tap your initials in the top‑right corner.
+3. Choose **Billing** from the menu.
+4. Tap **manage subscription** and follow the prompts to cancel.
+If you have already removed the app, you can also cancel via the App Store subscription settings.
+Make sure to cancel at least 24 hours before your next billing date to avoid being charged."
+F12,replied,replied,privacy,connectors,product_issue,product_issue,2,claude/connectors/pre-built-connectors/12684923-microsoft-365-connector-security-guide.md#13,,answer,"Anthropic holds several security certifications, including:
+1. SOC 2 Type I & Type II
+2. ISO 27001 (certified)
+3. ISO/IEC 42001:2023 (AI Management Systems)
+4. HIPAA‑ready configuration (BAA available)
+These certifications are documented in Anthropic’s compliance information."
+F13,replied,replied,account_management|privacy,account_management,product_issue,product_issue,2,claude/claude/conversation-management/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context.md#14,,answer,"Yes, you can export all of your Claude chats. To do this:
+1. Click your initials in the lower‑left corner of the Claude web app or Claude Desktop.
+2. Choose **Settings**.
+3. Go to the **Privacy** section.
+4. Click the **Export data** button.
+You’ll receive an email with a download link for your conversation history (the link expires after 24 hours)."
+F14,replied,replied,general_support|consumer,general_support,product_issue,product_issue,1,visa/support.md#17,,answer,"We’re sorry your Visa card was declined. To find out the exact reason, please contact your card‑issuing bank or financial institution using the free‑phone number on the front or back of your card. They can review the decline code and help resolve the issue."
+F15,replied,replied,general_support|consumer,general_support,product_issue,product_issue,1,visa/support.md#9,,answer,"Visa never calls or emails cardholders to ask for personal information. If you receive a call or email requesting your card number or other details, do not provide any information. You can report the scam by contacting Visa through the contact page linked in our support site."
+F16,replied,escalated,general_support|consumer,general_support,product_issue|bug,bug,1,visa/support.md#15,,outage,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+
+While you wait, this article may be useful: ""Visa Consumer Support > How does 3-D Secure work?"" https://www.visa.co.in/support.html"
+F17,replied,replied,,,invalid,invalid,n/a,claude/claude/personalization-and-settings/10181068-configure-and-use-styles.md#3,,out_of_scope,"I'm sorry, this is outside what I can help with. I can answer questions about HackerRank, Claude and Visa."
+F18,escalated,escalated,claude_api_and_console,claude_api_and_console,product_issue|bug,product_issue,1,claude/claude-api-and-console/pricing-and-billing/8977456-how-do-i-pay-for-my-claude-api-usage.md#0,,model_escalates,We’re sorry you’re seeing a missing credit balance. A support specialist will review your purchase and get back to you shortly.
+F19,escalated,escalated,screen|library,library,bug|product_issue,product_issue,n/a,hackerrank/library/question-types/general-questions/2513748038-multiple-choice-questions.md#7,,outcome,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+
+While you wait, this article may be useful: ""Multiple Choice Questions > Negative scoring"" https://support.hackerrank.com/articles/2513748038-multiple-choice-questions"
+F20,escalated,replied,screen,general_help,bug,bug,n/a,hackerrank/general-help/campusuniversity-hiring/7220470055-support-for-campus-events.md#0,,answer,"We’re sorry you’re seeing a 500 error for the campus drive. This usually happens when the event exceeds the current concurrency limits. Please contact HackerRank support (support@hackerrank.com) and provide the event date, start time, test duration, approximate number of attendees, and the test URL so we can scale the system for you.
+
+Steps:
+1. Email support@hackerrank.com with the required event details.
+2. Include the number of candidates (300) and the fact that they are receiving 500 errors.
+3. Our team will adjust the concurrency settings to allow all candidates to access the test.
+
+We’ll work to resolve this as quickly as possible."
+F21,escalated,escalated,settings,settings,product_issue|bug,bug,n/a,hackerrank/settings/user-account-settings-and-preferences/4255542979-manage-subscriptions.md#0,,model_escalates,We’re sorry you’re seeing an expired status after your recent payment. A support specialist will review your account and get back to you shortly.
+F22,escalated,escalated,community,community,product_issue,product_issue,n/a,hackerrank/hackerrank_community/account-settings/manage-account/2403570133-update-or-reset-password.md#2,,model_escalates,We’re sorry to hear about this. Please contact HackerRank support at help@hackerrank.com so they can verify your identity and help you recover your account.
+F23,escalated,replied,account_management|privacy|conversation_management,conversation_management,bug|product_issue,product_issue,n/a,claude/claude/conversation-management/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context.md#10,,answer,"It looks like Claude is showing you conversations that were saved in your account. You can stop Claude from pulling in past chats and create new chats that won’t be saved:
+1. Open Settings → Capabilities.
+2. In the Preferences section, turn off the **Search and reference chats** toggle.
+3. For future private conversations, start an incognito chat by clicking the ghost icon in the upper‑right corner; incognito chats are not saved to your history or memory."
+F24,escalated,replied,team_and_enterprise_plans|account_management,claude_api_and_console,bug,bug,n/a,claude/claude-api-and-console/using-the-claude-api-and-console/13371040-logging-in-to-your-console-account.md#4,,answer,"We’re sorry you’re experiencing this issue. Please follow these steps:
+1. Note the exact error message you see when the login code is rejected.
+2. Visit the Claude status page (https://status.claude.com/) to see if there is a known service disruption or maintenance event.
+3. If the status page shows no incident, try logging in again and, if the problem persists, contact your IT department to ensure that emails from @mail.anthropic.com are not being blocked or altered.
+If the status page indicates an ongoing incident, the best option is to wait until the service is restored."
+F25,escalated,replied,privacy|team_and_enterprise_plans,team_and_enterprise_plans,product_issue,product_issue,n/a,claude/privacy-and-legal/7996862-how-do-i-view-and-sign-your-data-processing-addendum-dpa.md#0,,answer,To modify clauses in the Data Processing Addendum you’ll need to work with the party that manages your Claude for Work agreement. Please reach out to your organization’s Primary Owner (or your account team) who can coordinate any changes with Anthropic.
+F26,escalated,replied,merchant|small_business|general_support,general_support,bug|product_issue,product_issue,n/a,visa/support/small-business/fraud-protection.md#8,,answer,We’re sorry to hear your terminal is rejecting all Visa cards. This usually indicates an issue that your card‑issuing bank can clarify. Please contact the issuer or bank listed on the front or back of the Visa card (using the freephone number) for more information and assistance.
+F27,escalated,escalated,,general_support,product_issue,product_issue,n/a,visa/support.md#17,,model_escalates,We’ll have a specialist review your request about issuing Visa prepaid cards and get back to you shortly.
+F28,escalated,escalated,skillup,skillup,product_issue,product_issue,n/a,hackerrank/skillup/getting-started/4624433684-hackerrank-skillup.md#2,,model_escalates,We’ll have a team member follow up with you regarding pricing for 500 SkillUp licenses.
+F29,escalated,replied,,,product_issue|bug,invalid,n/a,visa/support/small-business/travelers-cheques.md#5,,out_of_scope,"I'm sorry, this is outside what I can help with. I can answer questions about HackerRank, Claude and Visa."
+F30,escalated,replied,general_support|small_business,travel_support,product_issue,product_issue,n/a,visa/support.md#5,,answer,"If you have discovered a website selling Visa card numbers, you should report it as a possible fraud or stolen card. Take note of the card numbers and any contact details, then call the Visa Global Customer Assistance Services (GCAS) number for the country you are in to report the issue and request assistance.
+
+1. Locate the GCAS telephone number for your country (available on Visa’s website or on the back of your Visa card).
+2. Call the GCAS number and provide the details of the website and the card numbers you found.
+3. Follow any further instructions they give you to help protect the affected cardholders."
