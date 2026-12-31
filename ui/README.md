@@ -20,12 +20,12 @@ Open http://localhost:8000. Press Ctrl+C in PowerShell to stop. If Windows does 
 
 On macOS or Linux, use `python3 -m venv .venv`, then `.venv/bin/python` in place of `.venv\Scripts\python`.
 
-Without an OpenAI key the site runs offline: word search is real, and the reply is quoted from a help article or written by a fixed rule. The page says so. To connect the AI model and the two other searches, set `OPENAI_API_KEY` as the root README describes and restart. The key stays on the server and never reaches the browser.
+Without a Groq key the site runs offline: all three searches are real, and the reply is quoted from a help article or written by a fixed rule. The page says so. To connect the AI model, set `GROQ_API_KEY` as the root README describes and restart. The key stays on the server and never reaches the browser.
 
 ## Use it
 
 1. **Walkthrough.** Choose a sample ticket, or switch to "My own ticket" and write one. Pick a search method and press "Run this ticket". The steps play by themselves. You can pause, go back, change the speed, click any step, or skip to the answer.
-2. **Compare searches.** The same ticket searched by words, by meaning, and both merged. Lines join the same article across lists. Point at an article to see where else it ranked. Without a key, only word search appears.
+2. **Compare searches.** The same ticket searched by words, by meaning, and both merged. Lines join the same article across lists. Point at an article to see where else it ranked. The meaning search downloads a small model the first time, so only word search appears until that is done.
 3. **Scores.** The latest results from `code/evals/results.json`, with each measure explained.
 
 Good tickets to try:

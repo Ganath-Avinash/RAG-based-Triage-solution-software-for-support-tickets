@@ -12,6 +12,7 @@ from __future__ import annotations
 import time
 
 import config
+import embeddings
 import generator
 import llm
 import policy
@@ -22,7 +23,7 @@ from textutil import tokenize
 
 
 class RetrieverUnavailable(RuntimeError):
-    """Dense or hybrid search was asked for without a working OpenAI key."""
+    """Dense or hybrid search was asked for but the embedding model can't be loaded."""
 
 
 class _Stages:
@@ -53,8 +54,8 @@ def run_pipeline(
     if retriever not in RETRIEVERS:
         raise ValueError(f"unknown retriever {retriever!r}")
     llm_on = llm.available()
-    if retriever != "bm25" and not llm_on:
-        raise RetrieverUnavailable(f"{retriever} search needs a working OPENAI_API_KEY")
+    if retriever != "bm25" and not embeddings.available():
+        raise RetrieverUnavailable(f"{retriever} search is not available: the embedding model could not be loaded")
 
     stages = _Stages()
     issue, subject = (issue or "").strip(), (subject or "").strip()
@@ -102,12 +103,12 @@ def run_pipeline(
     if rule:
         stages.add("generate", {}, skipped=f'the rule "{rule.label}" already decided')
     else:
-        prompt = generator.build_prompt(report.clean_text, name or "unknown", context)
+        prompt = generator.build_prompt(report.clean_text, name or "unknown", context, report.language)
         data = {"model": None, "prompt": f"{generator.SYSTEM}\n\n{prompt}", "context_ids": [h["id"] for h in context], "raw": {}}
         if llm_on:
             try:
-                draft = generator.write_with_llm(prompt, context)
-                data.update(model=config.CHAT_MODEL, raw=draft)
+                draft = generator.write_with_llm(prompt, context, report.clean_text)
+                data.update(model=config.provider().model, raw=draft)
             except llm.LLMUnavailable as e:
                 data["error"] = str(e)
                 trace["mode"] = "offline"  # never label a quoted article as a model answer
@@ -116,7 +117,7 @@ def run_pipeline(
             rule = policy.decide(policy.AFTER, case)
             stages.add("generate", data)
         else:
-            stages.add("generate", data, skipped=data.get("error") or "no OpenAI key: the best article is quoted instead")
+            stages.add("generate", data, skipped=data.get("error") or "no AI model connected: the best article is quoted instead")
 
     trace["result"] = _result(rule, case, draft, final, trace["mode"])
     stages.add("policy", {"rules": policy.rule_report(case, used_model=draft is not None)})

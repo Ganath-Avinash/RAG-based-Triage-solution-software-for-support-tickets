@@ -15,7 +15,7 @@ python code/evals/run.py --retriever bm25                # scores
 python -m pytest code -q                                 # tests, no key or network needed
 ```
 
-Set `OPENAI_API_KEY` (or copy `.env.example` to `.env`) to turn on dense and hybrid search and written answers. Without it the agent runs in **offline** mode: BM25 search, the same rules, and a reply that quotes the best article.
+Set `GROQ_API_KEY` (or copy `.env.example` to `.env`) to turn on written answers. Without a key the agent runs in **offline** mode: all three searches, the same rules, and a reply that quotes the best article. Set `TRIAGE_OFFLINE=1` to force offline mode, for example to compare searches without a model in the way.
 
 ## The modules
 
@@ -28,7 +28,8 @@ Set `OPENAI_API_KEY` (or copy `.env.example` to `.env`) to turn on dense and hyb
 | `retriever.py` | BM25, dense and hybrid search |
 | `generator.py` | Builds the prompt; writes or quotes the reply |
 | `policy.py` | The table of rules that decides reply or escalate |
-| `llm.py` | The only file that talks to OpenAI |
+| `embeddings.py` | Turns text into vectors, on this computer |
+| `llm.py` | The only file that talks to a language model (Groq, or OpenAI) |
 | `pipeline.py` | Runs the stages and records the Trace |
 | `server.py`, `main.py` | Website and API; command line |
 | `evals/` | Labelled tickets and the scoring script |
@@ -54,7 +55,8 @@ Set `OPENAI_API_KEY` (or copy `.env.example` to `.env`) to turn on dense and hyb
 
 ### 4. Search (`retriever.py`)
 - **BM25** scores shared words: rare words count more, repeats count less each time, long chunks are penalised. It is about 30 lines here, so each part can be explained. It is strong on exact terms such as "LTI", and blind to paraphrases.
-- **Dense** compares meaning, using OpenAI embeddings. It handles paraphrases and other languages.
+- **Dense** compares meaning, using a small open model (`bge-small-en-v1.5`) that runs on this computer. It can match different words with the same meaning. It only knows English well, so tickets in other languages are translated first when a model is connected.
+- **Why a local model:** Groq's API has no embeddings that we could find, a second paid service would need a second key, and this way searching sends no ticket text anywhere. A larger hosted model may well rank better. The article vectors are stored in `code/vectors/`, so starting up is quick.
 - **Hybrid** merges both lists with Reciprocal Rank Fusion: each chunk gets `1 / (60 + rank)` from each list. Only ranks are used, because BM25 scores and cosines have different scales.
 - **Rejected:** a vector database. Comparing 5,000 vectors directly takes milliseconds and is exact.
 - **Confidence** is the share of the ticket's search terms, weighted by rarity, that the best chunks contain. Raw BM25 scores have no fixed scale, so no threshold on them would make sense.
@@ -62,10 +64,13 @@ Set `OPENAI_API_KEY` (or copy `.env.example` to `.env`) to turn on dense and hyb
 ### 5. Answering (`generator.py`, `llm.py`)
 - **What:** the model gets the five best chunks, labelled S1 to S5, and must return JSON that matches a schema, including the labels it used.
 - **Why:** the schema makes invalid labels impossible. The source labels make each answer checkable.
-- **Repeatable:** every model response is saved under `.cache/`, keyed by the exact request.
+- **A second model checks the answer.** `llm.review` gives a smaller model the articles, the ticket and the numbered reply. Lines with no support are removed. If more than half have none, or a candidate got steps for company staff, a person takes over.
+- **Why a second model:** the prompt already forbids outside advice, but the first model still added some. A checker that must quote its evidence line by line catches more. It can be wrong too: its first version held back three good sample replies, which is why the "wrong reader" test now covers only the clear case.
+- **Rejected:** checking by shared words, because a correct rewording or translation shares few of them.
+- **Repeatable:** the temperature is 0, and every model response is saved under `.cache/`, keyed by the exact request.
 
 ### 6. Policy (`policy.py`)
-- **What:** an ordered table of rules; the first that fires decides. Most look only at the ticket, and when one fires the model isn't called. Three check the model's answer: it must cite a source, and may not contain a link or phone number that the articles don't have.
+- **What:** an ordered table of rules; the first that fires decides. Most look only at the ticket, and when one fires the model isn't called. The rest check the model's answer: it must cite a source, have support in the articles, fit the customer, and not contain a link or phone number that the articles don't have.
 - **Why:** rules can only make the outcome more careful. They can turn a reply into an escalation, never the reverse.
 - **Rejected:** letting the model decide about refunds or account access.
 
@@ -85,8 +90,20 @@ Offline mode, before (`21e5a8f`) and after (`abd5f60`):
 - The gain from 0.69 to 0.72 is **one ticket**, "please pause our subscription". It comes from no longer escalating pause and cancel requests. That rule was changed with this ticket's text in view, so the gain is not evidence that the agent generalises. The message of commit `3cb9dad` says "tuned on the 10 labelled samples only"; that is wrong for this rule.
 - Always replying would score 0.69 on the 29 tickets, so 0.72 is barely better.
 
+## BM25, dense or hybrid?
+
+Offline mode, all at commit `323c40b`:
+
+| | BM25 | Dense | Hybrid |
+|---|---|---|---|
+| 10 samples: hit@1 / hit@5 / MRR | 0.43 / 1.00 / 0.69 | 0.71 / 0.86 / 0.79 | 0.86 / 0.86 / 0.88 |
+| 29 tickets: hit@1 / hit@5 / MRR | 0.54 / 0.73 / 0.61 | 0.50 / 0.69 / 0.61 | 0.58 / 0.81 / 0.69 |
+| 29 tickets: reply or escalate | 0.72 | 0.76 | 0.76 |
+
+Hybrid wins on the 29 tickets, so `main.py` and the website use it when the embedding model can load. With Groq writing, hybrid scores 0.69 on reply or escalate, the same as always replying (see the root README). BM25 and dense were scored with Groq only on an earlier version (`03345d0`), because the free plan allows 100 requests a day. The runs are in `evals/results.json`, but don't compare them with the newer hybrid run.
+
 ## Known limits
+- The written answers have no score. We read them and fixed what we found, which is not a measurement.
 - The rules were written after reading the 29 tickets, so new kinds of wording will do worse.
 - Offline replies quote one passage. They can't combine articles or answer in another language.
-- `MIN_SIMILARITY` in `policy.py` has not been tuned on real embeddings.
 - Visa has only 14 short pages, so many Visa questions have no good article.

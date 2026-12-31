@@ -2,7 +2,7 @@
 
 python code/main.py                          all tickets -> support_tickets/output.csv
 python code/main.py --ticket "..."           one ticket, printed step by step
-python code/main.py --retriever hybrid       needs OPENAI_API_KEY
+python code/main.py --retriever hybrid       words and meaning together
 """
 
 from __future__ import annotations
@@ -18,6 +18,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import config
+import embeddings
 import llm
 from pipeline import RetrieverUnavailable, run_pipeline
 from retriever import RETRIEVERS
@@ -59,25 +60,30 @@ def run_csv(source: Path, target: Path, retriever: str) -> None:
     modes = Counter(t["mode"] for t in traces)
     # Kept beside the CSV, so nobody mistakes an offline run for a model run.
     info = {"date": datetime.now(timezone.utc).isoformat(timespec="seconds"), "retriever": retriever, "modes": dict(modes),
-            "model": config.CHAT_MODEL if modes["llm"] else None, "tickets": len(rows),
+            "model": config.provider().model if modes["llm"] else None, "tickets": len(rows),
             "status": dict(Counter(t["result"]["status"] for t in traces))}
     target.with_name(target.stem + "_run.json").write_text(json.dumps(info, indent=2) + "\n", encoding="utf-8")
     print(f"\nWrote {target}  (mode: {', '.join(modes)}, search: {retriever})")
     if modes["offline"]:
-        print("Offline replies quote the best article. Set OPENAI_API_KEY for written answers.")
+        print("Offline replies quote the best article. Set GROQ_API_KEY for written answers.")
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--input", type=Path, default=TICKETS_DIR / "support_tickets.csv")
     ap.add_argument("--output", type=Path, default=TICKETS_DIR / "output.csv")
-    ap.add_argument("--retriever", choices=RETRIEVERS, default="bm25")
+    ap.add_argument("--retriever", choices=RETRIEVERS,
+                    help="default: hybrid, or bm25 if the embedding model can't be loaded")
     ap.add_argument("--ticket", help="triage this one text instead of a CSV")
     ap.add_argument("--subject", default="")
     ap.add_argument("--company", default=None)
     a = ap.parse_args()
     for stream in (sys.stdout, sys.stderr):  # old Windows terminals can't print every character
         stream.reconfigure(errors="replace")
+    if a.retriever is None:
+        a.retriever = "hybrid" if embeddings.available() else "bm25"
+        if a.retriever == "bm25":
+            print("The embedding model can't be loaded, so this run uses keyword search (bm25).", file=sys.stderr)
     try:
         if a.ticket is not None:
             show(run_pipeline(a.ticket, a.subject, a.company, a.retriever))

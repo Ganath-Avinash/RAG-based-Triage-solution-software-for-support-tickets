@@ -127,10 +127,12 @@ def summarise(rows):
 
 
 def current_commit():
-    """The commit being scored, with "+changes" if tracked files were edited."""
+    """The commit being scored, with "+changes" if tracked files were edited.
+    The score files themselves don't count: saving one run must not mark the next."""
     def git(*args):
         return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True).stdout.strip()
-    return git("rev-parse", "--short", "HEAD") + ("+changes" if git("status", "--porcelain", "-uno") else "")
+    return git("rev-parse", "--short", "HEAD") + ("+changes" if git(
+        "status", "--porcelain", "-uno", "--", ".", ":!code/evals/results.json", ":!code/evals/details") else "")
 
 
 def _majority(rows):
@@ -180,7 +182,7 @@ def main():
             sys.exit("Every ticket failed, so nothing was recorded.")
         if not args.no_save:
             append_run(HERE / "results.json", entry)
-            write_details(HERE / "details" / f"{name}_{args.retriever}.csv", rows)
+            write_details(HERE / "details" / f"{name}_{args.retriever}_{entry['mode']}.csv", rows)
 
 
 if __name__ == "__main__":

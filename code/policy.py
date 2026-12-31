@@ -19,7 +19,7 @@ from textutil import fold, tokenize
 # Lowest share of the ticket's meaning that the best articles must contain.
 # Set from the 10 labelled samples: the weakest answerable one scores 0.19.
 MIN_CONFIDENCE = 0.15
-MIN_SIMILARITY = 0.35  # the same idea for embeddings; not tuned on real vectors yet
+MIN_SIMILARITY = 0.68  # the same idea for embeddings: answerable samples score 0.71 or more, others 0.65 or less
 
 HOW_TO = re.compile(r"\b(how (do|can|would|should|to|long)|what (is|are|should|do|happens)|where (can|do|is)|wh?at should|can i|is there)\b")
 
@@ -116,6 +116,12 @@ AFTER: list[Rule] = [
     Rule("no_citation", "The answer cites no article",
          lambda c: c.draft is not None and c.draft["status"] == "replied" and c.draft["request_type"] != "invalid" and not c.draft["cited_ids"],
          "escalated", "The model's answer names no source, so it can't be trusted to come from the help center."),
+    Rule("not_supported", "Most of the answer is not in the articles",
+         lambda c: c.draft is not None and len(c.draft["removed_lines"]) * 2 > c.draft["checked_lines"], "escalated",
+         "A second model compared the answer with the articles and found too little support for it."),
+    Rule("wrong_reader", "The steps are for another kind of user",
+         lambda c: c.draft is not None and not c.draft["customer_can_do_it"], "escalated",
+         "The articles only explain what someone in another role can do, such as a recruiter, so the customer can't follow them."),
     Rule("invented_contact", "The answer has a link or number not in the articles",
          lambda c: c.draft is not None and bool(unsupported_details(c.draft["response"], c.prompt)), "escalated",
          "The model's answer contains a link or phone number that appears in none of the articles."),
@@ -124,8 +130,16 @@ AFTER: list[Rule] = [
 
 def unsupported_details(response: str, prompt: str) -> list[str]:
     """Links, emails and phone numbers in the answer that the prompt never had."""
-    links = [u.rstrip(".,;:)*") for u in re.findall(r"https?://[^\s)\]>]+|[\w.+-]+@[\w-]+\.[\w.-]+", response)]
-    bad = [u for u in links if u not in prompt]
+    links = [u.rstrip(".,;:)*`") for u in re.findall(r"https?://[^\s)\]>]+|[\w.+-]+@[\w-]+\.[\w.-]+", response)]
+
+    def known(link: str) -> bool:
+        if link in prompt or re.match(r"https?://(www\.)?your", link):  # "yourdomain.com" = the customer's own
+            return True
+        # Articles write links as "/support/page.html"; the model may add the article's site in front.
+        site = re.match(r"(https?://[^/]+)(/.+)", link)
+        return bool(site) and f"{site[1]}/" in prompt and f"({site[2]})" in prompt
+
+    bad = [u for u in links if not known(u)]
     prompt_digits = re.sub(r"\D", "", prompt)
     phones = re.findall(r"\+?\d[\d ().-]{7,}\d", re.sub(r"https?://\S+", "", response))
     return bad + [p for p in phones if re.sub(r"\D", "", p) not in prompt_digits]

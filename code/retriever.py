@@ -2,15 +2,13 @@
 
 from __future__ import annotations
 
-import hashlib
 import math
 from collections import Counter, defaultdict
 from functools import lru_cache
 
 import numpy as np
 
-import config
-import llm
+import embeddings
 from corpus import COMPANIES, Chunk, build_chunks
 from router import DISPLAY
 from textutil import surface_matches, tokenize
@@ -94,22 +92,13 @@ def bm25_index(company: str | None) -> BM25:
 
 @lru_cache(maxsize=1)
 def _dense_matrix() -> np.ndarray:
-    """Vectors for all chunks, computed once and then read from disk."""
-    texts = [c.search_text for c in all_chunks()]
-    key = hashlib.sha256("\0".join([config.EMBED_MODEL, *texts]).encode()).hexdigest()[:16]
-    path = config.CACHE_DIR / "embeddings" / f"{key}.npy"
-    if path.exists():
-        return np.load(path)
-    matrix = llm.embed(texts)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    np.save(path, matrix)
-    return matrix
+    return embeddings.embed_corpus([c.search_text for c in all_chunks()])
 
 
 def dense_search(query: str, company: str | None, k: int) -> list[tuple[Chunk, float]]:
     """Exact cosine search. 5,000 vectors take milliseconds: no vector DB needed."""
     chunks = all_chunks()
-    sims = _dense_matrix() @ llm.embed([query])[0]
+    sims = _dense_matrix() @ embeddings.embed_query(query)
     if company:
         sims = np.where([c.company == company for c in chunks], sims, -np.inf)
     order = np.argsort(-sims, kind="stable")[:k]
@@ -150,8 +139,15 @@ def to_hits(ranking: list[tuple[Chunk, float]], terms: list[str]) -> list[dict]:
     ]
 
 
+def warm_up() -> None:
+    """Get dense search ready ahead of the first ticket."""
+    if embeddings.available():
+        _dense_matrix()
+
+
 def usable() -> list[str]:
-    return list(RETRIEVERS) if llm.available() else ["bm25"]
+    """What can be used right now, without waiting for a download."""
+    return list(RETRIEVERS) if embeddings.ready() else ["bm25"]
 
 
 def retrieve(query: str, company: str | None, retriever: str = "bm25", k: int = 10, subject: str = "") -> dict:

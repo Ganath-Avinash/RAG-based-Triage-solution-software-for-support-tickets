@@ -33,7 +33,7 @@ async function start() {
     $("#mode").textContent = he.value.llm_available ? "AI model connected" : "Offline: no AI model connected";
     $("#mode").classList.toggle("off", !he.value.llm_available);
   } else { $("#mode").textContent = "Not connected to the agent"; $("#mode").classList.add("off"); }
-  drawMethods();
+  drawMethods(usable.includes("hybrid") ? "hybrid" : "bm25");
   if (sa.status === "fulfilled" && sa.value.length) { SAMPLES = sa.value; fillSamples(); }
   else {
     $("#sample").replaceChildren(h("option", { value: "" }, "Samples are not available")); $("#sample").disabled = true;
@@ -41,12 +41,11 @@ async function start() {
   }
 }
 
-function drawMethods() {
-  const old = $("input[name=method]:checked")?.value || "bm25";
+function drawMethods(old = "bm25") {
   $("#methods").replaceChildren(...["bm25", "dense", "hybrid"].map((k) => {
     const ok = usable.includes(k);
     return h("label", { class: ok ? "" : "no" }, h("input", { type: "radio", name: "method", value: k, disabled: !ok, checked: ok && k === old }),
-      h("span", {}, h("b", {}, `${METHOD[k].name} (${METHOD[k].tech})`), h("small", {}, ok ? METHOD[k].about : "Needs an OpenAI key on the server.")));
+      h("span", {}, h("b", {}, `${METHOD[k].name} (${METHOD[k].tech})`), h("small", {}, ok ? METHOD[k].about : "The meaning model is still loading, or could not be downloaded.")));
   }));
 }
 
@@ -153,7 +152,7 @@ $("#compare-form").onsubmit = async (e) => {
       h("blockquote", { class: "paper", tabindex: "0", "aria-label": "Ticket text" }, s.issue.trim()),
       st.skipped ? h("p", { class: "notice" }, `The search did not run for this ticket. Reason: ${st.skipped}.`)
         : full ? rankings(d.lists, 5, "h2") : h("div", {},
-          h("p", { class: "notice" }, "Only word match is available right now. Meaning match and the merged list need an OpenAI key on the server. Add the key, restart, and all three lists appear here."),
+          h("p", { class: "notice" }, "Only word match is available right now. Meaning match and the merged list need a small model that the server downloads the first time. Reload this page in a minute. If they stay off, check the server's internet connection."),
           h("h2", {}, "Word match (BM25)"), hitList(d.lists?.bm25 || [], "bm25", 1)));
     out.querySelectorAll(".cue").forEach((x) => x.classList.add("on"));
     say(st.skipped ? "The search did not run." : `Search finished. ${plural(full ? 3 : 1, "list")} shown.`);
