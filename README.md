@@ -1,5 +1,7 @@
 # Support ticket triage with RAG
 
+[![CI](https://github.com/Ganath-Avinash/RAG-based-Triage-solution-software-for-support-tickets/actions/workflows/ci.yml/badge.svg)](https://github.com/Ganath-Avinash/RAG-based-Triage-solution-software-for-support-tickets/actions/workflows/ci.yml)
+
 An agent that reads a customer's support ticket, finds the right help article, and then either answers or hands the ticket to a person. It covers three help centers (HackerRank, Claude and Visa) and uses nothing but their 770 articles. A website shows every step it takes.
 
 ![A ticket going through the six steps](ui/screenshots/walkthrough.gif)
@@ -197,6 +199,14 @@ data/        the help articles
 support_tickets/  the tickets, output.csv and output_run.json (how that output was made)
 ```
 
+## My role and how I used AI
+
+A solo project by [Ganath Avinash](https://github.com/Ganath-Avinash). I took on the challenge, set what the agent had to do, and decided what to fix after each round of tests. [Claude Code](https://www.anthropic.com/claude-code) wrote the code, and Claude also wrote the test tickets with their labels and graded the replies. The results above say where that makes a test less strict.
+
 ## Background
 
-The task and data come from the HackerRank Orchestrate challenge (May 2026): see [`problem_statement.md`](problem_statement.md). This was built after the challenge ended, as practice, with Claude Code writing the code.
+The task and data come from the HackerRank Orchestrate challenge (May 2026): see [`problem_statement.md`](problem_statement.md). This was built after the challenge ended, as practice.
+
+## Licence
+
+The code is under the [MIT licence](LICENSE). It does not cover the help articles in `data/`, the challenge files (`problem_statement.md`, `evalutation_criteria.md`, `AGENTS.md`) or the tickets supplied with the challenge. Those belong to their owners.
