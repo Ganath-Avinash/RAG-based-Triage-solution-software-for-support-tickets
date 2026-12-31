@@ -95,6 +95,19 @@ def run_pipeline(
         confidence=found["confidence"], similarity=found["similarity"], llm=llm_on,
     )
     rule = policy.decide(policy.BEFORE, case)
+    if llm_on and (rule is None or rule.id not in ("harmful", "only_injection", "courtesy")):
+        # Without a company the hits come from all three help centers and hint at nothing.
+        titles = list(dict.fromkeys(h["title"] for h in final[: generator.CONTEXT_CHUNKS])) if key else []
+        try:
+            read = llm.sort_ticket(generator.clean_tags(report.clean_text), name, titles)
+        except llm.LLMUnavailable as e:
+            stages.items[2]["data"]["situation_error"] = str(e)  # the wording rules decide instead
+        else:
+            case.situation, case.staff_must_act = read["situation"], read["next_step_by"] == "our staff"
+            stages.items[2]["data"].update(situation=read["situation"], next_step_by=read["next_step_by"], situation_why=read["why"])
+            if case.situation == "question" and case.staff_must_act and key:
+                case.situation = "case_work"  # the two answers disagree, so the careful one counts
+            rule = policy.decide(policy.BEFORE, case)
     if rule is None and not final:
         rule = next(r for r in policy.BEFORE if r.id == "low_confidence")
     context = final[: generator.CONTEXT_CHUNKS]

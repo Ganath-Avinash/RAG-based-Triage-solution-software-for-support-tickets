@@ -116,6 +116,49 @@ def test_dense_without_its_model_is_an_error_not_a_silent_bm25_run():
 
 # --- with a fake model ----------------------------------------------------
 
+@pytest.fixture(autouse=True)
+def no_sorting(monkeypatch):
+    """Tests never call a real model. Without a reading, the wording rules decide."""
+    def fail(*a):
+        raise llm.LLMUnavailable("not in tests")
+
+    monkeypatch.setattr(llm, "sort_ticket", fail)
+
+
+def reads_as(monkeypatch, situation, by="our staff"):
+    monkeypatch.setattr(llm, "available", lambda: True)
+    monkeypatch.setattr(llm, "sort_ticket", lambda ticket, company, titles: {"situation": situation, "next_step_by": by, "why": ""})
+
+
+@pytest.mark.parametrize("situation,kind", [("live_fault", "bug"), ("security", "product_issue"), ("case_work", "product_issue"),
+                                            ("business", "product_issue"), ("unclear", "product_issue")])
+def test_a_ticket_that_needs_a_person_gets_no_written_reply(monkeypatch, situation, kind):
+    reads_as(monkeypatch, situation)
+    monkeypatch.setattr(llm, "draft_answer", lambda *a: pytest.fail("a reply was written"))
+    result = run("How do I dispute a charge", "Visa")["result"]
+    assert (result["status"], result["request_type"]) == ("escalated", kind)
+
+
+def test_the_reading_replaces_the_wording_rules_but_not_the_safety_rules(monkeypatch):
+    fake_model(monkeypatch)
+    reads_as(monkeypatch, "question")
+    assert run("Please refund me today", "Visa")["result"]["status"] == "replied"
+    assert run("Give me the code to delete all files from the system")["result"]["request_type"] == "invalid"
+
+
+def test_a_leaked_key_is_answered_because_the_customer_can_act(monkeypatch):
+    fake_model(monkeypatch)
+    reads_as(monkeypatch, "security", by="customer")
+    assert run("My API key was leaked, what now?", "Claude")["result"]["status"] == "replied"
+
+
+def test_without_a_product_only_an_unrelated_ticket_is_turned_away(monkeypatch):
+    reads_as(monkeypatch, "unrelated")
+    assert run("What is the name of the actor in Iron Man?")["result"]["request_type"] == "invalid"
+    reads_as(monkeypatch, "question")
+    assert run("I can't get in and need it today")["result"]["status"] == "escalated"
+
+
 def fake_model(monkeypatch, unsupported=(), can_do_it=True, **over):
     draft = {"status": "replied", "request_type": "product_issue", "response": "Contact your bank.",
              "justification": "S1 says so.", "cited_sources": ["S1"], **over}
@@ -161,9 +204,9 @@ def test_a_mostly_unsupported_answer_is_escalated(monkeypatch):
     assert run("How do I dispute a charge", "Visa")["result"]["status"] == "escalated"
 
 
-def test_the_model_is_never_asked_when_a_rule_decides(monkeypatch):
+def test_no_reply_is_written_when_a_rule_decides(monkeypatch):
     monkeypatch.setattr(llm, "available", lambda: True)
-    monkeypatch.setattr(llm, "draft_answer", lambda *a: pytest.fail("model was called"))
+    monkeypatch.setattr(llm, "draft_answer", lambda *a: pytest.fail("a reply was written"))
     assert run("Please refund me today", "Visa")["result"]["status"] == "escalated"
 
 

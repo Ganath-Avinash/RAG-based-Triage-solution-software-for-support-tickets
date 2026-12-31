@@ -173,7 +173,7 @@ const scenes = {
 export function renderScene(key, trace) {
   const s = stageOf(trace, key), meta = STAGES.find((x) => x.key === key);
   const kids = s.skipped && !(key === "generate" && s.data?.prompt)
-    ? [h("p", { class: "notice", cue: 1 }, ruledOut(s) ? "Nothing was written here, and no AI model was called. When a rule decides first, a draft would be wasted. The next step shows the rule." : `This step did not run. Reason: ${words(s.skipped)}.`)]
+    ? [h("p", { class: "notice", cue: 1 }, ruledOut(s) ? "Nothing was written here. When a rule decides first, a draft would be wasted. The next step shows the rule." : `This step did not run. Reason: ${words(s.skipped)}.`)]
     : scenes[key](s.data || {}, trace).filter(Boolean);
   return h("div", { class: `scene scene-${key}` },
     h("p", { class: "did" }, summary(key, trace)),

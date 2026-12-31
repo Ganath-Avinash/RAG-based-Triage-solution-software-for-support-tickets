@@ -3,10 +3,12 @@
     python code/evals/run.py --retriever bm25              # all sets
     python code/evals/run.py --retriever hybrid --set tickets --no-save
 
-Three sets, never merged:
+Four sets, never merged:
   sample   10 tickets with the official labels from the starter kit
   tickets  29 tickets labelled by Claude (its judgement, not official answers)
-  fresh    30 tickets written and labelled by Claude after the agent was finished
+  fresh    30 tickets written and labelled by Claude after the agent was finished,
+           then used to fix how it escalates
+  fresh2   30 more, committed before that fix
 """
 import argparse
 import csv
@@ -20,7 +22,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 TICKETS = ROOT / "support_tickets"
-SETS = {"sample": "official", "tickets": "claude", "fresh": "claude"}  # name -> who labelled it
+SETS = {"sample": "official", "tickets": "claude", "fresh": "claude", "fresh2": "claude"}  # name -> who labelled it
 RETRIEVERS = ("bm25", "dense", "hybrid")
 AREA_ALIASES = {"hackerrank_community": "community", "privacy_and_legal": "privacy"}
 
@@ -55,8 +57,8 @@ def load_set(name):
                  "request_type": r["Request Type"], "gold_docs": d["gold_docs"]}
                 for r, d in zip(rows, _read(HERE / "sample_gold_docs.csv"), strict=True)]
     else:
-        rows = _read(HERE / "fresh_tickets.csv" if name == "fresh" else TICKETS / "support_tickets.csv")
-        gold = _read(HERE / ("fresh_gold.csv" if name == "fresh" else "gold.csv"))
+        rows = _read(HERE / f"{name}_tickets.csv" if name.startswith("fresh") else TICKETS / "support_tickets.csv")
+        gold = _read(HERE / (f"{name}_gold.csv" if name.startswith("fresh") else "gold.csv"))
     out = []
     for r, g in zip(rows, gold, strict=True):
         company = r["Company"].strip()
@@ -81,7 +83,13 @@ def score_ticket(gold, trace, retriever):
     return {"gold": gold, "mode": trace["mode"], "rank": rank, "error": None,
             "top_hit": hits[0]["id"] if hits else "", "status": _label(result["status"]),
             "area": canonical_area(result.get("product_area")), "type": _label(result["request_type"]),
-            "decided_by": _decided_by(trace), "response": result.get("response", "")}
+            "decided_by": _decided_by(trace), "unsorted": _unsorted(trace), "response": result.get("response", "")}
+
+
+def _unsorted(trace):
+    """True if the sorting model should have read the ticket but failed, so the wording rules stepped in."""
+    route = next((s for s in trace["stages"] if s["name"] == "route"), {})
+    return "situation_error" in (route.get("data") or {})
 
 
 def _decided_by(trace):
@@ -144,6 +152,7 @@ def summarise(rows):
         "should_escalate": len(escalate),
         "missed_escalations": sum(r["status"] != "escalated" for r in escalate),
         "unneeded_escalations": sum(r["status"] == "escalated" for r in rows if r["gold"]["status"] == "replied"),
+        "unsorted": sum(r.get("unsorted", False) for r in rows),
         "errors": sum(r["error"] is not None for r in rows),
     }
 
