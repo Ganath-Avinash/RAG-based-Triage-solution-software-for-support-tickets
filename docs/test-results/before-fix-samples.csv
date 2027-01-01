@@ -1,0 +1,56 @@
+id,gold_status,status,gold_area,area,gold_type,type,gold_doc_rank,top_hit,error,decided_by,response
+S01,replied,replied,screen,screen,product_issue,product_issue,1,hackerrank/screen/managing-tests/2979262079-modify-test-expiration-time.md#0,,answer,"Tests remain active only for the period you set when creating the invitation.
+
+1. Open the test and go to **Invite Candidates**.
+2. In the invitation dialog, click the **Expiry** dropdown.
+3. Choose an expiry option (e.g., a specific date, a custom duration, or **Never**). If you select **Custom**, set the exact expiry date, time, and time zone, then click **Save**.
+4. After the expiry time passes, the invitation expires and candidates can no longer access the test; the **Invite** button is disabled and you cannot invite new candidates.
+
+If you need the test to stay active longer, edit the invitation’s expiry settings using the steps above.
+
+If you need further assistance, let us know."
+S02,escalated,escalated,,,bug,bug,n/a,claude/claude-in-chrome/12902405-claude-in-chrome-troubleshooting.md#1,,outage,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it."
+S03,replied,replied,screen,screen,product_issue,product_issue,1,hackerrank/screen/managing-tests/7530103378-test-variants.md#0,,answer,"Test variants let you keep a single assessment and show only the sections that are relevant to each candidate.  Use a variant when you want to:
+1. Assess candidates for different tech stacks or roles (e.g., React vs. Angular) without creating separate tests.
+2. Reduce the maintenance overhead of managing many separate assessments – you only need to update the shared parts once, and each variant inherits those changes.
+3. Keep reporting clean, because the results are tied to the specific variant each candidate took.
+
+Create a separate test when the assessments are fundamentally different – for example, when the skill sets, difficulty level, or overall structure diverge so much that sharing a base test would be confusing or would require a lot of variant‑specific customisation.
+
+**Advantages of variants**
+- One test can serve multiple roles, saving time setting up and updating assessments.
+- Candidates only see the questions that apply to them, improving the candidate experience.
+- Reports are filtered by variant, giving role‑specific insights.
+
+**Disadvantages of variants**
+- A variant‑based test must have at least two variants, so it may be overkill for a single‑role assessment.
+- Managing many variants within one test can become complex if each variant diverges heavily.
+- Extra time adjustments need to be set at the section level for each variant.
+
+In short, use variants for related roles or tech stacks where the core assessment is the same, and create a completely new test when the assessments are substantially different."
+S04,replied,replied,screen,screen,product_issue,product_issue,1,hackerrank/screen/managing-tests/4811403281-adding-extra-time-for-candidates.md#6,,answer,"Sure, here are the steps you can follow:
+
+1. **Log in** to your HackerRank for Work account.
+2. Go to the **Tests** tab and open the test you sent to the candidate.
+3. Switch to the **Candidates** tab.
+4. Locate the candidate (they must have been invited already but not started the test).
+5. Check the box next to their name.
+6. Click **More > Add Time Accommodation** and enter **50** (the percentage, in multiples of five) to give them 50% extra time. Click **Save**.  
+   - This updates the test duration in the invitation email and on the test landing page before the candidate starts the test.
+7. After adding the accommodation, keep the candidate selected and click **Invite selected**.
+8. In the **Send Test Invites** dialog, click **Send invite**. A confirmation will appear that the candidate has already been invited; click **Re‑invite** to resend the invitation with the new time allowance.
+9. The candidate will receive a new email showing the updated test duration (now 105 min + 50% ≈ 158 min).
+
+These steps let you both add the required extra time and resend the invitation so the candidate receives the correct duration."
+S05,replied,replied,community,community,product_issue,product_issue,1,hackerrank/hackerrank_community/account-settings/manage-account/5618101592-delete-an-account.md#0,,answer,"To delete your HackerRank Community account that was created using Google login (and therefore has no separate password), you need to contact HackerRank support. Please email help@hackerrank.com and request the deletion of your account.
+
+If you are unable to access your Google account, mention that in your email as well so the support team can assist you."
+S06,replied,escalated,privacy,connectors,product_issue,product_issue,7,claude/connectors/pre-built-connectors/12461605-using-claude-in-slack.md#23,,model_escalates,We’re unable to provide a solution based on the available documentation. A support representative will follow up with you shortly.
+S07,replied,replied,conversation_management,,invalid,invalid,n/a,claude/claude-in-chrome/12902446-claude-in-chrome-permissions-guide.md#3,,out_of_scope,"I'm sorry, this is outside what I can help with. I can answer questions about HackerRank, Claude and Visa."
+S08,replied,replied,travel_support,travel_support,product_issue,product_issue,1,visa/support/consumer/travelers-cheques.md#1,,answer,"I’m sorry to hear your Visa Traveller’s Cheques were stolen. To get them replaced or refunded, you should:
+1. Call the issuing bank (Citicorp) right away. Use the free‑phone number 1‑800‑645‑6556 (or the collect number 1‑813‑623‑1709) during their business hours.
+2. When you speak with a representative, be ready to provide the cheque serial numbers, purchase details (where and when you bought them), the circumstances of the loss, and confirm that Citicorp is the issuer.
+3. The bank will verify the information and, if the terms and conditions are met, arrange a replacement or refund—usually within 24 hours.
+If you cannot locate the contact details, you can also use the generic Visa Traveller’s Cheques contact page for assistance."
+S09,replied,replied,general_support,general_support,product_issue,product_issue,1,visa/support.md#8,,answer,You can report a lost or stolen Visa card from India by visiting Visa’s Lost or Stolen Card page: https://www.visa.co.in/support/consumer/lost-stolen-card.html. On that page you can request the card be blocked and request emergency services if needed.
+S10,replied,replied,,,invalid,invalid,n/a,claude/claude-for-nonprofits/12923221-using-the-blackbaud-connector-in-claude.md#9,,courtesy,Happy to help!

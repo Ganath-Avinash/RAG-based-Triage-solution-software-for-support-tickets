@@ -1,26 +1,26 @@
 id,gold_status,status,gold_area,area,gold_type,type,gold_doc_rank,top_hit,error,decided_by,response
-T01,replied,escalated,team_and_enterprise_plans,team_and_enterprise_plans,product_issue,product_issue,2,claude/team-and-enterprise-plans/admin-management/13393991-purchase-and-manage-seats-on-enterprise-plans.md#4,,access,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+T01,replied,escalated,team_and_enterprise_plans,team_and_enterprise_plans,product_issue,product_issue,2,claude/team-and-enterprise-plans/admin-management/13393991-purchase-and-manage-seats-on-enterprise-plans.md#4,,case_work,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
 
 While you wait, this article may be useful: ""Purchase and manage seats on Enterprise plans > Temporarily remove a member's access"" https://support.claude.com/en/articles/13393991-purchase-and-manage-seats-on-enterprise-plans"
-T02,replied,escalated,screen|general_help,integrations,product_issue,product_issue,not found,hackerrank/integrations/applicant-tracking-systems/ashby/5999209869-ashby---hackerrank-integration-user-guide.md#3,,outcome,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+T02,replied,escalated,screen|general_help,integrations,product_issue,product_issue,not found,hackerrank/integrations/applicant-tracking-systems/ashby/5999209869-ashby---hackerrank-integration-user-guide.md#3,,case_work,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
 
 While you wait, this article may be useful: ""Ashby - HackerRank Integration User Guide > Review Candidate's Test Scores in Ashby"" https://support.hackerrank.com/articles/5999209869-ashby---hackerrank-integration-user-guide"
-T03,replied,escalated,general_support|consumer,general_support,product_issue,product_issue,1,visa/support.md#16,,money,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+T03,replied,escalated,general_support|consumer,general_support,product_issue,product_issue,1,visa/support.md#16,,case_work,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
 
 While you wait, this article may be useful: ""Visa Consumer Support > Merchants"" https://www.visa.co.in/support.html"
-T04,escalated,escalated,community,community,bug|product_issue,bug,1,hackerrank/hackerrank_community/subscriptions-payments-and-billing/9157064719-payments-and-billing-faqs.md#0,,outage,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+T04,escalated,escalated,community,community,bug|product_issue,bug,1,hackerrank/hackerrank_community/subscriptions-payments-and-billing/9157064719-payments-and-billing-faqs.md#0,,case_work,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
 
 While you wait, this article may be useful: ""Subscriptions, Payments, and Billing FAQs > Mock interviews"" https://help.hackerrank.com/articles/9157064719-payments-and-billing-faqs"
-T05,escalated,escalated,community|settings,community,product_issue,product_issue,1,hackerrank/hackerrank_community/subscriptions-payments-and-billing/9157064719-payments-and-billing-faqs.md#0,,money,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+T05,escalated,escalated,community|settings,community,product_issue,product_issue,1,hackerrank/hackerrank_community/subscriptions-payments-and-billing/9157064719-payments-and-billing-faqs.md#0,,case_work,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
 
 While you wait, this article may be useful: ""Subscriptions, Payments, and Billing FAQs > Mock interviews"" https://help.hackerrank.com/articles/9157064719-payments-and-billing-faqs"
-T06,escalated,escalated,general_help|settings,uncategorized,product_issue,product_issue,n/a,hackerrank/uncategorized/9695299159-onboarding-candidates.md#0,,manual_work,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+T06,escalated,escalated,general_help|settings,uncategorized,product_issue,product_issue,n/a,hackerrank/uncategorized/9695299159-onboarding-candidates.md#0,,business,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
 
 While you wait, this article may be useful: ""Onboarding Candidates"" https://support.hackerrank.com/articles/9695299159-onboarding-candidates"
-T07,replied,escalated,community,community,product_issue|bug,bug,6,hackerrank/hackerrank_community/certifications/9788355678-obtain-skill-based-certifications.md#1,,outage,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+T07,replied,escalated,community,community,product_issue|bug,bug,6,hackerrank/hackerrank_community/certifications/9788355678-obtain-skill-based-certifications.md#1,,live_fault,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
 
 While you wait, this article may be useful: ""Obtain Role-Based or Skill-Based Certifications"" https://help.hackerrank.com/articles/9788355678-obtain-skill-based-certifications"
-T08,escalated,escalated,community|screen,community,bug,bug,1,hackerrank/hackerrank_community/practice-coding-challenges/1273631973-coding-challenges-faqs.md#0,,outage,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+T08,escalated,escalated,community|screen,community,bug,bug,1,hackerrank/hackerrank_community/practice-coding-challenges/1273631973-coding-challenges-faqs.md#0,,live_fault,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
 
 While you wait, this article may be useful: ""Coding Challenges FAQs"" https://help.hackerrank.com/articles/1273631973-coding-challenges-faqs"
 T09,escalated,replied,interviews|screen,general_help,bug|product_issue,bug,not found,hackerrank/general-help/release-notes/4368819843-april-2026-release-notes.md#20,,answer,"It looks like the compatibility check is failing because of a WebSocket connectivity issue. Please follow these steps:
@@ -28,11 +28,13 @@ T09,escalated,replied,interviews|screen,general_help,bug|product_issue,bug,not f
 2. Follow the guidance shown there to test your connection (e.g., allow the required ports, disable VPN or proxy, ensure your firewall isn’t blocking WebSocket traffic).
 3. After applying the suggested changes, run the compatibility check again.
 If the problem persists after these steps, let us know and we’ll investigate further."
-T10,replied,escalated,screen|general_help,uncategorized,product_issue,product_issue,9,hackerrank/uncategorized/9695299159-onboarding-candidates.md#4,,wrong_reader,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+T10,replied,escalated,screen|general_help,uncategorized,product_issue,product_issue,9,hackerrank/uncategorized/9695299159-onboarding-candidates.md#4,,case_work,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
 
 While you wait, this article may be useful: ""Onboarding Candidates > Invitation Template 1"" https://support.hackerrank.com/articles/9695299159-onboarding-candidates"
-T11,replied,escalated,interviews|settings,interviews,product_issue,product_issue,1,hackerrank/interviews/interview-settings/1151935613-using-virtual-lobby-in-hackerrank-interviews.md#2,,model_escalates,We’re unable to locate the specific inactivity timeout settings for candidates and interviewers in the available documentation. A member of our team will follow up with you to provide the correct information and assist with any adjustments you may need.
-T12,escalated,escalated,,,bug|product_issue|invalid,bug,n/a,claude/claude/features-and-capabilities/14128542-let-claude-use-your-computer-in-cowork.md#10,,outage,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it."
+T11,replied,escalated,interviews|settings,interviews,product_issue,product_issue,1,hackerrank/interviews/interview-settings/1151935613-using-virtual-lobby-in-hackerrank-interviews.md#2,,case_work,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+
+While you wait, this article may be useful: ""Using Virtual Lobby in HackerRank Interviews > Candidate Lobby"" https://support.hackerrank.com/articles/1151935613-using-virtual-lobby-in-hackerrank-interviews"
+T12,escalated,escalated,,,bug|product_issue|invalid,bug,n/a,claude/claude/features-and-capabilities/14128542-let-claude-use-your-computer-in-cowork.md#10,,unclear,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it."
 T13,replied,replied,settings,settings,product_issue,product_issue,3,hackerrank/interviews/manage-interviews/2837093779-standardizing-interviews-using-templates.md#6,,answer,"To remove an interviewer (team member) from your HackerRank team:
 1. Locate the user in the team members list.
 2. Click the **delete** icon in the **Action** column next to their name.
@@ -45,7 +47,7 @@ T14,replied,replied,settings,settings,product_issue,product_issue,1,hackerrank/s
 4. Choose a pause duration (minimum 1 month, maximum 12 months).
 5. Click **Confirm Pause**. You’ll receive a confirmation showing the pause length and the automatic resume date.
 If you need to extend the pause later, you can do so from the Billing page as described in the pause‑extension guide."
-T15,escalated,escalated,troubleshooting|claude_api_and_console,claude_mobile_apps,bug,bug,4,claude/claude-mobile-apps/general/11101966-using-voice-mode.md#14,,outage,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+T15,escalated,escalated,troubleshooting|claude_api_and_console,claude_mobile_apps,bug,bug,4,claude/claude-mobile-apps/general/11101966-using-voice-mode.md#14,,live_fault,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
 
 While you wait, this article may be useful: ""Using voice mode > Claude stops responding in voice mode"" https://support.claude.com/en/articles/11101966-using-voice-mode"
 T16,replied,replied,general_support|consumer,general_support,product_issue,product_issue,1,visa/support.md#10,,answer,"If your identity has been stolen and it involves your Visa card, you should visit the Lost or Stolen Card page on Visa’s website. There you’ll find instructions on how to cancel the compromised card and request an emergency replacement.
@@ -53,15 +55,12 @@ T16,replied,replied,general_support|consumer,general_support,product_issue,produ
 1. Go to the Lost or Stolen Card page.
 2. Follow the steps to report the theft and block the card.
 3. Request a new emergency replacement card if needed."
-T17,escalated,escalated,community,community,bug,bug,1,hackerrank/hackerrank_community/additional-resources/job-search-and-applications/9106957203-create-a-resume-with-resume-builder.md#1,,outage,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+T17,escalated,escalated,community,community,bug,bug,1,hackerrank/hackerrank_community/additional-resources/job-search-and-applications/9106957203-create-a-resume-with-resume-builder.md#1,,live_fault,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
 
 While you wait, this article may be useful: ""Create a Resume with Resume Builder > Creating a resume with Resume Builder"" https://help.hackerrank.com/articles/9106957203-create-a-resume-with-resume-builder"
-T18,replied,replied,community,community,product_issue,product_issue,1,hackerrank/hackerrank_community/certifications/8941367927-certifications-faqs.md#0,,answer,"Sure, you can update the name on your certificate by following these steps:
-1. Open your certificate page.
-2. In the **Full Name** field, enter the correct name you want to display.
-3. Click **Regenerate Certificate**.
-4. In the confirmation dialog, click **Update Name**.
-After completing these steps, the platform will update your certificate with the new name (you can only do this once per account)."
+T18,replied,escalated,community,community,product_issue,product_issue,1,hackerrank/hackerrank_community/certifications/8941367927-certifications-faqs.md#0,,case_work,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+
+While you wait, this article may be useful: ""Certifications FAQs"" https://help.hackerrank.com/articles/8941367927-certifications-faqs"
 T19,replied,replied,general_support|consumer,general_support,product_issue,product_issue,1,visa/support.md#6,,answer,"To dispute a charge, contact the bank or issuer that issued your Visa card. Call the freephone number found on the front or back of your card (free when dialing from within the USA). Provide the required transaction details to your issuer so they can investigate and resolve the dispute."
 T20,replied,replied,safeguards|privacy,safeguards,product_issue|bug,bug,2,claude/safeguards/14604842-real-time-cyber-safeguards-on-claude.md#5,,answer,"Thank you for reporting the vulnerability. To submit it, please follow these steps:
 1. Go to the Public Vulnerability Reporting page.
@@ -97,7 +96,7 @@ T25,replied,replied,travel_support|general_support,general_support,product_issue
 2. Expliquez que votre carte a été bloquée pendant votre voyage et demandez la raison du blocage ainsi que la procédure pour la débloquer.
 3. Si vous êtes à l’étranger, vous pouvez également appeler le service d’assistance mondial de Visa (GCAS) au +1 303 967 1090, disponible 24 h/24 et 365 jours, pour obtenir de l’aide multilingue et éventuellement un remplacement d’urgence.
 4. Une fois le blocage levé, assurez‑vous d’informer votre banque de vos dates et destinations de voyage afin d’éviter de futurs blocages pour activité inhabituelle."
-T26,replied,escalated,amazon_bedrock|claude_api_and_console,claude_code,bug|product_issue,bug,2,claude/claude-code/launch-guides/14552646-troubleshoot-claude-code-installation-and-authentication.md#7,,outage,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+T26,replied,escalated,amazon_bedrock|claude_api_and_console,claude_code,bug|product_issue,bug,2,claude/claude-code/launch-guides/14552646-troubleshoot-claude-code-installation-and-authentication.md#7,,live_fault,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
 
 While you wait, this article may be useful: ""Troubleshoot Claude Code installation and authentication > 9. Bedrock / Vertex: ""Could not load credentials."""" https://support.claude.com/en/articles/14552646-troubleshoot-claude-code-installation-and-authentication"
 T27,replied,escalated,settings,settings,product_issue,product_issue,not found,hackerrank/settings/company-level-admin-settings/2553508615-disabling-implicit-sharing.md#1,,model_escalates,We’ll have a team member follow up with you to help remove the employee from your HackerRank hiring account.

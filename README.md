@@ -56,31 +56,35 @@ The agent can only write or hand over. It has no way to move money or change an 
 
 ## Real results
 
-**In short: a first test showed that the agent answered 7 of 13 new tickets that needed a person. That was fixed on 31 December 2026. On 30 other new tickets it then handed over all 15 that needed a person, and answered 13 of the 15 it should.**
+**In short: a first test showed that the agent often answered tickets that needed a person, so that was fixed on 31 December 2026. On the same 30 new tickets, the old version handed over 8 of the 15 that needed a person, and the new one all 15. The price: it also hands over more tickets that it could have answered.**
 
 ### After the fix: handing over
 
-| With the AI model, hybrid search | Before, first 30 new tickets | After, second 30 new tickets |
-|---|---|---|
-| Right decision overall | 70% (21 of 30) | **93%** (28 of 30) |
-| Needed a person, and got one | 46% (6 of 13) | **100%** (15 of 15) |
-| Should get a reply, and did | 88% (15 of 17) | 87% (13 of 15) |
+All with the AI model and hybrid search. The new version ran on 1 January 2027.
+
+| | 30 new tickets, old version | 30 new tickets, new version | 29 challenge tickets, old | 29 challenge tickets, new |
+|---|---|---|---|---|
+| Right decision overall | 73% (22 of 30) | **93%** (28 of 30) | **66%** (19 of 29) | 62% (18 of 29) |
+| Needed a person, and got one | 8 of 15 | **15 of 15** | 7 of 9 | 7 of 9 |
+| Should get a reply, and did | **14 of 15** | 13 of 15 | **12 of 20** | 11 of 20 |
+
+On the 10 official samples both versions get 9 right.
 
 **What was wrong.** The agent asked "is there an article about this?" and never "does this need a person?". There is almost always a related article, so it replied. **What changed.** A small model now sorts each ticket first, by situation and by who can take the next step. Outages, break-ins, wrong records, contracts and unclear tickets go to a person, and no reply is written.
 
 Read these numbers with care:
 
-- **The two columns are different tickets.** The old version has not yet been run with the AI model on the second set. Offline, both versions ran on it: the new wording rules catch 4 of 15, the old ones 2 of 15. So **without an AI model the agent is still not safe at handing over.**
-- **The second set is not fully blind.** Claude wrote it, with its labels, before the fix, and then wrote the fix. It was not used for tuning, but its author knew it. Tickets from someone else would be a harder test.
-- **One of the 15 was caught by a wording rule**, because the free limit of the sorting model ran out on the last ticket.
-- **It now errs on the careful side.** The two mistakes are a question about dead links in Claude's answers and one practice challenge that never loads. While building the fix, a request to correct the name on a certificate was also handed over, although the articles explain it.
+- **It did not help on the challenge tickets.** The new version scores one ticket lower there, and below the 69% that always replying would give. Most of its mistakes are demands the company can't meet, such as "make Visa refund me" or "raise my score". The labels want a reply that says who can help, and the agent hands them over.
+- **Without an AI model the agent is still not safe at handing over.** Offline, the new wording rules catch 4 of the 15 new tickets that need a person, the old ones 2.
+- **The 30 new tickets are not fully blind.** Claude wrote them, with their labels, before the fix, and then wrote the fix. They were not used for tuning, but their author knew them. Tickets from someone else would be a harder test.
+- **It errs on the careful side.** The two mistakes on the new tickets are a question about dead links in Claude's answers and one practice challenge that never loads. It also hands over a request to correct the name on a certificate, although the articles explain how.
 - The free Groq plan lets the sorting model read about two tickets a minute.
 
-Proof: [every ticket and reply](code/evals/details/fresh2_hybrid_llm.csv), [the tickets](code/evals/fresh2_tickets.csv), [the labels](code/evals/fresh2_gold.csv).
+Proof, with every ticket and reply: 30 new tickets [old](docs/test-results/before-fix-second-new-tickets.csv) and [new](code/evals/details/fresh2_hybrid_llm.csv), 29 challenge tickets [old](docs/test-results/before-fix-challenge-tickets.csv) and [new](code/evals/details/tickets_hybrid_llm.csv), 10 samples [new](code/evals/details/sample_hybrid_llm.csv). Also [the 30 new tickets](code/evals/fresh2_tickets.csv), [the labels](code/evals/fresh2_gold.csv).
 
 ## Results before the fix
 
-Everything below was measured earlier on 31 December 2026 with 69 labelled tickets, all on the version before the fix. The search and the writing have not changed since.
+Everything below was measured on 31 December 2026 with 69 labelled tickets, all on the version before the fix. The "30 new tickets" here are the first set, which the fix was later built with, not the 30 above. The search and the writing have not changed since.
 
 ### The three test sets
 
@@ -160,7 +164,7 @@ Hybrid is the best, or one ticket behind the best, in every row. Measured offlin
 | What | Where |
 |---|---|
 | Every run, with date, version and all scores | [`results.json`](code/evals/results.json) |
-| Every ticket with the AI model: right decision, agent's decision, the rule behind it, and the full reply | [30 new](code/evals/details/fresh_hybrid_llm.csv), [29 challenge](code/evals/details/tickets_hybrid_llm.csv), [10 samples](code/evals/details/sample_hybrid_llm.csv) |
+| Every ticket with the AI model: right decision, agent's decision, the rule behind it, and the full reply | [30 new](code/evals/details/fresh_hybrid_llm.csv), [29 challenge](docs/test-results/before-fix-challenge-tickets.csv), [10 samples](docs/test-results/before-fix-samples.csv) |
 | The 30 new tickets and their labels | [tickets](code/evals/fresh_tickets.csv), [labels](code/evals/fresh_gold.csv) |
 | Code tests: 71 of 71 passed, run after the fix | [`unit-tests.txt`](docs/test-results/unit-tests.txt) |
 | Website tests: 10 of 10 passed | [`website-tests.txt`](docs/test-results/website-tests.txt) |
