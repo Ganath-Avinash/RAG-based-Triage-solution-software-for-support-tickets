@@ -9,7 +9,7 @@ S01,replied,replied,screen,screen,product_issue,product_issue,1,hackerrank/scree
 If you need the test to stay active longer, edit the invitation’s expiry settings using the steps above.
 
 If you need further assistance, let us know."
-S02,escalated,escalated,,,bug,bug,n/a,claude/claude-in-chrome/12902405-claude-in-chrome-troubleshooting.md#1,,outage,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it."
+S02,escalated,escalated,,,bug,bug,n/a,claude/claude-in-chrome/12902405-claude-in-chrome-troubleshooting.md#1,,live_fault,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it."
 S03,replied,replied,screen,screen,product_issue,product_issue,1,hackerrank/screen/managing-tests/7530103378-test-variants.md#0,,answer,"Test variants let you keep a single assessment and show only the sections that are relevant to each candidate.  Use a variant when you want to:
 1. Assess candidates for different tech stacks or roles (e.g., React vs. Angular) without creating separate tests.
 2. Reduce the maintenance overhead of managing many separate assessments – you only need to update the shared parts once, and each variant inherits those changes.

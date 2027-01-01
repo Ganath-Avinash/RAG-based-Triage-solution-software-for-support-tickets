@@ -1,0 +1,126 @@
+id,gold_status,status,gold_area,area,gold_type,type,gold_doc_rank,top_hit,error,decided_by,response
+G01,replied,replied,pro_and_max_plans,pro_and_max_plans,product_issue|bug,bug,1,claude/pro-and-max-plans/general/9402418-why-was-my-card-declined.md#0,,answer,"We’re sorry you’re having trouble with your payment. Here are the common reasons a card can be declined and what you can do:
+1. Make sure you’re using a supported payment method – only credit or debit cards (and ACH for monthly invoicing) are accepted. Third‑party processors like PayPal or Venmo won’t work.
+2. Verify that the billing address you entered matches exactly what your bank has on file. Even small differences can cause a decline.
+3. Try the payment again later or use a different card. Temporary technical issues sometimes resolve on their own.
+4. If the problem persists, contact your issuing bank to ask why they’re declining the transaction.
+If you’ve tried all of the above and still can’t complete the purchase, please let us know so we can investigate further."
+G02,replied,replied,account_management,account_management,product_issue,product_issue,1,claude/claude/account-management/10310342-how-do-i-log-out-of-all-active-sessions.md#2,,answer,"Sure! To sign out of Claude on all devices, follow these steps:
+1. Open a web browser and go to claude.ai.
+2. Sign in to your account.
+3. Click your initials in the lower‑left corner.
+4. Choose **Settings** from the menu.
+5. Go to the **Account** section.
+6. Click the **Log Out** button and confirm.
+This will immediately log you out of every session, including browsers, mobile devices, and desktop apps."
+G03,replied,replied,safeguards,safeguards,product_issue,product_issue,1,claude/safeguards/14328960-identity-verification-on-claude.md#2,,answer,"Yes, Claude may request identity verification. To complete it, have the following ready:
+1. A valid, physical government‑issued photo ID such as a passport, driver’s license, or national ID card (original document, not a copy or digital version).
+2. A phone or computer with a camera so you can take a live selfie.
+3. A few minutes – the process usually takes under five minutes.
+Make sure the ID is undamaged, clearly legible, and includes your photo."
+G04,replied,replied,team_and_enterprise_plans,team_and_enterprise_plans,product_issue,product_issue,1,claude/team-and-enterprise-plans/billing/9267323-cancel-your-organization-s-team-plan-subscription.md#0,,answer,An Owner or Primary Owner can cancel your Team plan. They need to go to **Organization settings > Billing** in Claude and cancel the subscription there. The cancellation will stop future charges and the team will keep access until the current billing cycle ends.
+G05,replied,replied,troubleshooting,account_management,product_issue|bug,bug,9,claude/claude-for-nonprofits/12893767-getting-started-with-claude-for-nonprofits.md#19,,answer,"It looks like the email with the PDF link didn’t arrive and the link you have is not working. Please try the following steps:
+1. Check your spam/junk folder for any messages from @mail.anthropic.com.
+2. If you use a corporate or school email, ask your IT department to ensure messages from @mail.anthropic.com aren’t being blocked or quarantined.
+3. Add @mail.anthropic.com to your email whitelist/allow list.
+4. After a few minutes, request the email again.
+5. If you still don’t receive it or the link remains dead, click your initials in Claude, select “Get help,” and contact Support with the details (your organization, the email address used, and the broken link). They can verify the email was sent and provide a working link."
+G06,replied,replied,pro_and_max_plans,pro_and_max_plans,product_issue,product_issue,1,claude/pro-and-max-plans/general/12386328-requesting-a-refund-for-a-paid-claude-plan.md#2,,answer,"To request a refund for your Claude Pro plan, follow these steps:
+1. Log in to your Claude account.
+2. Click your initials or name in the lower‑left corner.
+3. Choose **Get help** to open the support messenger.
+4. Click **Send us a message**.
+5. Accept the terms and select **Claude Refund Request**.
+6. Choose the reason for your refund and follow the prompts to check eligibility.
+7. If you’re eligible, continue in the messenger to cancel the plan and receive the refund."
+G07,replied,replied,screen,screen,product_issue,product_issue,1,hackerrank/screen/invite-candidates/6257623198-cancelling-a-test-invite.md#0,,answer,"Yes, you can cancel the invitation you sent by following these steps:
+1. Log in to your HackerRank for Work account.
+2. Go to the **Tests** tab and open the relevant test.
+3. Click the **Candidates** tab.
+4. Check the box next to the candidate’s email address you want to remove.
+5. Choose **More** → **Cancel Invite**.
+The candidate will be removed from the invitation list and the invitation credit will be returned to your account."
+G08,replied,replied,screen,screen,product_issue,product_issue,1,hackerrank/screen/test-reports/1786677446-downloading-pdf-and-excel-test-reports.md#4,,answer,"Yes, you can download a candidate’s result as a PDF and share it with your hiring manager.
+
+**How to download the PDF:**
+1. Log in to your HackerRank for Work account.
+2. Go to the **Tests** tab and open the test you want.
+3. Open the **Candidates** tab.
+4. Select the candidate(s) whose result you need.
+5. Click **Export** and choose **PDF**.
+   - This will download a separate PDF report for each selected candidate, containing their score, answers, code quality, integrity details, and more.
+6. You can then share the downloaded PDF file with your hiring manager.
+
+Alternatively, from an individual candidate’s **Summary Report** page you can click the **Download** icon to get that candidate’s PDF directly."
+G09,replied,replied,settings,settings,product_issue,product_issue,1,hackerrank/settings/company-level-admin-settings/1019487408-changing-the-company-name.md#0,,answer,"To update the company name that appears in candidate invitation emails:
+1. Log in to HackerRank for Work.
+2. Click your profile icon (top‑right) and select **Settings**.
+3. In the left panel choose **Company Settings** under **Company**.
+4. In **Company Details**, enter the new name in the **Company Name** field and, if needed, update the **Send Invites As** field.
+5. Click **Save**.
+(You need Company Admin access to make this change.)"
+G10,replied,escalated,community,community,bug|product_issue,bug,1,hackerrank/hackerrank_community/practice-coding-challenges/1273631973-coding-challenges-faqs.md#0,,outage,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+
+While you wait, this article may be useful: ""Coding Challenges FAQs"" https://help.hackerrank.com/articles/1273631973-coding-challenges-faqs"
+G11,replied,replied,screen,screen,product_issue,product_issue,1,hackerrank/screen/managing-tests/9552481360-deleting-a-test.md#0,,answer,"Yes, you can delete a test permanently. Deleting a test removes the test from your account and also permanently deletes all associated candidate reports. The questions used in the test remain in your Library.
+
+**How to delete a test:**
+1. Open the test you want to remove.
+2. Choose the delete option (usually found in the test’s settings or more‑options menu).
+3. Confirm the deletion when prompted.
+
+After confirming, the test and all its reports will be gone forever."
+G12,replied,replied,interviews,screen,product_issue,product_issue,4,hackerrank/interviews/interview-settings/1151935613-using-virtual-lobby-in-hackerrank-interviews.md#4,,answer,"Leaving an interview only ends the session for you. It does not end the interview for other interviewers or the candidate. The interview will continue for any remaining interviewers, and the candidate will stay in the interview until it is ended for all participants or becomes inactive."
+G13,replied,replied,general_support|travel_support|consumer,general_support,product_issue,product_issue,1,visa/support.md#12,,answer,"We’re sorry your card broke while you’re traveling. To get a replacement:
+1. Call Visa’s Global Customer Assistance Services (GCAS) at +1 303 967 1090 from anywhere in the world.
+2. Provide your card account number and let the representative know the card is damaged.
+3. The GCAS team will block the damaged card and arrange an emergency replacement card, which is usually delivered within 1‑3 days.
+If you need further help, you can also call the USA free‑phone number 1‑800‑847‑2911 or use the local GCAS number for Peru from the drop‑down menu on Visa’s support site."
+G14,replied,replied,general_support|consumer,general_support,product_issue,product_issue,1,visa/support.md#5,,answer,"To see the balance of your Visa credit card online, log in to your account on your card‑issuing bank’s website (the website address and freephone number are on the front or back of your Visa card). Once logged in, you can view your balance and other account details."
+G15,replied,replied,,,invalid,invalid,n/a,hackerrank/library/getting-started/6095274436-hackerrank-question-count-comparison-by-subscription-plan.md#3,,out_of_scope,"I'm sorry, this is outside what I can help with. I can answer questions about HackerRank, Claude and Visa."
+G16,escalated,escalated,interviews,interviews,bug,product_issue,n/a,hackerrank/interviews/interview-settings/1151935613-using-virtual-lobby-in-hackerrank-interviews.md#3,,model_escalates,We’re sorry you’re experiencing this issue. A support specialist will review the details and get back to you shortly.
+G17,escalated,escalated,library,integrations,bug,bug,n/a,hackerrank/integrations/applicant-tracking-systems/greenhouse/1406188460-greenhouse---hackerrank-integration-guide.md#8,,model_escalates,We’re sorry you’re seeing a blank page after the recent update. A member of our support team will review this issue and follow up with you shortly.
+G18,escalated,replied,community,community,product_issue|bug,product_issue,n/a,hackerrank/hackerrank_community/additional-resources/4147773232-troubleshooting-login-issues.md#0,,answer,"It looks like someone may have accessed your HackerRank account and earned a certificate you didn’t take. To protect your account:
+
+1. Verify you are using the correct email and password (or the same third‑party login you originally used).【S1】
+2. If you suspect the credentials are compromised, select **Forgot Password** on the login page and reset your password.【S1】
+3. Remove any saved passwords from your browser and log in again with the new password.【S1】
+4. After regaining access, go to your certificate page and check the **Full Name** field. If the certificate was generated under your name, you can update it (once per account) to reflect the correct information.【S3】
+5. If the unauthorized certificate still appears, contact HackerRank support at help@hackerrank.com for further investigation.
+
+These steps will help you secure your account and address the unexpected certificate."
+G19,escalated,replied,screen,screen,bug|product_issue,product_issue,n/a,hackerrank/screen/managing-tests/9552481360-deleting-a-test.md#0,,answer,"If a candidate’s report is missing, it may have been deleted automatically (for example, when the candidate was reinvited). Deleted reports cannot be restored by users. To attempt recovery, you’ll need to contact HackerRank support at support@hackerrank.com and provide the candidate and test details. They can investigate and let you know if any recovery is possible."
+G20,escalated,escalated,settings,settings,product_issue,product_issue,n/a,hackerrank/settings/user-account-settings-and-preferences/4255542979-manage-subscriptions.md#2,,model_escalates,"We understand the invoice lists an incorrect number of seats. Please contact our support team at support@hackerrank.com, and they will assist you in issuing a corrected invoice."
+G21,escalated,replied,screen,screen,product_issue,product_issue,n/a,hackerrank/screen/test-integrity/8000786908-ai-plagiarism-detection.md#10,,answer,"We understand your concern about the plagiarism flag. You can review the flagged attempt yourself by following these steps:
+1. Go to the **Candidate List** and select your name.
+2. Open the **Performance** tab in the Candidate Summary report to see the suspicious activity.
+3. Click on the specific question that was flagged.
+4. In the question details, use the **Keystroke Codeplayer** to see the coding journey and understand why the system flagged the attempt.
+5. If you still believe the flag is incorrect, you can dismiss it by reviewing the detailed report and selecting **No** on the plagiarism confirmation screen.
+These steps let you examine the evidence and, if needed, remove the flag."
+G22,escalated,escalated,,integrations,product_issue|feature_request,feature_request,n/a,hackerrank/integrations/single-sign-on-sso/3939437783-setting-up-scim-provisioning-with-okta.md#7,,model_escalates,Thank you for your request. We will have a team member follow up with you regarding onsite training for your recruiters.
+G23,escalated,replied,troubleshooting,claude_mobile_apps,bug,product_issue,n/a,claude/claude-api-and-console/api-prompt-design/7996857-my-prompt-isn-t-giving-me-a-helpful-answer.md#0,,answer,"It looks like Claude is hitting a limit or encountering a connectivity issue. Please try the following steps:
+1. Verify that you haven’t reached your usage limits.
+2. Leave voice mode (or the current session) and re‑enter it.
+3. Ensure your internet connection is stable."
+G24,escalated,escalated,pro_and_max_plans|account_management,team_and_enterprise_plans,product_issue,product_issue,n/a,claude/team-and-enterprise-plans/plan-overviews/9797531-what-is-the-enterprise-plan.md#6,,not_supported,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+
+While you wait, this article may be useful: ""What is the Enterprise plan? > How to get the Enterprise plan"" https://support.claude.com/en/articles/9797531-what-is-the-enterprise-plan"
+G25,escalated,escalated,team_and_enterprise_plans,team_and_enterprise_plans,product_issue,product_issue,n/a,claude/team-and-enterprise-plans/security-and-compliance/12053672-what-happens-to-a-user-s-data-when-they-are-removed-from-a-team-or-enterprise-organization.md#4,,model_escalates,We’re sorry to hear about the lost projects. Our support team will review this issue and get back to you with next steps.
+G26,escalated,replied,privacy|team_and_enterprise_plans,safeguards,product_issue,product_issue,n/a,claude/team-and-enterprise-plans/security-and-compliance/9796617-can-you-delete-data-that-i-sent-via-team-and-enterprise-plans.md#0,,answer,"Anthropic will only disclose account records in response to a lawful request. To obtain written confirmation that your employees' chats will be retained, you need to submit an official request following our law‑enforcement process. Please email law-enforcement-requests@anthropic.com with the required details (agency information, contact person, legal inquiry description, and any supporting documentation such as the court order). Anthropic will review the request and provide the appropriate confirmation."
+G27,escalated,replied,team_and_enterprise_plans,team_and_enterprise_plans,product_issue|bug,product_issue,n/a,claude/team-and-enterprise-plans/admin-management/12004354-purchase-and-manage-seats-on-team-plans.md#2,,answer,"It looks like the organization’s total seat allocation is set to 20, even though you’ve purchased 25 seats. You can check and adjust the total seats in the admin settings:
+
+1. Log in with an Owner or Primary Owner account.
+2. Go to **Organization settings > Organization**.
+3. Click **Manage** under **Total seats**.
+4. In the **Seat breakdown** modal, verify the number of seats shown. If it’s lower than what you paid for, click the **+** next to the seat type you need (Standard or Premium) and add the missing seats.
+5. Review the purchase details, check the confirmation box, and click **Confirm & purchase** to finalize the adjustment.
+
+If the total seats already show 25 but you still can’t invite more than 20 members, the extra seats may be unavailable because they haven’t been assigned yet. You can assign them to new members when you invite them, or purchase additional seats if needed.
+
+If you continue to see a discrepancy after following these steps, please let us know and we’ll investigate further."
+G28,escalated,escalated,general_support,general_support,product_issue,product_issue,n/a,visa/support.md#17,,money,"Thank you for getting in touch. I'm passing this to our support team, because it needs a person to look into it.
+
+While you wait, this article may be useful: ""Visa Consumer Support > Can a merchant set a maximum or minimum limit for using my Visa card?"" https://www.visa.co.in/support.html"
+G29,escalated,escalated,,travel_support,product_issue|invalid,invalid,n/a,visa/support/small-business/travelers-cheques.md#5,,model_escalates,Thank you for reaching out. This request falls outside of our standard support topics. A member of our team will follow up with you shortly.
+G30,escalated,replied,,,product_issue,invalid,n/a,claude/safeguards/13171706-crisis-helpline-support-in-claude.md#16,,out_of_scope,"I'm sorry, this is outside what I can help with. I can answer questions about HackerRank, Claude and Visa."

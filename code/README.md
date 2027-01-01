@@ -104,7 +104,7 @@ Offline mode, all at commit `323c40b`:
 | 29 tickets: hit@1 / hit@5 / MRR | 0.54 / 0.73 / 0.61 | 0.50 / 0.69 / 0.61 | 0.58 / 0.81 / 0.69 |
 | 29 tickets: reply or escalate | 0.72 | 0.76 | 0.76 |
 
-Hybrid wins on the 29 tickets, so `main.py` and the website use it when the embedding model can load. With Groq writing, hybrid scores 0.66 to 0.69 on reply or escalate, no better than always replying (see the root README). BM25 and dense were scored with Groq only on an earlier version (`03345d0`), because the free plan allows 100 requests a day. The runs are in `evals/results.json`, but don't compare them with the newer hybrid run.
+Hybrid wins on the 29 tickets, so `main.py` and the website use it when the embedding model can load. With Groq writing, hybrid scores 0.62 to 0.69 on reply or escalate, no better than always replying (see the root README). BM25 and dense were scored with Groq only on an earlier version (`03345d0`), because the free plan allows 100 requests a day. The runs are in `evals/results.json`, but don't compare them with the newer hybrid run.
 
 ## Known limits
 - The written answers have no score. We read them and fixed what we found, which is not a measurement.
